@@ -475,7 +475,9 @@ h3 { font-weight: 600; font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -0.0
 .case p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--steel); max-width: 40ch; }
 .case-tags { font-size: 12px; color: var(--faint); }
 .case:hover .case-art { transform: translateY(-4px); }
-.case:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+/* underline always drawn, just transparent at rest, so it fades in and out with the rest of the hover */
+.case h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: transparent; transition: text-decoration-color .7s ease; }
+.case:hover h3 { text-decoration-color: currentColor; }
 @media (max-width: 1000px) { .cases-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .cases-grid { grid-template-columns: minmax(0, 1fr); } .cases-head { padding-top: 44px; } }
 @media (prefers-reduced-motion: reduce) { .case-art { transition: none; } .case:hover .case-art { transform: none; } }
@@ -499,6 +501,8 @@ h3 { font-weight: 600; font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -0.0
 .case-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
 .case .arc { width: 34px; height: 34px; color: var(--steel); }
 .case:hover .arc { background: var(--ink); color: var(--white); border-color: var(--ink); }
+/* arrow button fills and empties smoothly both ways (it used to snap black/white) */
+.case .arc { transition: background-color .7s cubic-bezier(.2,.7,.2,1), color .7s cubic-bezier(.2,.7,.2,1), border-color .7s cubic-bezier(.2,.7,.2,1); }
 /* contact: big numeral where the icon was */
 .contact .numeral { color: var(--ink); }
 @media (max-width: 640px) {
