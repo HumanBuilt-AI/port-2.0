@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { GLYPHS, SectionBadge } from "@/components/SectionBadge";
 import { DISCIPLINES, FREQS, type Freq } from "@/content/toolkit";
+import Magnet from "@/components/reactbits/Magnet";
 
 /**
  * Toolkit (Section 04): one radial map of everything. Scott is the hub; each discipline is a
@@ -136,6 +137,7 @@ function Label({ t, mid }: { t: Tool; mid: number }) {
 export function ToolkitSection() {
   const [sel, setSel] = useState<number | null>(null);
   const [hov, setHov] = useState<number | null>(null);
+  const [moving, setMoving] = useState(false);
   const root = useRef<HTMLElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const spin = useRef<SVGGElement>(null);
@@ -168,9 +170,10 @@ export function ToolkitSection() {
       gsap.set(h, { rotation: 0, svgOrigin: "0 0" });
       return;
     }
-    const tl = gsap.timeline({ defaults: { duration: 0.95, ease: "power3.inOut" } });
+    setMoving(true); // no magnet pull while the map turns and zooms
+    const tl = gsap.timeline({ defaults: { duration: 0.95, ease: "power3.inOut" }, onComplete: () => setMoving(false) });
     tl.to(s, { attr: { viewBox: to } }, 0).to(g, { rotation: turn, svgOrigin: "0 0" }, 0);
-    return () => { tl.kill(); };
+    return () => { tl.kill(); setMoving(false); };
   }, [sel]);
 
   const back = useCallback(() => setSel(null), []);
@@ -226,11 +229,14 @@ export function ToolkitSection() {
                   <path d={s.wedge} className="tm-wedge" />
                   <path d={s.chain} className="tm-chain" aria-hidden="true" />
                   {s.tools.map((t, j) => (
-                    <g key={t.name} className={`tm-b f-${t.f.toLowerCase()}`} transform={`translate(${t.x} ${t.y})`}>
-                      <circle r={t.r} className="tm-disc" style={{ "--i": j + s.i * 2 } as React.CSSProperties} />
-                    </g>
+                    // a gentle pull toward the cursor; the name rides along with its circle
+                    <Magnet key={t.name} as="g" svg padding={sel === s.i ? 26 : 10} magnetStrength={3} maxOffset={sel === s.i ? 9 : 4} disabled={moving} wrapperClassName="tm-mag">
+                      <g data-magnet-target className={`tm-b f-${t.f.toLowerCase()}`} transform={`translate(${t.x} ${t.y})`}>
+                        <circle r={t.r} className="tm-disc" style={{ "--i": j + s.i * 2 } as React.CSSProperties} />
+                      </g>
+                      <g className="tm-names" aria-hidden="true"><Label t={t} mid={s.mid} /></g>
+                    </Magnet>
                   ))}
-                  <g className="tm-names" aria-hidden="true">{s.tools.map((t) => <Label key={t.name} t={t} mid={s.mid} />)}</g>
                   <g className="tm-stack" transform={`translate(${s.label.x} ${s.label.y})`} aria-hidden="true">
                     <text className="tm-stackname" textAnchor="middle" y="-2">{s.d.name}</text>
                     <text className="tm-stackn" textAnchor="middle" y="18">{pad(s.d.tools.length)} tools</text>
