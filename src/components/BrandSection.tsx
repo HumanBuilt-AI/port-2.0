@@ -1,4 +1,5 @@
 import { SectionBadge } from "@/components/SectionBadge";
+import { BriefHeading } from "@/components/BriefHeading";
 /** Same prompt, better brief: brand files switch on and a generic hotel app becomes The Alibi. */
 export function BrandSection() {
   return (
@@ -9,7 +10,7 @@ export function BrandSection() {
             <div className="in grid">
               <div>
                 <SectionBadge num="03" label="The brief" onDark />
-                <h2 id="brand-h" className="h2">Same prompt.<br /><span className="soft">Better brief.</span></h2>
+                <BriefHeading />
                 <p className="brief">Same prompt, same AI. The only thing that changes is what the agent can read. Each brand file adds a little more taste, until generic turns into something that feels like it belongs.</p>
                 <div className="folders">
                   <div className="folder people">
