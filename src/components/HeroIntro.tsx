@@ -1,18 +1,19 @@
 "use client";
 
-import React, { useEffect, useState, useSyncExternalStore } from "react";
+import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import TextType from "./reactbits/TextType";
+import CardSwap, { type CardSwapHandle } from "./reactbits/CardSwap";
 
 /**
- * Home hero, from Scott's Figma frame.
- * Left: "I'm Scott. A [word] human living and working in Chicago." The word types out letter by
- * letter in its own colour (from the Approach storyboard palette), holds, deletes letter by letter,
- * and the next one types.
- * Right: a deck of real project shots, each with a black logo tag in the top-right corner. The
- * front card steps through a project's three frames with a push-in; after the third it tips back
- * into the pile (tilt, blur, fade) while the next card rises forward and its tag drops in.
- * Behind the deck, a thin line drawing of arches and steps draws itself on, stroke by stroke.
- * Reduced motion: first word, first frame and the finished drawing, no movement.
+ * Home hero, from Scott's Figma frame, with two React Bits pieces (copied into ./reactbits, MIT):
+ * - TextType types the "[word]" in "I'm Scott. A [word] human..." in its own colour, holds, deletes, types the next.
+ * The H1 stays static SF Pro (VariableProximity and GlitchText were tried and removed, Nov 29).
+ * - CardSwap is the deck of real project shots. The front card steps through its three frames (FRAME_MS each), then
+ *   drops out and goes to the back. Visitors can drag/fling the front card away, click a card in the pile to bring
+ *   it forward, or use the arrow keys. Each card keeps its black logo tag and caption with progress bars.
+ * Reduced motion: first word, first frame, no autoplay.
  */
+
 const WORDS: { w: string; c: string }[] = [
   { w: "passionate", c: "#FF8970" },
   { w: "multifaceted", c: "#D4BEFC" },
@@ -20,7 +21,8 @@ const WORDS: { w: string; c: string }[] = [
   { w: "mindful", c: "#FEE68C" },
   { w: "practical", c: "#F7C81E" },
 ];
-const TYPE_MS = 85, DELETE_MS = 45, HOLD_MS = 1800, GAP_MS = 350;
+const TYPE_MS = 85, DELETE_MS = 45, HOLD_MS = 1800;
+const H1 = "AI-fluent creative technologist.";
 
 const PROJECTS = [
   { name: "Verizon / IndyCar", slug: "verizon-indycar", key: "indycar", logo: "Verizon", alts: ["Four Nokia phones showing the IndyCar app screens", "A hand holding a phone with the track map", "A finger tapping a stop on the track map"] },
@@ -32,60 +34,73 @@ const PROJECTS = [
 ];
 /** Time on each picture. The progress bars and push-in read it from --hi-frame. */
 const FRAME_MS = 1800;
+const N = PROJECTS.length;
 
 const article = (w: string) => (/^[aeiou]/i.test(w) ? "An" : "A");
 
-const RM = "(prefers-reduced-motion: reduce)";
-function useReducedMotion() {
+function useMedia(query: string, server: boolean) {
   return useSyncExternalStore(
-    (cb) => { const m = window.matchMedia(RM); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); },
-    () => window.matchMedia(RM).matches,
-    () => false,
+    (cb) => { const m = window.matchMedia(query); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); },
+    () => window.matchMedia(query).matches,
+    () => server,
   );
 }
 
-/** Types each word out, holds, deletes it letter by letter, then types the next. */
-function useTypedWord(reduce: boolean) {
-  const [i, setI] = useState(0);
-  const [n, setN] = useState(WORDS[0].w.length);
-  useEffect(() => {
-    if (reduce) return;
-    let alive = true;
-    const timers: number[] = [];
-    const wait = (ms: number) => new Promise<void>((r) => { timers.push(window.setTimeout(r, ms)); });
-    (async () => {
-      let k = 0;
-      await wait(HOLD_MS);
-      while (alive) {
-        for (let c = WORDS[k].w.length - 1; c >= 0 && alive; c--) { setN(c); await wait(DELETE_MS); }
-        await wait(GAP_MS);
-        if (!alive) return;
-        k = (k + 1) % WORDS.length; setI(k);
-        for (let c = 1; c <= WORDS[k].w.length && alive; c++) { setN(c); await wait(TYPE_MS); }
-        await wait(HOLD_MS);
-      }
-    })();
-    return () => { alive = false; timers.forEach((t) => window.clearTimeout(t)); };
-  }, [reduce]);
-  return { word: WORDS[i], typed: WORDS[i].w.slice(0, n) };
-}
-
 export function HeroIntro() {
-  const reduce = useReducedMotion();
-  const { word, typed } = useTypedWord(reduce);
-  const [tick, setTick] = useState(0); // frames shown since load
-  const step = tick % (PROJECTS.length * 3); // 0..(3 * PROJECTS.length - 1)
-  const moved = tick >= 3; // a card has left the front at least once (no recede on first paint)
+  const reduce = useMedia("(prefers-reduced-motion: reduce)", false);
+
+  // word slot: TextType reports each finished word, so the article ("A"/"An") follows the next one
+  const [wi, setWi] = useState(0);
+  const word = WORDS[wi];
+  const onWordDone = useCallback((_: string, i: number) => setWi((i + 1) % WORDS.length), []);
+
+  // deck: which card is in front, which frame it shows, and which cards have loaded all three frames
+  const swap = useRef<CardSwapHandle>(null);
+  const deckRef = useRef<HTMLDivElement>(null);
+  const [front, setFront] = useState(0);
+  const [last, setLast] = useState(-1); // the card that just left the front keeps its last frame
+  const [f, setF] = useState(0);
+  const [loaded, setLoaded] = useState(0b11); // bitmask: cards 0 and 1 load frames 2-3 first
+  const [held, setHeld] = useState(false); // pressing/dragging the deck
+  const [inView, setInView] = useState(true);
+  const [shown, setShown] = useState(true); // tab visible
+  useEffect(() => {
+    const v = () => setShown(document.visibilityState !== "hidden");
+    document.addEventListener("visibilitychange", v);
+    return () => document.removeEventListener("visibilitychange", v);
+  }, []);
+
+  const frontRef = useRef(0);
+  const onChange = useCallback((i: number) => {
+    setLast(frontRef.current);
+    frontRef.current = i;
+    setFront(i);
+    setF(0);
+    setLoaded((m) => m | (1 << i) | (1 << ((i + 1) % N)));
+  }, []);
 
   useEffect(() => {
-    if (reduce) return;
-    const b = window.setInterval(() => setTick((x) => x + 1), FRAME_MS);
-    return () => window.clearInterval(b);
-  }, [reduce]);
+    const el = deckRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
-  const p = Math.floor(step / 3), f = step % 3;
+  // frame clock: three frames on the front card, then the next card comes forward
+  useEffect(() => {
+    if (reduce || held || !inView || !shown) return;
+    const t = window.setTimeout(() => {
+      if (f >= 2) swap.current?.next();
+      else setF(f + 1);
+    }, FRAME_MS);
+    return () => window.clearTimeout(t);
+  }, [reduce, held, inView, shown, f, front]);
+
   const all = WORDS.map((x) => x.w);
   const label = `I’m Scott. A ${all.slice(0, -1).join(", ")} and ${all[all.length - 1]} human living and working in Chicago.`;
+  const frame = reduce ? 0 : f;
+
 
   return (
     <section className="hi" id="hero" aria-labelledby="hi-h">
@@ -93,40 +108,87 @@ export function HeroIntro() {
         <div className="hi-copy">
           <p className="hi-kicker" aria-label={label}>
             <span aria-hidden="true">I’m Scott. {article(word.w)} </span>
-            <span className="hi-type" aria-hidden="true" style={{ color: word.c }}>{typed}<span className="hi-caret" style={{ background: word.c }} /></span>
+            {reduce ? (
+              <span className="hi-type" aria-hidden="true" style={{ color: word.c }}>{word.w}</span>
+            ) : (
+              <TextType
+                as="span"
+                className="hi-type"
+                aria-hidden="true"
+                text={all}
+                textColors={WORDS.map((x) => x.c)}
+                cursorColor={word.c}
+                cursorStyle="bar"
+                typeEffect="rise"
+                typingSpeed={TYPE_MS}
+                deletingSpeed={DELETE_MS}
+                pauseDuration={HOLD_MS}
+                initialFull
+                onSentenceComplete={onWordDone}
+              />
+            )}
             <span aria-hidden="true"> human living and working in Chicago.</span>
           </p>
-          <h1 id="hi-h">AI-fluent creative technologist.</h1>
+          <h1 id="hi-h">{H1}</h1>
           <p className="hi-lede">Designer by trade, technologist by instinct. I find the idea worth building and prototype it into something real, with AI in the loop.</p>
         </div>
 
-        <div className="hi-deck" aria-label="Recent work" style={{ "--hi-frame": `${FRAME_MS}ms` } as React.CSSProperties}>
-          {PROJECTS.map((proj, i) => {
-            const pos = (i - p + PROJECTS.length) % PROJECTS.length; // 0 = front
-            const out = moved && pos === PROJECTS.length - 1; // the card that just left the front
-            const rise = moved && pos === 0; // the card that just came forward
-            return (
-              <a key={proj.key} href={`/work/${proj.slug}`} className={`hi-card${out ? " out" : ""}${rise ? " in" : ""}`} data-pos={Math.min(pos, 3)} tabIndex={pos === 0 ? 0 : -1} aria-hidden={pos === 0 ? undefined : true}>
-                {[0, 1, 2].map((k) => {
-                  const on = pos === 0 ? k === f : out ? k === 2 : k === 0; // a leaving card holds its last frame
-                  // cards in the pile only show their first frame; the other two load once the card is next up
-                  if (k > 0 && i > Math.floor(tick / 3) + 1) return null;
-                  return (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img key={k} className={`hi-frame${on ? " on" : ""}`} src={`/hero/${proj.key}-${k + 1}-1200.webp`} srcSet={`/hero/${proj.key}-${k + 1}-640.webp 640w, /hero/${proj.key}-${k + 1}-1200.webp 1200w`} sizes="(max-width: 860px) 92vw, 46vw" alt={on && pos === 0 ? proj.alts[k] : ""} loading={i === 0 && k === 0 ? "eager" : "lazy"} decoding="async" />
-                  );
-                })}
-                <span className="hi-tag">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/hero/logos/${proj.key}.svg`} alt="" className={`hi-logo hi-logo-${proj.key}`} />
-                </span>
-                <span className="hi-cap">
-                  <b>{proj.name}</b>
-                  <span className="hi-bars" aria-hidden="true" key={pos === 0 ? step : "idle"}>{[0, 1, 2].map((k) => <i key={k} className={pos === 0 && k < f ? "full" : pos === 0 && k === f ? "run" : ""} />)}</span>
-                </span>
-              </a>
-            );
-          })}
+        <div
+          ref={deckRef}
+          className={`hi-deck${held ? " held" : ""}`}
+          style={{ "--hi-frame": `${FRAME_MS}ms` } as React.CSSProperties}
+          onPointerDown={() => setHeld(true)}
+          onPointerUp={() => setHeld(false)}
+          onPointerCancel={() => setHeld(false)}
+          onLostPointerCapture={() => setHeld(false)}
+        >
+          <CardSwap
+            ref={swap}
+            ariaLabel="Recent work. Drag the front card away, click one behind it, or use the arrow keys."
+            width={640}
+            height={440}
+            cardDistance={40}
+            verticalDistance={46}
+            depth={70}
+            skewAmount={4}
+            visibleCards={4}
+            autoplay={false}
+            pauseOnHover={false}
+            intro={false}
+            bounce={0.3}
+            parallax={0.25}
+            hoverSpread={0.1}
+            dim={0.6}
+            cardRadius={16}
+            onChange={onChange}
+          >
+            {PROJECTS.map((proj, i) => {
+              const isFront = i === front;
+              const all3 = !!(loaded & (1 << i));
+              return (
+                <a key={proj.key} href={`/work/${proj.slug}`} className="hi-card" draggable={false} tabIndex={isFront ? 0 : -1} aria-hidden={isFront ? undefined : true}>
+                  {[0, 1, 2].map((k) => {
+                    const on = isFront ? k === frame : i === last ? k === 2 : k === 0;
+                    if (k > 0 && !all3) return null; // cards in the pile only load their first frame until they're next up
+                    return (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img key={k} className={`hi-frame${on ? " on" : ""}`} src={`/hero/${proj.key}-${k + 1}-1200.webp`} srcSet={`/hero/${proj.key}-${k + 1}-640.webp 640w, /hero/${proj.key}-${k + 1}-1200.webp 1200w`} sizes="(max-width: 860px) 88vw, 42vw" alt={on && isFront ? proj.alts[k] : ""} loading={i === 0 && k === 0 ? "eager" : "lazy"} decoding="async" draggable={false} />
+                    );
+                  })}
+                  <span className="hi-tag">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/hero/logos/${proj.key}.svg`} alt="" className={`hi-logo hi-logo-${proj.key}`} draggable={false} />
+                  </span>
+                  <span className="hi-cap">
+                    <b>{proj.name}</b>
+                    <span className="hi-bars" aria-hidden="true" key={isFront ? `${front}-${frame}` : "idle"}>
+                      {[0, 1, 2].map((k) => <i key={k} className={isFront && k < frame ? "full" : isFront && k === frame && !reduce ? "run" : ""} />)}
+                    </span>
+                  </span>
+                </a>
+              );
+            })}
+          </CardSwap>
         </div>
       </div>
     </section>

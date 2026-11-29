@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // React Bits components copied in as distributed (MIT); kept close to upstream so they are easy to update.
+    "src/components/reactbits/**",
   ]),
 ]);
 
