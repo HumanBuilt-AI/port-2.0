@@ -1060,10 +1060,6 @@ a.a2-to:hover { color: var(--white); }
 .hi-type.text-type { white-space: nowrap; margin-right: .14em; } /* room for the cursor before "human" */
 .hi-type .text-type__cursor--bar .text-type__shape { width: 2px; height: .95em; vertical-align: -.1em; }
 
-/* heading: Inter Variable for this one line so VariableProximity can swell the weight; GlitchText wraps it */
-.hi h1 { font-family: var(--font-h1), var(--display); font-variation-settings: "wght" 400, "opsz" 32; }
-.hi h1 .glitch { display: block; margin: 0; font: inherit; letter-spacing: inherit; white-space: normal; cursor: inherit; user-select: text; }
-.hi h1 .glitch__slice { right: 0; white-space: normal; }
 
 /* deck of project cards (React Bits CardSwap). The front card plays its three frames (--hi-frame each, set
    from HeroIntro), then drops out and goes to the back. Drag it away, click a card behind, or arrow keys. */
@@ -1097,7 +1093,7 @@ a.a2-to:hover { color: var(--white); }
 .hi-bars i.full::after { transform: none; }
 .hi-bars i.run::after { animation: hi-bar var(--hi-frame, 1800ms) linear both; }
 @keyframes hi-bar { to { transform: none; } }
-/* pointer resting on the deck pauses the clock: hold the bar and the push-in where they are */
+/* pressing or dragging the deck pauses the clock: hold the bar and the push-in where they are */
 .hi-deck.held .hi-bars i.run::after, .hi-deck.held .hi-frame.on { animation-play-state: paused; }
 .hi-card:focus-visible { outline: 2px solid var(--hi-pop); outline-offset: -4px; }
 .hi-deck .card-swap:focus-visible .card-swap-slot[data-front] { outline-color: var(--hi-pop); }

@@ -1,31 +1,18 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import localFont from "next/font/local";
 import TextType from "./reactbits/TextType";
 import CardSwap, { type CardSwapHandle } from "./reactbits/CardSwap";
-import VariableProximity from "./reactbits/VariableProximity";
-import GlitchText from "./reactbits/GlitchText";
 
 /**
- * Home hero, from Scott's Figma frame, with three React Bits pieces (copied into ./reactbits, MIT):
+ * Home hero, from Scott's Figma frame, with two React Bits pieces (copied into ./reactbits, MIT):
  * - TextType types the "[word]" in "I'm Scott. A [word] human..." in its own colour, holds, deletes, types the next.
- * - VariableProximity swells the weight of "AI-fluent creative technologist." under the pointer. SF Pro's licence
- *   doesn't cover a variable web font, so this one line uses an 8 KB Inter Variable subset (Scott's call, Nov 29).
- *   GlitchText wraps it and fires a short slice glitch now and then (and on click), never while the pointer is on it.
+ * The H1 stays static SF Pro (VariableProximity and GlitchText were tried and removed, Nov 29).
  * - CardSwap is the deck of real project shots. The front card steps through its three frames (FRAME_MS each), then
  *   drops out and goes to the back. Visitors can drag/fling the front card away, click a card in the pile to bring
  *   it forward, or use the arrow keys. Each card keeps its black logo tag and caption with progress bars.
- * Reduced motion: first word, plain heading, first frame, no autoplay.
- * Touch screens: no weight swell (a finger on the heading is usually a scroll); the deck still drags.
+ * Reduced motion: first word, first frame, no autoplay.
  */
-const interH1 = localFont({
-  src: "../app/fonts/inter-h1.woff2", // InterVariable 4.1 (OFL), subset to the heading's letters, wght 100-900, opsz 14-32
-  variable: "--font-h1",
-  weight: "100 900",
-  display: "swap",
-  preload: true,
-});
 
 const WORDS: { w: string; c: string }[] = [
   { w: "passionate", c: "#FF8970" },
@@ -61,7 +48,6 @@ function useMedia(query: string, server: boolean) {
 
 export function HeroIntro() {
   const reduce = useMedia("(prefers-reduced-motion: reduce)", false);
-  const hover = useMedia("(hover: hover) and (pointer: fine)", false);
 
   // word slot: TextType reports each finished word, so the article ("A"/"An") follows the next one
   const [wi, setWi] = useState(0);
@@ -75,7 +61,7 @@ export function HeroIntro() {
   const [last, setLast] = useState(-1); // the card that just left the front keeps its last frame
   const [f, setF] = useState(0);
   const [loaded, setLoaded] = useState(0b11); // bitmask: cards 0 and 1 load frames 2-3 first
-  const [held, setHeld] = useState(false); // pointer on the deck, or dragging
+  const [held, setHeld] = useState(false); // pressing/dragging the deck
   const [inView, setInView] = useState(true);
   const [shown, setShown] = useState(true); // tab visible
   useEffect(() => {
@@ -115,22 +101,9 @@ export function HeroIntro() {
   const label = `I’m Scott. A ${all.slice(0, -1).join(", ")} and ${all[all.length - 1]} human living and working in Chicago.`;
   const frame = reduce ? 0 : f;
 
-  const swell = hover && !reduce;
-  const h1Box = useRef<HTMLElement>(null);
-  const heading = swell ? (
-    <VariableProximity
-      label={H1}
-      containerRef={h1Box}
-      fromFontVariationSettings="'wght' 400, 'opsz' 32"
-      toFontVariationSettings="'wght' 800, 'opsz' 32"
-      radius={140}
-      falloff="gaussian"
-      smoothing={0.25}
-    />
-  ) : H1;
 
   return (
-    <section className={`hi ${interH1.variable}`} id="hero" aria-labelledby="hi-h">
+    <section className="hi" id="hero" aria-labelledby="hi-h">
       <div className="hi-in">
         <div className="hi-copy">
           <p className="hi-kicker" aria-label={label}>
@@ -156,16 +129,7 @@ export function HeroIntro() {
             )}
             <span aria-hidden="true"> human living and working in Chicago.</span>
           </p>
-          <h1 id="hi-h" ref={h1Box as React.RefObject<HTMLHeadingElement>} aria-label={H1}>
-            {reduce ? (
-              <span aria-hidden="true">{H1}</span>
-            ) : (
-              <GlitchText content={heading} trigger="click" mode="slices" speed={0.6} offset={8} intensity={0.6}
-                burstDuration={0.55} shadowColors={["#FF8970", "#D4BEFC"]} autoBurst={{ first: 1600, every: 7000 }}>
-                {H1}
-              </GlitchText>
-            )}
-          </h1>
+          <h1 id="hi-h">{H1}</h1>
           <p className="hi-lede">Designer by trade, technologist by instinct. I find the idea worth building and prototype it into something real, with AI in the loop.</p>
         </div>
 
@@ -173,11 +137,10 @@ export function HeroIntro() {
           ref={deckRef}
           className={`hi-deck${held ? " held" : ""}`}
           style={{ "--hi-frame": `${FRAME_MS}ms` } as React.CSSProperties}
-          onPointerEnter={(e) => { if (e.pointerType === "mouse") setHeld(true); }}
-          onPointerLeave={(e) => { if (e.pointerType === "mouse") setHeld(false); }}
-          onPointerDown={(e) => { if (e.pointerType !== "mouse") setHeld(true); }}
-          onPointerUp={(e) => { if (e.pointerType !== "mouse") setHeld(false); }}
+          onPointerDown={() => setHeld(true)}
+          onPointerUp={() => setHeld(false)}
           onPointerCancel={() => setHeld(false)}
+          onLostPointerCapture={() => setHeld(false)}
         >
           <CardSwap
             ref={swap}
