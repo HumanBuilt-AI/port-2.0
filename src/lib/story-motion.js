@@ -91,6 +91,9 @@ export function startStory(gsap, ScrollTrigger) {
   function brandFrame(p) {
     var k = reduce ? 5 : Math.floor(seg(p, .06, .62) * 6);   // all five files on by ~60%
     files.forEach(function (li, i) { li.classList.toggle('on', i < k); });
+    // "Better brief." decrypts (BriefHeading) once the first brand file is on, and scrambles back above that
+    var brief = k >= 1 ? 'on' : 'off';
+    if (brand.dataset.brief !== brief) { brand.dataset.brief = brief; brand.dispatchEvent(new Event('hb:brief')); }
     var on = function (key) { return files.some(function (li) { return li.dataset.k === key && li.classList.contains('on'); }); };
     screen.classList.toggle('tokens', on('tokens'));
     screen.classList.toggle('guard', on('guard'));
