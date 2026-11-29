@@ -1,6 +1,9 @@
 /* Scroll story engine, ported as-is from the prototype (prototypes/story-sf4.src.html).
    Drives the hero, the storyboard flow, the brand demo, the sticky bar and the small widgets.
    Runs once in the browser; StoryMotion calls it after the page has mounted. */
+import { seg7 } from './seg7';
+import { scrollRevealInto } from '@/components/reactbits/ScrollReveal';
+
 let started = false;
 export function startStory(gsap, ScrollTrigger) {
   if (started) return;
@@ -17,22 +20,6 @@ export function startStory(gsap, ScrollTrigger) {
     var r = el.getBoundingClientRect(), total = el.offsetHeight - window.innerHeight;
     return total <= 0 ? 1 : clamp(-r.top / total, 0, 1);
   }
-  // seven-segment readout, drawn as SVG
-  var SEGS = { '0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgedc','7':'abc','8':'abcdefg','9':'abcdfg','-':'g',' ':'' };
-  var GEO = { a:'2,0 10,0 9,2 3,2', b:'10,1 12,2 12,10 10,9 10,3', c:'10,12 12,11.5 12,20 10,21 10,13', d:'3,20 9,20 10,22 2,22', e:'0,11.5 2,12 2,19 0,20', f:'0,2 2,1 2,9 0,10', g:'2,10 10,10 10,12 2,12' };
-  function seg7(str) {
-    var x = 0, out = '';
-    for (var i = 0; i < str.length; i++) {
-      var ch = str[i];
-      if (ch === '/') { out += '<path d="M' + (x + 7) + ' 1 L' + (x + 1) + ' 21" style="stroke:var(--led)" stroke-width="1.6"/>'; x += 10; continue; }
-      var on = SEGS[ch] || '';
-      for (var k in GEO) out += '<polygon transform="translate(' + x + ' 0) skewX(-6) translate(2 0)" points="' + GEO[k] + '" style="fill:' + (on.indexOf(k) > -1 ? 'var(--led)' : '#2B2B29') + '"/>';
-      x += 16;
-    }
-    return '<svg viewBox="-1 0 ' + (x + 2) + ' 22" style="width:' + ((x + 2) * 22 / 22) + 'px">' + out + '</svg>';
-  }
-  var lastSeg = {};
-  function setSeg(id, str) { if (lastSeg[id] !== str) { lastSeg[id] = str; $(id).innerHTML = seg7(str); } }
   var hero = $('hero'), flow = $('flow'), brand = $('brand'), bar = $('bar'), index = $('index');
   // Lazy asks that earn the generic draft below them. One plays per pass; scroll back to the top and the next one types.
   var PROMPTS = [
@@ -125,7 +112,7 @@ export function startStory(gsap, ScrollTrigger) {
   var flowAPI = (function () {
     var ft = $('ftrack'), art = $('fart'), G = gsap;
     var W = +ft.dataset.w, GAP = +ft.dataset.g, PL = ft.dataset.pl.split(',').map(Number), PR = ft.dataset.pr.split(',').map(Number), OB = JSON.parse(ft.dataset.ob);
-    var bars = $('flow-bars').children, threads = art.querySelectorAll('.fthread'), lis = ft.querySelectorAll('.fsteps li');
+    var threads = art.querySelectorAll('.fthread'), lis = ft.querySelectorAll('.fsteps li');
     var q = function (s) { return art.querySelectorAll(s); };
     var org = function (b, fx, fy) { return (b[0] + (b[2] - b[0]) * fx) + ' ' + (b[1] + (b[3] - b[1]) * fy); };
     threads.forEach(function (t) { var l = t.getTotalLength(); t.style.strokeDasharray = l + ' ' + l; t.style.strokeDashoffset = l; t._l = l; });
@@ -136,7 +123,10 @@ export function startStory(gsap, ScrollTrigger) {
       if (tl[k]) return tl[k];
       var t = G.timeline({ paused: true, defaults: { ease: 'back.out(1.7)', duration: .4 } });
       var key = function (o) { return '[data-o="' + k + '-' + o + '"]'; };
-      t.from(lis[k], { y: 28, opacity: 0, duration: .35, ease: 'power2.out' }, 0);
+      // the step slides up with the ScrollReveal tilt (on the step, which this tween already moves, so it costs no extra layout)
+      t.from(lis[k], { y: 28, opacity: 0, rotation: 2, transformOrigin: '0% 50%', duration: .35, ease: 'power2.out' }, 0);
+      // the caption reveals word by word (React Bits ScrollReveal, scrubbed by this step's build instead of its own trigger)
+      var cap = lis[k].querySelector('.scroll-reveal'); if (cap) scrollRevealInto(t, cap, .1, .5);
       if (OB[k + '-arrow']) t.from(q(key('arrow')), { x: -36, opacity: 0, duration: .25, ease: 'power2.out' }, 0);
       if (OB[k + '-blob']) t.from(q(key('blob')), { scale: 0, svgOrigin: org(OB[k + '-blob'], .5, .55), duration: .5 }, .05);
       var objs = Object.keys(OB).filter(function (o) { return o.indexOf(k + '-o') === 0 || o.indexOf(k + '-k') === 0; }).sort(function (a, b) { return OB[a][0] - OB[b][0]; });
@@ -238,9 +228,10 @@ export function startStory(gsap, ScrollTrigger) {
         if (pr > .5) idx = k + 1;
         if (k) { var th = threads[k - 1]; th.style.strokeDashoffset = th._l * (1 - (reduce ? 1 : seg(c, vw * 1.35, vw * .9))); }
       }
-      if (idx !== lastIdx) { lastIdx = idx; setSeg('flow-count', idx + '/6'); for (var b = 0; b < bars.length; b++) bars[b].classList.toggle('on', b < idx); }
+      // the counter itself (React Bits CountUp, in FlowCounter) counts to the step and fills the bars
+      if (idx !== lastIdx) { lastIdx = idx; window.__flowStep = idx; window.dispatchEvent(new CustomEvent('flowstep', { detail: idx })); }
     }
-    setSeg('flow-count', '1/6'); lastIdx = 1;
+    window.__flowStep = lastIdx = 1;
     layout(); render(0);
     if (!reduce) {
       G.registerPlugin(ScrollTrigger);
