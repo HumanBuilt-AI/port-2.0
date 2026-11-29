@@ -3,6 +3,7 @@ import { SectionBadge } from "@/components/SectionBadge";
 import { BellaDeck } from "@/components/BellaDeck";
 import { WanderGallery } from "@/components/WanderGallery";
 import { RotationTuner } from "@/components/RotationTuner";
+import { AboutBadge } from "@/components/AboutBadge";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { intro, bella, wander, comic, rotation, rabbitHole, spiritAnimal, type Photo } from "@/content/about";
@@ -131,12 +132,9 @@ export function AboutSection() {
           {/* 1 · introduction, with one portrait (Nov 25) */}
           {intro.show && (
             <article className="bc b-intro">
-              <div className="intro-pic">
-                <button type="button" className="pic-btn" onClick={() => one(pt)} aria-label={`Enlarge: ${pt.alt}`}>
-                  <Pic p={pt} />
-                </button>
-              </div>
-              <div>
+              {/* Nov 29 experiment: the portrait rides on an ID badge (React Bits Lanyard) */}
+              <AboutBadge onEnlarge={() => one(pt)} alt={pt.alt} />
+              <div className="intro-text">
                 <h3>{intro.name}</h3>
                 <p className="bc-line">{intro.line}</p>
                 {pt.caption && <p className="bc-cap">{pt.caption}</p>}

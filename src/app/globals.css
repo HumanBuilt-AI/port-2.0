@@ -668,6 +668,16 @@ h3 { font-weight: 600; font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -0.0
 .dots button::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--faint); transition: background .2s, transform .2s; }
 .dots button[aria-checked="true"]::after { background: var(--ink); transform: scale(1.3); }
 .b-intro h3 { margin-bottom: 6px; }
+/* 1 intro · ID badge on a strap (Nov 29 experiment, React Bits Lanyard). The stage bleeds to the
+   card's top, right and bottom edges so the strap comes down from the top of the card. */
+.b-intro { position: relative; overflow: hidden; min-height: 280px; padding-right: 48%; }
+.badge-stage { position: absolute; inset: 0; }
+.badge-flat { position: absolute; inset: 0 0 0 48%; padding: 0; border: 0; background: none; cursor: zoom-in; transition: opacity .45s ease; }
+.badge-flat img { position: absolute; left: 50%; top: 21%; height: 66%; width: auto; transform: translateX(-50%) rotate(-2deg); transform-origin: 50% 0; border-radius: 9% / 6.4%; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 18px 30px -18px rgba(20,20,20,.45); }
+.badge-strap { position: absolute; left: 50%; top: 0; height: 23%; width: 16px; transform: translateX(-50%); background: #1A1A1A; }
+.badge-flat:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; border-radius: 20px; }
+.badge-live { position: absolute; inset: 0; animation: xfade .5s ease; }
+.badge-stage.is-live .badge-flat { opacity: 0; pointer-events: none; }
 /* 3 bella */
 /* stacked photo deck: tap or swipe the top photo to shuffle it to the back */
 .deck { position: relative; aspect-ratio: 1; margin: 8px 6px 6px; touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; border-radius: 12px; outline: none; }
@@ -843,7 +853,9 @@ a.a2-to:hover { color: var(--white); }
 }
 @media (max-width: 680px) {
   .bento > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
-  .b-intro { flex-direction: column; align-items: flex-start; }
+  .b-intro { flex-direction: column; align-items: flex-start; padding-right: 24px; padding-top: 0; min-height: 0; }
+  .badge-stage { position: relative; inset: auto; width: calc(100% + 48px); margin: 0 -24px; height: 260px; }
+  .badge-flat { inset: 0; }
   .b-wander { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 14px; }
   .wg-text { display: contents; }
   .wg-text h3 { order: 1; } .wg-line { order: 2; } .wg-stage { order: 3; } .wg-nav { order: 4; margin-top: 0; padding-top: 0; } .film { order: 5; } .wg-stop { order: 6; } .wg-cap { order: 4; }
