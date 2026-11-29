@@ -1202,3 +1202,12 @@ a.a2-to:hover { color: var(--white); }
   .tm-sector.is-sel .tm-names { transition: none; }
   .toolkit.shown .tm-disc, .toolkit.shown .tm-ring, .toolkit.shown .tm-wedge, .tm-back { animation: none; }
 }
+
+/* Case cards: React Bits SpotlightCard. A soft light in the card's own colour follows the pointer.
+   Multiplied over the art, so it tints the white ground and fills while the black line work stays put.
+   Laid over the name and the logo too, so the logo's white pad takes the same tint and never shows as a box
+   (multiply leaves the black type and dark logos as they are). Hover pointers only, none under reduced motion. */
+.case-art.card-spotlight::before { z-index: 1; mix-blend-mode: multiply; background: radial-gradient(circle 240px at var(--mouse-x) var(--mouse-y), var(--spotlight-color), transparent 100%); transition-duration: .4s; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .case:focus-visible .case-art.card-spotlight::before { opacity: .6; }
+}

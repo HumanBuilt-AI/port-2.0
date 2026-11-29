@@ -2,12 +2,14 @@ import Link from "next/link";
 import { studies } from "@/content/cases";
 import { ArrowCircle } from "@/components/ArrowCircle";
 import { SectionBadge } from "@/components/SectionBadge";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
 
 /**
  * Selected work: the case studies, copy from humanbuiltai.work.
  * Each card shows a simplified, recoloured take on the case page header art
  * (public/work/<slug>/card.svg, 4:3) with the study name over it in HTML
  * and the client logo in the bottom-right corner (per Scott's Figma, node 7:771).
+ * On hover a soft light in the card's own colour follows the pointer (React Bits SpotlightCard).
  */
 export function CaseStudies() {
   return (
@@ -28,7 +30,7 @@ export function CaseStudies() {
           {studies.map((s) => (
             <li key={s.num}>
               <Link className="case" href={`/work/${s.slug}`}>
-                <span className="case-art">
+                <SpotlightCard as="span" className="case-art" spotlightColor={s.spot}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/work/${s.slug}/card.svg`} width={800} height={600} loading="lazy" decoding="async" alt="" />
                   <span className="case-name">{s.name}</span>
@@ -43,7 +45,7 @@ export function CaseStudies() {
                     decoding="async"
                     style={{ "--logo-w": `${s.logoW}%` } as React.CSSProperties}
                   />
-                </span>
+                </SpotlightCard>
                 <span className="case-meta">
                   <span>{s.num}</span>
                 </span>
