@@ -1,0 +1,8 @@
+/* port-2.0: size, weight and margins come from the site CSS (the step captions); only the word split stays. */
+.scroll-reveal {
+  transform-origin: 0% 50%;
+}
+
+.scroll-reveal-text .word {
+  display: inline-block;
+}
