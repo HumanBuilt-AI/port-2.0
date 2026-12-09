@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
+import { NavScroll } from "@/components/NavScroll";
 import { ArrowCircle } from "@/components/ArrowCircle";
 import { SectionBadge } from "@/components/SectionBadge";
 import { RobotInit } from "@/components/RobotInit";
@@ -85,7 +86,8 @@ function Campaign({ c, i }: { c: VibesCampaign; i: number }) {
 export default function VibesCampaignsPage() {
   return (
     <>
-      <header className="index cs-top">
+      <header className="index cs-top" id="index">
+        <NavScroll />
         <div className="in">
           <BrandMark className="wordmark" href="/" label="humanbuiltAI, Scott Galetto, back home" />
           <Link className="cs-back" href="/#work">

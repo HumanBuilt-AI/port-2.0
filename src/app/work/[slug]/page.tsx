@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
+import { NavScroll } from "@/components/NavScroll";
 import { ScaledEmbed } from "@/components/ScaledEmbed";
 import { notFound } from "next/navigation";
 import { studies } from "@/content/cases";
@@ -121,7 +122,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
   return (
     <>
-      <header className="index cs-top">
+      <header className="index cs-top" id="index">
+        <NavScroll />
         <div className="in">
           <BrandMark className="wordmark" href="/" label="humanbuiltAI, Scott Galetto, back home" />
           <Link className="cs-back" href="/#work">
