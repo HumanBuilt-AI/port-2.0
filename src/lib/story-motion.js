@@ -172,7 +172,7 @@ export function startStory(gsap, ScrollTrigger) {
     var vw0 = function () { return window.innerWidth; };
     var rkfly = art.querySelector('#rkfly');
     var flowHead = document.querySelector('.flow-head .in') || document.querySelector('.flow-head');
-    var puffs = q('[data-o="5-o282"],[data-o="5-o998"],[data-o="5-o34"],[data-o="5-o145"]');
+    var puffs = q('[data-o="5-o282"],[data-o="5-o998"],[data-o="5-o145"]');
     function puff(v) { puffs.forEach(function (el) { el.style.fillOpacity = v; }); }
     var rocket = q('[data-o="5-char"]'); var s = 1, start = 0, maxX = 0, vw = 0, lastIdx = 0, f = 1, flood = $('fflood'), tr = 0;
     function layout() {
