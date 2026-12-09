@@ -1077,6 +1077,10 @@ a.a2-to:hover { color: var(--white); }
 
 /* typed word (React Bits TextType): each word in its own colour from the Approach palette */
 .hi-type { font-weight: 600; white-space: nowrap; }
+/* fixed break after "human": line 1 is "I’m Scott. A [word] human", so a longer word never pushes text onto a new line */
+.hi-kicker { white-space: nowrap; }
+.hi-br-sm { display: none; }
+@media (max-width: 440px) { .hi-br-sm { display: inline; } } /* phones: "I’m Scott." gets its own line too */
 .hi-type.text-type { white-space: nowrap; margin-right: .14em; } /* room for the cursor before "human" */
 .hi-type .text-type__cursor--bar .text-type__shape { width: 2px; height: .95em; vertical-align: -.1em; }
 
