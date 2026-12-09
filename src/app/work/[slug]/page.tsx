@@ -213,6 +213,14 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             <Section key={b.kicker} b={b} i={i} slug={slug} />
           ))}
 
+          {p.related && (
+            <Link className="cases-more cs-related" href={p.related.href}>
+              <span className="cases-more-t">{p.related.label}</span>
+              {p.related.sub && <span className="fine">{p.related.sub}</span>}
+              <ArrowCircle />
+            </Link>
+          )}
+
           <Link className="cs-next" href={`/work/${next.slug}`}>
             <span className="fine">Next case study · {next.num}</span>
             <span className="cs-next-t">

@@ -1227,3 +1227,26 @@ a.a2-to:hover { color: var(--white); }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .case:focus-visible .case-art.card-spotlight::before { opacity: .6; }
 }
+
+/* Vibes campaigns page (/work/vibes-campaigns): seven short entries in case study styling */
+.vc-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(24px, 4vw, 48px); }
+.vc-jump .pill { margin: 0; text-decoration: none; color: var(--steel); }
+.vc-jump .pill:hover { color: var(--ink); }
+.vc-block { scroll-margin-top: 96px; }
+.vc-block .cs-body a, .vc-cred a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+.vc-block .cs-body a:hover, .vc-cred a:hover { text-decoration-color: currentColor; }
+.vc-cred { color: var(--steel); }
+.vc.even-phones { --phone-w: 186px; }
+.vc.even-phones .cs-media.phones { column-gap: clamp(16px, 2.4vw, 36px); }
+.vc .cs-media.phones .cs-tile img { border-radius: 14px; }
+.vc .cs-media.pair .cs-tile img { width: 100%; height: auto; display: block; }
+
+/* Home: link to the Vibes page under the Work grid */
+.cases-more { margin-top: clamp(40px, 4vw, 64px); background: var(--white); border-radius: var(--card-r); padding: clamp(20px, 2.6vw, 32px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; text-decoration: none; color: var(--ink); }
+.cases-more-t { font: 400 clamp(24px, 2.6vw, 36px)/1.1 var(--display); letter-spacing: -0.03em; }
+.cases-more .fine { grid-column: 1; color: var(--steel); }
+.cases-more .arc { grid-column: 2; grid-row: 1 / span 2; transition: background .7s, color .7s, border-color .7s; }
+.cases-more:hover .arc { background: var(--ink); color: var(--white); }
+.cs-related { margin-top: clamp(32px, 5vw, 72px); }
+.cs-related + .cs-next { margin-top: 16px; }
+@media (max-width: 640px) { .vc.even-phones { --phone-w: min(150px, calc(50% - 10px)); } }

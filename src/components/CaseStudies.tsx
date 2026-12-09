@@ -59,6 +59,13 @@ export function CaseStudies() {
             </li>
           ))}
         </ul>
+        <Link className="cases-more" href="/work/vibes-campaigns">
+          <span className="cases-more-t">
+            Seven more <span className="soft">from the Vibes years</span>
+          </span>
+          <span className="fine">Chipotle · PetSmart · Lane Bryant · Redbox · Pep Boys</span>
+          <ArrowCircle />
+        </Link>
       </div>
       <div className="in">
         <p className="cap">Selected work · five case studies</p>
