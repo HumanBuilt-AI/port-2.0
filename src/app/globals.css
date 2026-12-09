@@ -193,8 +193,8 @@ svg { overflow: visible; }
 .folder ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .folder li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid #2A2A28; color: #8A8A86; transition: color .35s; font: 400 16px/1.25 var(--text); }
 .folder li small { display: block; font-size: 13px; color: #75756F; }
-.sw { --go: #30D158; width: 34px; height: 18px; border: 1.25px solid currentColor; border-radius: 999px; position: relative; transition: border-color .35s, background .35s; }
-.sw::after { content: ""; position: absolute; top: 2.5px; left: 3px; width: 11px; height: 11px; border-radius: 50%; border: 1.25px solid currentColor; box-sizing: border-box; transition: transform .35s ease, background .35s, border-color .35s; }
+.sw { --go: #30D158; width: 34px; height: 18px; border: 1px solid currentColor; border-radius: 999px; position: relative; transition: border-color .35s, background .35s; }
+.sw::after { content: ""; position: absolute; top: 2.5px; left: 3px; width: 11px; height: 11px; border-radius: 50%; border: 1px solid currentColor; box-sizing: border-box; transition: transform .35s ease, background .35s, border-color .35s; }
 .folder li.on { color: var(--white); }
 .folder li.on .sw { border-color: var(--go); background: var(--go); }
 .folder li.on .sw::after { transform: translateX(14px); background: var(--sun); border-color: var(--sun); }
@@ -323,7 +323,7 @@ button.cta { border: 0; width: 100%; font: inherit; cursor: default; -webkit-use
 .pic { border-radius: 24px; background: var(--panel); aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 8%; color: var(--ink); }
 .pic svg { width: 100%; height: 100%; }
 figcaption { margin-top: 12px; color: var(--steel); font-size: 14px; }
-.btn { display: inline-flex; align-items: center; gap: 12px; font: 400 17px/1 var(--text); text-decoration: none; color: var(--ink); background: none; border: 1.25px solid var(--ink); border-radius: 999px; padding: 14px 20px; cursor: pointer; transition: background .2s, color .2s; }
+.btn { display: inline-flex; align-items: center; gap: 12px; font: 400 17px/1 var(--text); text-decoration: none; color: var(--ink); background: none; border: 1px solid var(--ink); border-radius: 999px; padding: 14px 20px; cursor: pointer; transition: background .2s, color .2s; }
 .btn:hover { background: var(--ink); color: var(--white); }
 .btn svg { width: 14px; height: 14px; }
 .btn.fill { background: var(--ink); color: var(--white); }
@@ -360,7 +360,7 @@ dialog.sheet::backdrop { background: color-mix(in srgb, var(--plate) 70%, transp
 .sheet dl { margin: 0; display: grid; grid-template-columns: 90px minmax(0, 1fr); border-top: 1px solid #CFCFCB; }
 .sheet dt, .sheet dd { margin: 0; padding: 11px 0; border-bottom: 1px solid #CFCFCB; }
 .sheet dt { font: 600 12px/1.6 var(--signal); letter-spacing: .02em; color: var(--steel); }
-.close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1.25px solid var(--ink); background: var(--panel); display: grid; place-items: center; cursor: pointer; }
+.close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--ink); background: var(--panel); display: grid; place-items: center; cursor: pointer; }
 .close svg { width: 14px; height: 14px; }
 @media (max-width: 760px) { .sheet-in { grid-template-columns: minmax(0, 1fr); } .sheet .big { min-height: 0; aspect-ratio: 16 / 10; padding: 10%; } }
 
@@ -486,8 +486,11 @@ h3 { font-weight: 600; font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -0.0
    Shapes: one rounded-corner radius for section cards, a smaller one for tiles inside them. */
 :root { --card-r: 20px; --tile-r: 16px; }
 .cmp, .pic, .case-art, .item .thumb { border-radius: var(--tile-r); }
-.pill { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border: 1px solid currentColor; border-radius: 999px; font: 500 13px/1 var(--text); letter-spacing: 0; white-space: nowrap; margin-bottom: 22px; }
-.pill.on-dark { background: var(--white); color: var(--ink); border-color: var(--white); }
+/* Section badges: faded hairline, grey text. Radius is exactly half the height (not 999px) so the
+   end caps are true semicircles, and the 1px border sits on whole pixels at 1x and 2x. */
+:root { --pill-line: #D6D5D0; --pill-text: #5C5C59; --pill-line-dark: #3E3E3B; --pill-text-dark: #B9B9B5; }
+.pill { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border: 1px solid var(--pill-line); border-radius: 15px; color: var(--pill-text); background: none; font: 500 13px/1 var(--text); letter-spacing: 0; white-space: nowrap; margin-bottom: 22px; }
+.pill.on-dark { color: var(--pill-text-dark); border-color: var(--pill-line-dark); background: none; }
 .soft { color: var(--tone2); }
 .brand .soft, .on-night .soft { color: #A3A29D; }
 .numeral { font: 500 clamp(120px, 15vw, 240px)/.78 var(--display); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
@@ -1231,8 +1234,8 @@ a.a2-to:hover { color: var(--white); }
 
 /* Vibes campaigns page (/work/vibes-campaigns): seven short entries in case study styling */
 .vc-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(24px, 4vw, 48px); }
-.vc-jump .pill { margin: 0; text-decoration: none; color: var(--steel); }
-.vc-jump .pill:hover { color: var(--ink); }
+.vc-jump .pill { margin: 0; text-decoration: none; transition: color .2s, border-color .2s; }
+.vc-jump .pill:hover { color: var(--ink); border-color: #A9A8A3; }
 .vc-block { scroll-margin-top: 96px; }
 .vc-block .cs-body a, .vc-cred a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
 .vc-block .cs-body a:hover, .vc-cred a:hover { text-decoration-color: currentColor; }
