@@ -61,7 +61,7 @@ export function ContactSection() {
         <div className="row">
           <div className="contact-copy">
             <SectionBadge num="06" label="Contact" />
-            <h2 id="contact-h">The line is open. <span className="soft">Drop me a line.</span></h2>
+            <h2 id="contact-h">Say hi. <span className="soft">I’ll write back.</span></h2>
             <p className="lede contact-lede">Half-formed idea, messy brief, a product that should exist and doesn’t yet. Those are my favorite emails to open.</p>
             <ContactIcons />
             <p className="contact-clock"><i aria-hidden="true" /><span>It’s <b suppressHydrationWarning>{time || "—"}</b> in Chicago</span></p>
