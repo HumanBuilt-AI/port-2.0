@@ -1247,8 +1247,6 @@ a.a2-to:hover { color: var(--white); }
 .cases-more .fine { grid-column: 1; color: var(--steel); }
 .cases-more .arc { grid-column: 2; grid-row: 1 / span 2; transition: background .7s, color .7s, border-color .7s; }
 .cases-more:hover .arc { background: var(--ink); color: var(--white); }
-/* Home: the Vibes collection card in the Work grid; a count tag stands in for a client logo */
-.case-art .case-count { position: absolute; right: clamp(14px, 4.5%, 22px); bottom: clamp(12px, 4%, 20px); padding: 5px 10px; border-radius: 999px; border: 1px solid var(--ink); background: var(--white); font: 500 13px/1 var(--text); color: var(--ink); }
 .cs-related { margin-top: clamp(32px, 5vw, 72px); }
 .cs-related + .cs-next { margin-top: 16px; }
 @media (max-width: 640px) { .vc.even-phones { --phone-w: min(150px, calc(50% - 10px)); } }

@@ -65,7 +65,8 @@ export function CaseStudies() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/work/vibes-campaigns/card.svg" width={800} height={600} loading="lazy" decoding="async" alt="" />
                 <span className="case-name">Vibes campaigns</span>
-                <span className="case-count">7 campaigns</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="case-logo" src="/work/vibes-campaigns/logo.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ "--logo-w": "14%" } as React.CSSProperties} />
               </SpotlightCard>
               <span className="case-meta">
                 <span>More from Vibes</span>
