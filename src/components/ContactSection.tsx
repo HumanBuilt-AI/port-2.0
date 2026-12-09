@@ -4,6 +4,11 @@ import { SectionBadge } from "@/components/SectionBadge";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { RingingPhone } from "./RingingPhone";
 import { Typewriter } from "./Typewriter";
+import { Mailbox } from "./contact-art/Mailbox";
+import { PaperPlane } from "./contact-art/PaperPlane";
+import { TinCans } from "./contact-art/TinCans";
+import { Pigeon } from "./contact-art/Pigeon";
+const ARTS = { mailbox: Mailbox, plane: PaperPlane, cans: TinCans, pigeon: Pigeon } as const;
 
 /** Which illustration the contact section shows. Preview the other with ?art=typewriter or ?art=phone. */
 const CONTACT_ART: "phone" | "typewriter" = "phone";
@@ -14,7 +19,7 @@ import { EMAIL } from "@/content/contact";
 const noop = () => () => {};
 const readArt = () => {
   const q = new URLSearchParams(window.location.search).get("art");
-  return q === "phone" || q === "typewriter" ? q : CONTACT_ART;
+  return q === "phone" || q === "typewriter" || (q && q in ARTS) ? (q as string) : (CONTACT_ART as string);
 };
 
 const LINKS: [string, string][] = [["approach", "#flow"], ["work", "#work"], ["about", "#about"]];
@@ -23,7 +28,8 @@ const LINKS: [string, string][] = [["approach", "#flow"], ["work", "#work"], ["a
 export function ContactSection() {
   const ref = useRef<HTMLElement>(null);
   const [time, setTime] = useState("");
-  const art = useSyncExternalStore(noop, readArt, () => CONTACT_ART);
+  const art = useSyncExternalStore(noop, readArt, () => CONTACT_ART) as string;
+  const Alt = ARTS[art as keyof typeof ARTS];
 
   // splash: --p goes 0 → 1 as the section scrolls into view
   useEffect(() => {
@@ -68,7 +74,7 @@ export function ContactSection() {
           </div>
           <a className="contact-art" href={`mailto:${EMAIL}`} aria-label="Email Scott">
             <span className="splash" aria-hidden="true"><i className="s1" /><i className="s2" /><i className="s3" /></span>
-            {art === "typewriter" ? <Typewriter className="rp-svg" /> : <RingingPhone className="rp-svg" />}
+            {Alt ? <Alt className="rp-svg" /> : art === "typewriter" ? <Typewriter className="rp-svg" /> : <RingingPhone className="rp-svg" />}
           </a>
         </div>
         <footer className="foot">

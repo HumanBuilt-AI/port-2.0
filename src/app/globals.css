@@ -1309,3 +1309,58 @@ html { scroll-padding-top: 88px; }
 }
 @media (max-width: 360px) { .index .wordmark.hb-logo { font-size: 28px; } }
 @media (prefers-reduced-motion: reduce) { .index .in, .index .idx, .index .wordmark.hb-logo { transition: none; } }
+
+/* contact art options (Dec 9 exploration): mailbox, paper plane, tin cans, pigeon */
+.mb-flag { transform-box: view-box; transform-origin: 315px 227px; transform: rotate(0deg); transition: transform .6s cubic-bezier(.3,1.6,.5,1) .3s; }
+.mb-door { transform-box: view-box; transform-origin: 144px 260px; transition: transform .5s cubic-bezier(.3,1.4,.5,1); }
+.mb-letter { transform-box: view-box; transform: translate(10px, 8px); opacity: 0; transition: transform .7s cubic-bezier(.2,.7,.2,1) .45s, opacity .2s .4s; }
+.contact.ringing .mb-flag { transform: rotate(90deg); }
+.contact.ringing .mb-door { transform: scaleY(-.28); }
+.contact.ringing .mb-letter { transform: translate(-64px, -58px) rotate(-8deg); opacity: 1; }
+.contact.ringing .mb-ding { transition-delay: .7s; }
+.contact-art:hover .mb-flag { animation: mbwag .4s ease-in-out 2; }
+@keyframes mbwag { 0%, 100% { transform: rotate(90deg); } 50% { transform: rotate(74deg); } }
+
+.pp-trail { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-dasharray: .1 11; clip-path: inset(0 100% 0 0); transition: clip-path 1.1s cubic-bezier(.4,.1,.2,1); }
+.pp-fold { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.pp-plane { transform-box: view-box; transform-origin: 216px 236px; transform: translate(-150px, 110px) rotate(-30deg) scale(.5); opacity: 0; transition: transform 1.1s cubic-bezier(.4,.1,.2,1), opacity .3s; }
+.pp-speed { opacity: 0; transition: opacity .3s .9s; }
+.contact.ringing .pp-trail { clip-path: inset(0 0 0 0); }
+.contact.ringing .pp-plane { transform: none; opacity: 1; animation: ppbob 2.6s ease-in-out 1.2s infinite; }
+.contact.ringing .pp-speed { opacity: 1; }
+@keyframes ppbob { 50% { transform: translate(4px, -8px) rotate(-2deg); } }
+
+.tc-string, .tc-near, .tc-far { transform-box: view-box; }
+.tc-far { transform-origin: 300px 126px; }
+.tc-near { transform-origin: 208px 256px; }
+.tc-ticks .rp-ring { transition: opacity .2s; }
+.contact.ringing .tc-far { animation: tcjig .12s linear 0s 6 alternate; }
+.contact.ringing .tc-string { animation: tctwang .08s linear .1s 10 alternate; }
+.contact.ringing .tc-ticks path { animation: tctick 1.2s steps(1) .2s infinite; }
+.contact.ringing .tc-near { animation: tcjig .12s linear .9s 6 alternate; }
+.contact.ringing .tc-buzz { transition-delay: .9s; }
+.contact-art:hover .tc-string { animation: tctwang .08s linear 8 alternate; }
+@keyframes tcjig { to { transform: rotate(4deg); } }
+@keyframes tctwang { to { transform: translate(2px, -2px); } }
+.tc-ticks .rp-ring { opacity: 1; }
+.tc-ticks { opacity: 0; transition: opacity .2s .2s; }
+.contact.ringing .tc-ticks { opacity: 1; }
+
+.pg-feather { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.pg-bird { transform-box: view-box; transform: translate(-90px, 40px) scale(.8); opacity: 0; transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .3s; transform-origin: 220px 220px; }
+.pg-wing { transform-box: view-box; transform-origin: 236px 212px; }
+.pg-letter { transform-box: view-box; transform-origin: 220px 284px; }
+.pg-speed { opacity: 0; transition: opacity .3s .6s; }
+.contact.ringing .pg-bird { transform: none; opacity: 1; animation: pgbob .9s ease-in-out .9s infinite; }
+.contact.ringing .pg-wing { animation: pgflap .45s ease-in-out infinite alternate; }
+.contact.ringing .pg-letter { animation: pgswing .9s ease-in-out infinite alternate; }
+.contact.ringing .pg-speed { opacity: 1; }
+@keyframes pgflap { to { transform: scaleY(-.45) rotate(8deg); } }
+@keyframes pgbob { 50% { transform: translateY(-6px); } }
+@keyframes pgswing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .mb-flag, .mb-door, .mb-letter, .pp-trail, .pp-plane, .pg-bird { transition: none; }
+  .contact.ringing .pp-plane, .contact.ringing .tc-far, .contact.ringing .tc-string, .contact.ringing .tc-ticks path, .contact.ringing .tc-near,
+  .contact.ringing .pg-bird, .contact.ringing .pg-wing, .contact.ringing .pg-letter, .contact-art:hover .mb-flag, .contact-art:hover .tc-string { animation: none; }
+}
+.ca-hatch { stroke-width: 2px; vector-effect: non-scaling-stroke; shape-rendering: crispEdges; opacity: .2; }
