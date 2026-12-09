@@ -1241,12 +1241,14 @@ a.a2-to:hover { color: var(--white); }
 .vc .cs-media.phones .cs-tile img { border-radius: 14px; }
 .vc .cs-media.pair .cs-tile img { width: 100%; height: auto; display: block; }
 
-/* Home: link to the Vibes page under the Work grid */
-.cases-more { margin-top: clamp(40px, 4vw, 64px); background: var(--white); border-radius: var(--card-r); padding: clamp(20px, 2.6vw, 32px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; text-decoration: none; color: var(--ink); }
+/* Related link card (RAINCHECK -> Vibes page), shares the home strip look */
+.cases-more { background: var(--white); border-radius: var(--card-r); padding: clamp(20px, 2.6vw, 32px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; text-decoration: none; color: var(--ink); }
 .cases-more-t { font: 400 clamp(24px, 2.6vw, 36px)/1.1 var(--display); letter-spacing: -0.03em; }
 .cases-more .fine { grid-column: 1; color: var(--steel); }
 .cases-more .arc { grid-column: 2; grid-row: 1 / span 2; transition: background .7s, color .7s, border-color .7s; }
 .cases-more:hover .arc { background: var(--ink); color: var(--white); }
+/* Home: the Vibes collection card in the Work grid; a count tag stands in for a client logo */
+.case-art .case-count { position: absolute; right: clamp(14px, 4.5%, 22px); bottom: clamp(12px, 4%, 20px); padding: 5px 10px; border-radius: 999px; border: 1px solid var(--ink); background: var(--white); font: 500 13px/1 var(--text); color: var(--ink); }
 .cs-related { margin-top: clamp(32px, 5vw, 72px); }
 .cs-related + .cs-next { margin-top: 16px; }
 @media (max-width: 640px) { .vc.even-phones { --phone-w: min(150px, calc(50% - 10px)); } }

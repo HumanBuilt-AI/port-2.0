@@ -58,17 +58,30 @@ export function CaseStudies() {
               </Link>
             </li>
           ))}
+          {/* A collection, not a case study: seven short Vibes campaigns on one page. */}
+          <li>
+            <Link className="case case-set" href="/work/vibes-campaigns">
+              <SpotlightCard as="span" className="case-art" spotlightColor="#FFE99D">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/work/vibes-campaigns/card.svg" width={800} height={600} loading="lazy" decoding="async" alt="" />
+                <span className="case-name">Vibes campaigns</span>
+                <span className="case-count">7 campaigns</span>
+              </SpotlightCard>
+              <span className="case-meta">
+                <span>More work · a collection</span>
+              </span>
+              <h3>Seven more, briefly.</h3>
+              <p>Swipe reveals, spin-to-win, a matching game and a chatty sign-up form for Chipotle, PetSmart, Lane Bryant, Redbox and Pep Boys.</p>
+              <span className="case-foot">
+                <span className="case-tags">SMS · Mobile web · Games</span>
+                <ArrowCircle />
+              </span>
+            </Link>
+          </li>
         </ul>
-        <Link className="cases-more" href="/work/vibes-campaigns">
-          <span className="cases-more-t">
-            Seven more <span className="soft">from the Vibes years</span>
-          </span>
-          <span className="fine">Chipotle · PetSmart · Lane Bryant · Redbox · Pep Boys</span>
-          <ArrowCircle />
-        </Link>
       </div>
       <div className="in">
-        <p className="cap">Selected work · five case studies</p>
+        <p className="cap">Selected work · five case studies and a collection</p>
       </div>
     </section>
   );
