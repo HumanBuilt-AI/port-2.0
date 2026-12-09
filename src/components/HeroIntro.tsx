@@ -11,15 +11,17 @@ import CardSwap, { type CardSwapHandle } from "./reactbits/CardSwap";
  * - CardSwap is the deck of real project shots. The front card steps through its three frames (FRAME_MS each), then
  *   drops out and goes to the back. Visitors can drag/fling the front card away, click a card in the pile to bring
  *   it forward, or use the arrow keys. Each card keeps its black logo tag and caption with progress bars.
+ * The kicker breaks after "human" so the sentence never re-wraps as the word changes length.
  * Reduced motion: first word, first frame, no autoplay.
  */
 
 const WORDS: { w: string; c: string }[] = [
-  { w: "passionate", c: "#FF8970" },
-  { w: "multifaceted", c: "#D4BEFC" },
-  { w: "empathetic", c: "#FDD5DD" },
-  { w: "mindful", c: "#FEE68C" },
-  { w: "practical", c: "#F7C81E" },
+  { w: "product-minded", c: "#FF8970" },
+  { w: "systems-minded", c: "#D4BEFC" },
+  { w: "prototype-happy", c: "#F7C81E" },
+  { w: "detail-obsessed", c: "#FDD5DD" },
+  { w: "hands-on", c: "#FEE68C" },
+  { w: "curious", c: "#D4BEFC" },
 ];
 const TYPE_MS = 85, DELETE_MS = 45, HOLD_MS = 1800;
 const H1 = "AI-fluent creative technologist.";
@@ -107,7 +109,7 @@ export function HeroIntro() {
       <div className="hi-in">
         <div className="hi-copy">
           <p className="hi-kicker" aria-label={label}>
-            <span aria-hidden="true">I’m Scott. {article(word.w)} </span>
+            <span aria-hidden="true">I’m Scott.<br className="hi-br-sm" /> {article(word.w)} </span>
             {reduce ? (
               <span className="hi-type" aria-hidden="true" style={{ color: word.c }}>{word.w}</span>
             ) : (
@@ -127,7 +129,7 @@ export function HeroIntro() {
                 onSentenceComplete={onWordDone}
               />
             )}
-            <span aria-hidden="true"> human living and working in Chicago.</span>
+            <span aria-hidden="true"> human<br className="hi-br" /> living and working in Chicago.</span>
           </p>
           <h1 id="hi-h">{H1}</h1>
           <p className="hi-lede">Designer by trade, technologist by instinct. I find the idea worth building and prototype it into something real, with AI in the loop.</p>
