@@ -1,6 +1,6 @@
 /* Gold robot logo: a native WebGL minifigure (no libraries). Every 30 seconds it spins,
    on hover or keyboard focus its arms and legs swing, and it sleeps while off screen.
-   Call initRobots() after mount; it upgrades every <a class="robot"> holding a <canvas>. */
+   Call initRobots() after mount; it upgrades every <a class="robot"> or .robot-live link holding a <canvas>. */
 export function initRobots() {
 'use strict';
 const PI=Math.PI;
@@ -25,26 +25,29 @@ const fragment=`precision highp float; varying vec3 N; varying vec3 P; uniform f
 // High-contrast studio reflections: crisp softboxes and narrow light strips.
 vec3 studio(vec3 r){
  float up=smoothstep(-.45,.8,r.y);
- vec3 c=mix(vec3(.14,.1,.05),vec3(.78,.7,.56),up);
+ vec3 c=mix(vec3(.06,.03,0.),vec3(.95,.56,.15),up);
  float a=pow(max(0.,dot(r,normalize(vec3(-.8,.45,1.)))),65.);
  float b=pow(max(0.,dot(r,normalize(vec3(.9,.65,.4)))),110.);
  float strip=(1.-smoothstep(.035,.075,abs(r.x+.34)))*smoothstep(-.55,-.3,r.y);
  float edge=(1.-smoothstep(.016,.04,abs(r.x-.64)))*smoothstep(-.4,.1,r.y);
  float low=pow(max(0.,dot(r,normalize(vec3(.1,-.6,1.)))),36.);
- return c+a*6.5+b*9.+strip*3.5+edge*4.5+low*1.1;
+ float front=pow(max(0.,dot(r,normalize(vec3(-.25,.25,1.)))),5.);
+ return c+a*6.5+b*9.+strip*3.5+edge*4.5+low*1.1+front*.45;
 }
 void main(){
  vec3 n=normalize(N),v=normalize(-P);if(!gl_FrontFacing)n=-n;
- vec3 r=reflect(-v,n);vec3 gold=vec3(1.,.76,.24);
+ vec3 r=reflect(-v,n);vec3 gold=vec3(1.,.5,.03);
  float fres=pow(1.-max(dot(n,v),0.),5.);
- vec3 f=mix(gold,vec3(1.,.93,.8),fres);
- float diffuse=.2+.16*max(dot(n,normalize(vec3(-.5,1.,1.))),0.);
- vec3 c=studio(r)*f*1.3+gold*diffuse;
+ vec3 f=mix(gold,vec3(1.,.82,.5),fres);
+ float diffuse=.06+.12*max(dot(n,normalize(vec3(-.5,1.,1.))),0.);
+ vec3 c=studio(r)*f*1.5+gold*diffuse;
  c*=mix(1.,.13,dark);
  c=c/(c+vec3(.45));c=pow(c,vec3(.95));
+ // hot spots go toward warm white, like the photographed robot
+ c=mix(c,vec3(1.,.95,.86),smoothstep(.8,1.,c.r)*smoothstep(.45,.75,c.g)*.85);
  gl_FragColor=vec4(c,1.);
 }`;
-document.querySelectorAll('.robot:not([data-ready])').forEach(root=>{
+document.querySelectorAll('.robot:not([data-ready]), .robot-live:not([data-ready])').forEach(root=>{
  root.dataset.ready='true';const canvas=root.querySelector('canvas');
  const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
  if(!gl){root.classList.add('no-gl');return;}

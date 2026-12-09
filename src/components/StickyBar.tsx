@@ -6,7 +6,7 @@ export function StickyBar() {
     <>
       <header className="bar" id="bar" aria-hidden="true">
         <div className="in">
-          <BrandMark className="name" href="#top" tabIndex={-1} label="humanbuiltAI, Scott Galetto, back to the top" tone="auto" canvas={88} />
+          <BrandMark className="name" href="#top" tabIndex={-1} label="humanbuiltAI, Scott Galetto, back to the top" />
           <nav aria-label="Sections">
             <a href="#work" tabIndex={-1}><svg aria-hidden="true"><use href="#i-work" /></svg><span>work</span></a>
             {/* Specs hidden for now: <Link href="/work/specs" tabIndex={-1}><svg aria-hidden="true"><use href="#i-specs" /></svg><span>specs</span></Link> */}
