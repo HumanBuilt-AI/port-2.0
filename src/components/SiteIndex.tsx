@@ -1,4 +1,4 @@
-import { BrandMark, USE_ROBOT } from "@/components/BrandMark";
+import { BrandMark } from "@/components/BrandMark";
 import { RESUME_PDF } from "@/content/contact";
 /**
  * Top-of-page menu: a small gold robot (home) with the sections on one row beside it.
@@ -20,7 +20,6 @@ export function SiteIndex() {
     <header className="index" id="index">
       <div className="in">
         <BrandMark className="wordmark" href="#top" label="humanbuiltAI, Scott Galetto, back to the top" />
-        {USE_ROBOT && <a className="idx-brand" href="#top" aria-hidden="true" tabIndex={-1}>HumanBuiltAI</a>}
         <nav className="idx-row" aria-label="Sections">
           {sections.map((s) => (
             <div className="idx" key={s.label}>

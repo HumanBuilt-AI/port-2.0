@@ -1,36 +1,28 @@
 import Link from "next/link";
 
 /**
- * Home link in the menus: the humanbuiltAI logo (gold robot + wordmark, Scott's artwork in public/brand/).
- * The interactive WebGL robot is kept: set USE_ROBOT to true to bring it back everywhere.
+ * Home link in the menus: the live gold robot (WebGL, src/lib/robot.js: swings its arms on hover or focus,
+ * spins every 30 seconds) beside the humanbuiltAI wordmark, set in Funnel Display Medium (Dec 9, option D).
+ * The wordmark is outlined to a path so it never waits on the font. Without WebGL the robot falls back to
+ * Scott's gold robot image.
  */
-export const USE_ROBOT = false;
 
-type Props = { href: string; label: string; className?: string; tone?: "auto" | "ink" | "white"; canvas?: number; tabIndex?: number };
+type Props = { href: string; label: string; className?: string; tabIndex?: number };
 
-const src = (tone: "ink" | "white") => ({
-  src: `/brand/humanbuiltai-${tone}-96.png`,
-  srcSet: `/brand/humanbuiltai-${tone}-48.png 1x, /brand/humanbuiltai-${tone}-96.png 2x, /brand/humanbuiltai-${tone}-144.png 3x`,
-});
+const WORD = "M74 0V840H210V508H214Q243 559 294 585Q344 611 413 611Q526 611 592 544Q659 476 659 363V0H523V339Q523 413 484 452Q444 491 367 491Q290 491 250 452Q210 413 210 339V0ZM1046 -11Q926 -11 860 54Q793 119 793 231V600H929V258Q929 184 967 146Q1005 109 1080 109Q1157 109 1200 149Q1242 189 1242 261V600H1378V137H1447V0H1306V95H1264Q1230 43 1177 16Q1124 -11 1046 -11ZM1568 0V463H1499V600H1641V505H1687Q1715 556 1766 584Q1816 611 1888 611Q1959 611 2010 584Q2060 557 2091 503H2094Q2160 611 2300 611Q2413 611 2478 546Q2543 480 2543 367V0H2407V343Q2407 491 2265 491Q2123 491 2123 343V0H1987V343Q1987 491 1844 491Q1775 491 1740 454Q1704 416 1704 343V0ZM2866 -11Q2763 -11 2704 40Q2644 91 2644 174Q2644 261 2704 309Q2764 357 2876 357H3066V382Q3066 502 2930 502Q2815 502 2792 419H2656Q2673 512 2744 562Q2816 612 2931 612Q3060 612 3128 552Q3196 493 3196 380V137H3261V0H3120V95H3078Q3047 45 2994 17Q2941 -11 2866 -11ZM2886 95Q2937 95 2978 115Q3019 135 3042 168Q3066 202 3066 243V262H2883Q2773 262 2773 180Q2773 140 2803 118Q2833 95 2886 95ZM3382 0V463H3313V600H3455V505H3497Q3529 556 3582 584Q3636 611 3712 611Q3832 611 3900 544Q3967 476 3967 363V0H3831V339Q3831 413 3792 452Q3752 491 3675 491Q3598 491 3558 452Q3518 413 3518 339V0ZM4464 -12Q4390 -12 4337 16Q4284 43 4254 95H4212V0H4070V137H4139V840H4275V510H4279Q4306 559 4356 586Q4407 612 4475 612Q4561 612 4622 574Q4684 536 4716 466Q4749 395 4749 300Q4749 205 4716 135Q4682 65 4618 26Q4555 -12 4464 -12ZM4440 105Q4524 105 4568 157Q4613 209 4613 300Q4613 391 4568 443Q4524 495 4440 495Q4365 495 4320 452Q4275 409 4275 336V264Q4275 191 4320 148Q4365 105 4440 105ZM5107 -11Q4987 -11 4920 54Q4854 119 4854 231V600H4990V258Q4990 184 5028 146Q5066 109 5141 109Q5218 109 5260 149Q5303 189 5303 261V600H5439V137H5508V0H5367V95H5325Q5291 43 5238 16Q5185 -11 5107 -11ZM5625 0V600H5761V0ZM5693 672Q5661 672 5638 694Q5615 717 5615 750Q5615 782 5638 805Q5660 828 5693 828Q5725 828 5748 806Q5771 783 5771 750Q5771 718 5748 695Q5726 672 5693 672ZM5913 0V840H6049V0ZM6364 0Q6309 0 6278 28Q6248 56 6248 113V494H6140V600H6249V780H6383V600H6532V494H6384V107H6547V0ZM6571 0 6929 840H7082L7438 0H7292L7193 230H6812L6713 0ZM6858 353H7152L7008 696H7003ZM7539 0V840H7683V0Z";
 
-export function BrandMark({ href, label, className = "", tone = "ink", canvas = 180, tabIndex }: Props) {
+export function BrandMark({ href, label, className = "", tabIndex }: Props) {
   const Tag = href.startsWith("#") ? "a" : Link;
-  if (USE_ROBOT) {
-    return (
-      <Tag className={`${className} robot`} href={href} aria-label={label} tabIndex={tabIndex}>
-        <canvas width={canvas} height={canvas} aria-hidden="true"></canvas>
-        <span className="rb-fallback">scott galetto</span>
-      </Tag>
-    );
-  }
-  // "auto" carries both versions; CSS shows the white one on dark bars (.on-night)
-  const tones: ("ink" | "white")[] = tone === "auto" ? ["ink", "white"] : [tone];
   return (
-    <Tag className={`${className} hb-logo`} href={href} aria-label={label} tabIndex={tabIndex}>
-      {tones.map((t) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={t} className={`hb-${t}`} {...src(t)} alt="" width={334} height={96} decoding="async" />
-      ))}
+    <Tag className={`${className} hb-logo robot-live`} href={href} aria-label={label} tabIndex={tabIndex}>
+      <span className="hb-bot" aria-hidden="true">
+        <canvas width={96} height={96}></canvas>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="rb-fallback" src="/brand/robot-gold-96.png" srcSet="/brand/robot-gold-48.png 1x, /brand/robot-gold-96.png 2x" alt="" width={31} height={48} decoding="async" />
+      </span>
+      <svg className="hb-word" viewBox="74 -860 7609 874" aria-hidden="true" focusable="false">
+        <path transform="scale(1 -1)" d={WORD} fill="currentColor" />
+      </svg>
     </Tag>
   );
 }

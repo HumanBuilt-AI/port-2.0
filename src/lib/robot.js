@@ -1,6 +1,6 @@
 /* Gold robot logo: a native WebGL minifigure (no libraries). Every 30 seconds it spins,
    on hover or keyboard focus its arms and legs swing, and it sleeps while off screen.
-   Call initRobots() after mount; it upgrades every <a class="robot"> holding a <canvas>. */
+   Call initRobots() after mount; it upgrades every <a class="robot"> or .robot-live link holding a <canvas>. */
 export function initRobots() {
 'use strict';
 const PI=Math.PI;
@@ -44,7 +44,7 @@ void main(){
  c=c/(c+vec3(.45));c=pow(c,vec3(.95));
  gl_FragColor=vec4(c,1.);
 }`;
-document.querySelectorAll('.robot:not([data-ready])').forEach(root=>{
+document.querySelectorAll('.robot:not([data-ready]), .robot-live:not([data-ready])').forEach(root=>{
  root.dataset.ready='true';const canvas=root.querySelector('canvas');
  const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
  if(!gl){root.classList.add('no-gl');return;}
