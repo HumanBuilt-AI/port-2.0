@@ -29,7 +29,7 @@ export function BrandMark({ href, label, className = "", tone = "ink", canvas = 
     <Tag className={`${className} hb-logo`} href={href} aria-label={label} tabIndex={tabIndex}>
       {tones.map((t) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={t} className={`hb-${t}`} {...src(t)} alt="" width={313} height={96} decoding="async" />
+        <img key={t} className={`hb-${t}`} {...src(t)} alt="" width={334} height={96} decoding="async" />
       ))}
     </Tag>
   );

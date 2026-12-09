@@ -1069,7 +1069,7 @@ a.a2-to:hover { color: var(--white); }
 .hi-in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 72px); align-items: center; padding: clamp(48px, 7vw, 116px) max(var(--gr), var(--margin)) clamp(48px, 7vw, 116px) max(var(--gl), var(--margin)); max-width: 1360px; margin: 0 auto; min-height: min(calc(100svh - 120px), 620px); box-sizing: border-box; }
 .hi-copy { display: grid; gap: clamp(14px, 1.4vw, 20px); }
 .hi-kicker { margin: 0; font: 400 clamp(18px, 1.7vw, 24px)/1.4 var(--display); letter-spacing: -0.035em; }
-.hi h1 { margin: 0; font: 500 clamp(52px, 7vw, 100px)/.98 var(--display); letter-spacing: -0.06em; max-width: 11ch; color: var(--hi-fg); }
+.hi h1 { margin: 0; font: 500 clamp(52px, 6vw, 84px)/.98 var(--display); letter-spacing: -0.06em; max-width: 9.6em; color: var(--hi-fg); }
 .hi-lede { margin: 6px 0 0; max-width: 44ch; font: 400 clamp(15px, 1.45vw, 20px)/1.45 var(--text); color: #C7C7C7; }
 
 /* typed word (React Bits TextType): each word in its own colour from the Approach palette */
