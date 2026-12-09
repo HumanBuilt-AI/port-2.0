@@ -68,7 +68,7 @@ export function CaseStudies() {
                 <span className="case-count">7 campaigns</span>
               </SpotlightCard>
               <span className="case-meta">
-                <span>More work · a collection</span>
+                <span>More from Vibes</span>
               </span>
               <h3>Seven more, briefly.</h3>
               <p>Swipe reveals, spin-to-win, a matching game and a chatty sign-up form for Chipotle, PetSmart, Lane Bryant, Redbox and Pep Boys.</p>

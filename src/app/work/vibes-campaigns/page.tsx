@@ -64,7 +64,7 @@ function Campaign({ c, i }: { c: VibesCampaign; i: number }) {
           )}
           {" · "}
           <a href={c.source} target="_blank" rel="noopener">
-            Screens via Erika Geller ↗
+            Screens from Erika’s portfolio ↗
           </a>
         </p>
       </div>
@@ -142,7 +142,7 @@ export default function VibesCampaignsPage() {
           ))}
 
           <Link className="cs-next" href="/work/chipotle-raincheck">
-            <span className="fine">Same team, the big one</span>
+            <span className="fine">From the same team at Vibes</span>
             <span className="cs-next-t">
               Chipotle / RAINCHECK
               <span className="soft"> A closed door, turned into a free burrito.</span>
