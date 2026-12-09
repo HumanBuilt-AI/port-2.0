@@ -51,6 +51,8 @@ export type CasePage = {
   heroSet?: Media[];
   /** Every phone mockup on the page renders at one size with even gaps. Value is the phone images' aspect ratio, e.g. "492 / 1011". */
   evenPhones?: string;
+  /** An internal link shown above "Next case study", e.g. related smaller work. */
+  related?: { label: string; sub?: string; href: string };
   blocks: Block[];
 };
 
@@ -301,6 +303,7 @@ export const casePages: CasePage[] = [
       { src: "phone-wallet.webp", alt: "The Apple Wallet pass", cap: "Apple Wallet pass" },
     ],
     evenPhones: "492 / 1011",
+    related: { label: "Seven more Vibes campaigns, briefly", sub: "Chipotle · PetSmart · Lane Bryant · Redbox · Pep Boys", href: "/work/vibes-campaigns" },
     blocks: [
       {
         kicker: "The challenge",
