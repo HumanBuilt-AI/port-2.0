@@ -4,14 +4,12 @@ import { SectionBadge } from "@/components/SectionBadge";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { RingingPhone } from "./RingingPhone";
 import { Typewriter } from "./Typewriter";
-import { Mailbox } from "./contact-art/Mailbox";
-import { PaperPlane } from "./contact-art/PaperPlane";
 import { TinCans } from "./contact-art/TinCans";
-import { Pigeon } from "./contact-art/Pigeon";
-const ARTS = { mailbox: Mailbox, plane: PaperPlane, cans: TinCans, pigeon: Pigeon } as const;
 
-/** Which illustration the contact section shows. Preview the other with ?art=typewriter or ?art=phone. */
-const CONTACT_ART: "phone" | "typewriter" = "phone";
+
+/** Which illustration the contact section shows. Preview another with ?art=cans, ?art=phone or ?art=typewriter. */
+type Art = "cans" | "phone" | "typewriter";
+const CONTACT_ART: Art = "cans";
 import { ArrowCircle } from "./ArrowCircle";
 import { ContactIcons } from "./ContactIcons";
 import { EMAIL } from "@/content/contact";
@@ -19,17 +17,16 @@ import { EMAIL } from "@/content/contact";
 const noop = () => () => {};
 const readArt = () => {
   const q = new URLSearchParams(window.location.search).get("art");
-  return q === "phone" || q === "typewriter" || (q && q in ARTS) ? (q as string) : (CONTACT_ART as string);
+  return q === "cans" || q === "phone" || q === "typewriter" ? q : CONTACT_ART;
 };
 
 const LINKS: [string, string][] = [["approach", "#flow"], ["work", "#work"], ["about", "#about"]];
 
-/** Contact: a ringing phone on a coral splash that grows with scroll, plus the footer. */
+/** Contact: a tin-can telephone (or the ringing phone) on a coral splash that grows with scroll, plus the footer. */
 export function ContactSection() {
   const ref = useRef<HTMLElement>(null);
   const [time, setTime] = useState("");
-  const art = useSyncExternalStore(noop, readArt, () => CONTACT_ART) as string;
-  const Alt = ARTS[art as keyof typeof ARTS];
+  const art: Art = useSyncExternalStore(noop, readArt, () => CONTACT_ART);
 
   // splash: --p goes 0 → 1 as the section scrolls into view
   useEffect(() => {
@@ -74,7 +71,7 @@ export function ContactSection() {
           </div>
           <a className="contact-art" href={`mailto:${EMAIL}`} aria-label="Email Scott">
             <span className="splash" aria-hidden="true"><i className="s1" /><i className="s2" /><i className="s3" /></span>
-            {Alt ? <Alt className="rp-svg" /> : art === "typewriter" ? <Typewriter className="rp-svg" /> : <RingingPhone className="rp-svg" />}
+            {art === "cans" ? <TinCans className="rp-svg" /> : art === "typewriter" ? <Typewriter className="rp-svg" /> : <RingingPhone className="rp-svg" />}
           </a>
         </div>
         <footer className="foot">
