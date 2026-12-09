@@ -1,11 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { Funnel_Display, Host_Grotesk } from "next/font/google";
 import "./globals.css";
 
-// Schibsted Grotesk (Google Fonts, SIL OFL): one variable file, weights 400-900, Latin subset only.
-// next/font downloads it at build time and serves it from our own domain, so there is no request to Google.
-const sans = Schibsted_Grotesk({
-  variable: "--font-sans",
+// Funnel Display for headings and Host Grotesk for body and UI (both Google Fonts, SIL OFL, variable 300-800,
+// Latin subset). next/font downloads them at build time and serves them from our own domain.
+const display = Funnel_Display({
+  variable: "--font-display",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const text = Host_Grotesk({
+  variable: "--font-text",
   subsets: ["latin"],
   display: "swap",
 });
@@ -26,7 +32,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={sans.variable}>
+    <html lang="en" className={`${display.variable} ${text.variable}`}>
       <body>{children}</body>
     </html>
   );
