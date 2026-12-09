@@ -1261,3 +1261,51 @@ a.a2-to:hover { color: var(--white); }
 .cs-related { margin-top: clamp(32px, 5vw, 72px); }
 .cs-related + .cs-next { margin-top: 16px; }
 @media (max-width: 640px) { .vc.even-phones { --phone-w: min(150px, calc(50% - 10px)); } }
+
+/* ---------- Floating menu bar (Dec 9) ----------
+   After the nav on lindy.ai: one bar, inset from the screen edges and capped in width, that sticks to the top.
+   Clear on the page at the very top; once the page moves it frosts into a pill with a hairline and a soft drop.
+   Replaces the full-width sticky bar (StickyBar.tsx, removed). NavScroll.tsx sets .scrolled / .on-night,
+   story-motion.js sets .on-coral. */
+html { scroll-padding-top: 88px; }
+.index, .index.cs-top { position: sticky; top: 0; z-index: 40; margin: 0; padding: calc(var(--gut) + env(safe-area-inset-top, 0px)) var(--gut) 0;
+  background: none; border-radius: 0; overflow: visible; pointer-events: none; color: var(--ink); }
+.index .in, .index.cs-top .in { pointer-events: auto; max-width: 1280px; height: 60px; margin: 0 auto; padding: 0 8px 0 22px; padding-block: 0;
+  display: flex; align-items: center; gap: 16px; border-radius: 30px; background: transparent; box-shadow: 0 0 0 1px transparent;
+  transition: background-color .45s ease, box-shadow .45s ease, color .45s ease; }
+.index.scrolled .in { background: color-mix(in srgb, var(--page) 80%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 0 0 1px rgba(26,26,26,.08), 0 8px 24px -12px rgba(26,26,26,.24); }
+.index.scrolled.on-night .in { background: color-mix(in srgb, var(--night) 72%, transparent); box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 8px 24px -12px rgba(0,0,0,.5); color: #F4F3EF; }
+.index.scrolled.on-coral .in { background: color-mix(in srgb, #FF8970 78%, transparent); box-shadow: 0 0 0 1px rgba(26,26,26,.1), 0 8px 24px -12px rgba(26,26,26,.24); }
+.index.on-night .hb-logo { color: #F4F3EF; }
+.index .wordmark.hb-logo { font-size: 38px; margin: 0 auto 0 0; transition: color .45s ease; }
+
+/* section links: soft pill on hover, sub-links in a dropdown card */
+.index .idx-row { flex: none; display: flex; gap: 2px; margin: 0; }
+.index .idx { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 22px; transition: background-color .2s ease; }
+.index .idx .ico { width: 18px; height: 22px; margin: 0; transform: none; opacity: .85; }
+.index .idx b { font: 400 16px/1 var(--text); letter-spacing: -0.005em; }
+.index .idx-l { color: inherit; }
+.index .idx-l::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* whole pill is the link */
+.index .idx:hover, .index .idx:focus-within { background: rgba(26,26,26,.06); }
+.index.on-night .idx:hover, .index.on-night .idx:focus-within { background: rgba(255,255,255,.1); }
+.index .idx-l:hover b, .index .idx:focus-within .idx-l b { text-decoration: none; }
+.index .idx:hover .ico, .index .idx:focus-within .ico { transform: none; opacity: 1; }
+.index .idx ul { left: 50%; top: calc(100% + 14px); translate: -50% 0; min-width: 168px; padding: 6px; border-radius: 16px; background: var(--page); color: var(--ink);
+  box-shadow: 0 0 0 1px rgba(26,26,26,.08), 0 28px 60px -24px rgba(26,26,26,.34); }
+.index .idx ul::before { inset: -18px 0 auto; height: 18px; }
+.index .idx ul a { border-radius: 10px; font-size: 15px; padding: 9px 12px; }
+.index .idx-l:focus-visible { outline: none; }
+.index .idx:has(.idx-l:focus-visible) { outline: 1px solid currentColor; outline-offset: 2px; }
+
+@media (max-width: 1100px) { .index .idx { padding: 0 11px; } }
+@media (max-width: 760px) {
+  .index .in, .index.cs-top .in { height: 56px; padding: 0 4px 0 18px; gap: 6px; }
+  .index .wordmark.hb-logo { font-size: 32px; margin: 0 auto 0 0; }
+  .index .idx-row { gap: 0; }
+  .index .idx { width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .index .idx .ico { width: 20px; height: 24px; }
+  .index .idx b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 360px) { .index .wordmark.hb-logo { font-size: 28px; } }
+@media (prefers-reduced-motion: reduce) { .index .in, .index .idx, .index .wordmark.hb-logo { transition: none; } }

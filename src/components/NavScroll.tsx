@@ -1,0 +1,36 @@
+"use client";
+import { useEffect } from "react";
+
+/**
+ * Drives the floating menu bar (.index). At the very top it sits on the page with no fill; once the page
+ * moves it frosts over into a pill (.scrolled). Over a dark card it flips to the light-on-dark version
+ * (.on-night). The coral flood at the end of Approach is handled in story-motion.js (.on-coral).
+ */
+const NIGHT = ".hi, .hero, .brand, .cs-hero, .cs-block.on-dark .cs-card, .cs-embed";
+
+export function NavScroll() {
+  useEffect(() => {
+    const nav = document.getElementById("index");
+    if (!nav) return;
+    const pill = nav.querySelector(".in") as HTMLElement | null;
+    let raf = 0;
+    const frame = () => {
+      raf = 0;
+      nav.classList.toggle("scrolled", window.scrollY > 4);
+      const r = (pill ?? nav).getBoundingClientRect();
+      const y = r.top + r.height / 2;
+      let night = false;
+      document.querySelectorAll(NIGHT).forEach((el) => {
+        const b = el.getBoundingClientRect();
+        if (b.top <= y && b.bottom > y && b.left < r.right && b.right > r.left) night = true;
+      });
+      nav.classList.toggle("on-night", night);
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    frame();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => { window.removeEventListener("scroll", queue); window.removeEventListener("resize", queue); if (raf) cancelAnimationFrame(raf); };
+  }, []);
+  return null;
+}

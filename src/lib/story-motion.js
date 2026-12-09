@@ -20,7 +20,7 @@ export function startStory(gsap, ScrollTrigger) {
     var r = el.getBoundingClientRect(), total = el.offsetHeight - window.innerHeight;
     return total <= 0 ? 1 : clamp(-r.top / total, 0, 1);
   }
-  var hero = $('hero'), flow = $('flow'), brand = $('brand'), bar = $('bar'), index = $('index');
+  var hero = $('hero'), flow = $('flow'), brand = $('brand'), index = $('index');
   // Lazy asks that earn the generic draft below them. One plays per pass; scroll back to the top and the next one types.
   var PROMPTS = [
     'Write a portfolio homepage for Scott. Make it pop.',
@@ -100,16 +100,11 @@ export function startStory(gsap, ScrollTrigger) {
     }
     $('s-cta-t').textContent = open ? 'You’re in' : comps ? 'Hold to open' : voice ? 'Take me upstairs' : 'Check in';
   }
+  // The floating menu (.index) frosts and flips light-on-dark in NavScroll.tsx; only the coral flood lives here.
   function barFrame() {
-    var past = index.getBoundingClientRect().bottom < 0;
-    bar.classList.toggle('show', past);
-    bar.setAttribute('aria-hidden', past ? 'false' : 'true');
-    bar.querySelectorAll('a').forEach(function (a) { a.tabIndex = past ? 0 : -1; });
-    var br = brand.getBoundingClientRect();
-    var hr = hero ? hero.getBoundingClientRect() : { top: 1, bottom: 0 };
+    var r = index.getBoundingClientRect(), y = r.top + r.height / 2 + 6;
     var flr = flow.getBoundingClientRect();
-    bar.classList.toggle('on-coral', (window.__flowFlood || 0) > .35 && flr.top <= 56 && flr.bottom > 56);
-    bar.classList.toggle('on-night', (br.top <= 56 && br.bottom > 56) || (hr.top <= 56 && hr.bottom > 56));
+    index.classList.toggle('on-coral', (window.__flowFlood || 0) > .35 && flr.top <= y && flr.bottom > y);
   }
   // FLOW: one ScrollTrigger walks the camera across the storyboard; each step builds as it reaches centre
   var flowAPI = (function () {

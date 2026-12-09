@@ -1,6 +1,5 @@
 import { IconSprite } from "@/components/IconSprite";
 import { SiteIndex } from "@/components/SiteIndex";
-import { StickyBar } from "@/components/StickyBar";
 import { HeroIntro } from "@/components/HeroIntro";
 import { FlowSection } from "@/components/flow/FlowSection";
 import { BrandSection } from "@/components/BrandSection";
@@ -16,7 +15,6 @@ export default function Home() {
     <>
       <IconSprite />
       <SiteIndex />
-      <StickyBar />
       <main id="top">
         <HeroIntro />
         <CaseStudies />

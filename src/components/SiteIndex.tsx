@@ -1,8 +1,11 @@
 import { BrandMark } from "@/components/BrandMark";
 import { RESUME_PDF } from "@/content/contact";
+import { NavScroll } from "@/components/NavScroll";
 /**
- * Top-of-page menu: a small gold robot (home) with the sections on one row beside it.
- * Each section's sub-links stay hidden and slide down on hover or keyboard focus.
+ * The menu: a floating bar, inset from the screen edges, that sticks to the top as you scroll
+ * (clear at the very top, a frosted pill once the page moves; NavScroll sets the state).
+ * Gold robot + wordmark (home) on the left, sections on the right. Each section's sub-links
+ * drop down on hover or keyboard focus. On phones the sections show as icons only.
  */
 const LI = "https://www.linkedin.com/in/scottgaletto";
 // Studio is hidden for now. To restore it, add this back to `sections` (after work):
@@ -18,6 +21,7 @@ const sections: { icon: string; label: string; href: string; subs: [string, stri
 export function SiteIndex() {
   return (
     <header className="index" id="index">
+      <NavScroll />
       <div className="in">
         <BrandMark className="wordmark" href="#top" label="humanbuiltAI, Scott Galetto, back to the top" />
         <nav className="idx-row" aria-label="Sections">
