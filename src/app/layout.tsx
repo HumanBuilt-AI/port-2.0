@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Funnel_Display, Host_Grotesk } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@/components/Analytics";
 
 // Funnel Display for headings and Host Grotesk for body and UI (both Google Fonts, SIL OFL, variable 300-800,
 // Latin subset). next/font downloads them at build time and serves them from our own domain.
@@ -33,7 +34,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${text.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
