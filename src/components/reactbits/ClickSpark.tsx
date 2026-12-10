@@ -5,8 +5,8 @@
  *  - `as`: wrap in a span (inline-flex, no 100% size) so it can sit around a single link or button.
  *  - colour: "currentColor" or "var(--x)" resolve from the wrapper's computed style at each click,
  *    so one CSS custom property (--spark) can set it per page.
- *  - `hold`: a plain click on a link inside waits this many ms, then follows it, so the spark is seen
- *    before the page changes. Modified clicks (new tab, etc.) are left alone.
+ *  - `hold`: a plain click on a same-tab link inside waits this many ms, then follows it, so the spark is
+ *    seen before the page changes. New-tab links (target=_blank) and modified clicks are left alone.
  *  - reduced motion: no sparks at all (upstream drew a shorter burst), and no hold.
  */
 
@@ -481,6 +481,9 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
         if (replaying || !wait || event.defaultPrevented || motionQuery.matches) return;
         const link = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
         if (!link || !root.contains(link) || link.hasAttribute('download')) return;
+        // port-2.0: new-tab links open at once. A replayed click is no longer a user gesture in every
+        // browser (Safari can drop it into the same window), and the old page stays put behind the new tab.
+        if (link.target && link.target !== '_self') return;
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         event.stopPropagation();

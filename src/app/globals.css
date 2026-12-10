@@ -496,7 +496,7 @@ h3 { font-weight: 600; font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -0.0
 .numeral { font: 500 clamp(120px, 15vw, 240px)/.78 var(--display); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
 .fine { font: 500 13px/1.4 var(--text); letter-spacing: 0; color: var(--faint); margin: 0; }
 .arc { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border: 1px solid currentColor; border-radius: 50%; }
-.arc svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s ease; }
+.arc svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s ease; }
 /* Selected work head: title left, big count right */
 .cases-head { align-items: end; }
 .cases-head .h2 { font-size: clamp(48px, 6.4vw, 96px); line-height: .95; letter-spacing: -0.04em; }
