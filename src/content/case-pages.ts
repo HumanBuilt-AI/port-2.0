@@ -168,7 +168,7 @@ export const casePages: CasePage[] = [
     soft: "we see risk.",
     lede: "For Aon, I redesigned a dense climate risk tool around a map, with every bit of the data still underneath. Climate models are complicated enough. The interface didn’t need to be.",
     meta: [
-      ["Role", "Experience Designer / Front-End Developer"],
+      ["Role", "Experience design and front‑end development"],
       ["Focus", "Data visualization, interaction design, prototyping, AI-assisted exploration"],
       ["Deliverables", "Product concept, wireframes, UI system, interactive states"],
       ["Built with", "Figma, then a React.js and three.js prototype"],
@@ -286,10 +286,10 @@ export const casePages: CasePage[] = [
     soft: "turned into a free burrito.",
     lede: "One day in February, Chipotle closed every U.S. restaurant for an afternoon and asked customers to text for a free burrito. At Vibes, I designed what they saw next: a landing page where a stop-motion burrito unwrapped itself on the way to their coupon.",
     meta: [
-      ["Role", "Experience design, animation and production assets"],
+      ["Role", "Experience design and animation"],
       ["Team", "Vibes Mobile Solutions Group"],
       ["Deliverables", "Landing page concept, wireframes, stop-motion animation, dev-ready assets"],
-      ["Platform", "SMS short code / mobile web / Apple Wallet"],
+      ["Platform", "SMS short code, mobile web, Apple Wallet"],
     ],
     short: {
       problem: "Every Chipotle in the country closed for lunch, with the press watching. The apology had to work nationwide, within hours.",
@@ -382,9 +382,9 @@ export const casePages: CasePage[] = [
     soft: "to under five.",
     lede: "I led the redesign of a dated, confusing loan eligibility form. The same questions now arrive one at a time in a chat, answered with a tap, a slider or a short field.",
     meta: [
-      ["Role", "Creative Director"],
-      ["Scope", "UI design, interaction design, mobile usability"],
-      ["Built with", "Prototyped in Adobe XD and Figma. Built in React.js with Storybook by the internal dev teams"],
+      ["Role", "Creative direction and UX design"],
+      ["Focus", "UI design, interaction design, mobile usability"],
+      ["Built with", "Adobe XD and Figma prototypes, built in React.js and Storybook by the internal dev teams"],
       ["Testing", "A/B tested against a one-question-per-page flow"],
     ],
     short: {
@@ -486,8 +486,9 @@ export const casePages: CasePage[] = [
     soft: "two screens.",
     lede: "A shopper texts a keyword and their phone pairs with an in-store iPad. They flick a lasso off the phone and it lands on the iPad, one continuous throw across two screens.",
     meta: [
-      ["Role", "Creative tech lead"],
-      ["Team", "Front-end developers, graphic designers"],
+      ["Role", "Creative technology and interaction design"],
+      ["Team", "Led front-end developers and graphic designers"],
+      ["Deliverables", "Wireframes, phone-to-iPad pairing, swipe-to-throw interaction"],
       ["Platform", "Mobile web, iPad kiosk, SMS, WebSockets"],
     ],
     short: {
@@ -563,10 +564,10 @@ export const casePages: CasePage[] = [
     soft: "in fans’ hands.",
     lede: "Verizon wanted IndyCar fans to do more than wander through its tent. I led art direction and the front-end build of a mobile web race-day companion with a VR seat in the cockpit.",
     meta: [
-      ["Role", "Art Director / Front-End Developer"],
+      ["Role", "Art direction and front‑end development"],
       ["Focus", "Event engagement, mobile experience, immersive activation"],
       ["Deliverables", "Mobile web app and connected VR experience"],
-      ["Platform", "Verizon demo devices / attendee phones"],
+      ["Platform", "Verizon demo devices, attendee phones"],
     ],
     short: {
       problem: "Verizon’s tent had two jobs during a busy race weekend: show off new demo phones, and give fans something useful enough to stop for.",
