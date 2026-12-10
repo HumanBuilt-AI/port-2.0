@@ -81,7 +81,7 @@ export function BellaDeck({ onEnlarge }: { onEnlarge: (v: Enlarge) => void }) {
           );
         })}
         <button type="button" className="deck-zoom" onClick={() => onEnlarge({ set: bella.states.map((s) => s.photo), i: idx })} aria-label={`Enlarge: ${cur.photo.alt}`}>
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
       </div>
       <span id="bella-how" className="sr-only">Press the arrow keys, or tap or swipe the photo, to see the next one.</span>

@@ -161,7 +161,7 @@ export function WanderGallery({ onEnlarge }: { onEnlarge: (v: Enlarge) => void }
           );
         })}
         <span className="wg-zoom" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5" /></svg>
+          <svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" /></svg>
         </span>
       </div>
 
