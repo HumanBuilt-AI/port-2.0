@@ -550,7 +550,7 @@ h3 { font-weight: 600; font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -0.0
 .cs-meta dd { margin: 0; font-size: 15px; line-height: 1.4; }
 .cs-meta > div:first-child { background: var(--role, #D4BEFC); border-color: var(--role, #D4BEFC); color: var(--ink); padding: 22px 26px; }
 .cs-meta > div:first-child dt { color: rgba(22, 22, 22, .58); }
-.cs-meta > div:first-child dd { font: 500 clamp(22px, 2.2vw, 30px)/1.1 var(--display); letter-spacing: -0.015em; }
+.cs-meta > div:first-child dd { font: 500 clamp(18px, 1.76vw, 24px)/1.15 var(--display); letter-spacing: -0.01em; }
 .cs-disclaimer { padding: 0 4px; }
 
 .cs-short { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
