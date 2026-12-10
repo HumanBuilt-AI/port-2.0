@@ -10,6 +10,7 @@ import { ArrowCircle } from "@/components/ArrowCircle";
 import { SectionBadge } from "@/components/SectionBadge";
 import { CaseIcon } from "@/components/CaseIcon";
 import { CaseHeroArt, hasCaseHeroArt } from "@/components/CaseHeroArt";
+import { ResultLine } from "@/components/ResultLine";
 import { RobotInit } from "@/components/RobotInit";
 
 export function generateStaticParams() {
@@ -183,10 +184,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             {(["problem", "approach", "result"] as const).map((k) => (
               <div key={k}>
                 <span className="cs-lab">{k[0].toUpperCase() + k.slice(1)}</span>
-                <p>{k === "result" ? <span className="hl">{p.short[k]}</span> : p.short[k]}</p>
+                <p>{p.short[k]}</p>
               </div>
             ))}
           </section>
+          <ResultLine />
 
           <dl className="cs-meta">
             {p.meta.map(([k, v]) => (

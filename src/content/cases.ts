@@ -16,7 +16,7 @@ export type Study = {
   logoW: number;
   /** Hover spotlight tint (React Bits SpotlightCard): the card art's main fill, multiplied over the art. */
   spot: string;
-  /** The case page result highlight colour (the underline under "Result"); one palette colour per study. */
+  /** The case page result colour (the bar above "Result"); one palette colour per study. */
   role: string;
   /** Hidden studies keep their files but drop off the site (grid, case page, nav). */
   hidden?: boolean;
