@@ -1313,3 +1313,29 @@ html { scroll-padding-top: 88px; }
 }
 @media (max-width: 360px) { .index .wordmark.hb-logo { font-size: 28px; } }
 @media (prefers-reduced-motion: reduce) { .index .in, .index .idx, .index .wordmark.hb-logo { transition: none; } }
+
+/* tin-can telephone (contact art): string draws on, cans pop in; JS drives the twang, the "hi" and the cursor turn */
+.tc .tc-string { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.tc-far, .tc-near, .tc-far-in { transform-box: view-box; }
+.tc-far { transform-origin: 300px 126px; }
+.tc-near { transform-origin: 208px 256px; }
+.tc-far-in { transform-origin: 320px 100px; transform: scale(0); }
+.tc .tc-near { transform: scale(0) rotate(-20deg); }
+.tc.is-in .tc-near { transform: none; transition: transform .7s cubic-bezier(.3,1.6,.5,1); }
+.tc.is-in .tc-far-in { transform: none; transition: transform .6s cubic-bezier(.3,1.6,.5,1) .55s; }
+.tc.is-pluck .tc-far { animation: tcjolt .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes tcjolt { 30% { transform: rotate(-9deg) translate(4px, -4px); } }
+.tc-hi { font: 700 26px/1 var(--display); fill: var(--ink); letter-spacing: -0.01em; opacity: 0; }
+.tc-buzz path { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.tc.is-buzz .tc-buzz path { animation: tcbuzz .9s cubic-bezier(.3,.7,.3,1) calc(var(--i) * 45ms) both; }
+@keyframes tcbuzz { 45% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+.tc.is-buzz .tc-near { animation: tcjig .07s linear 8 alternate; }
+@keyframes tcjig { to { transform: rotate(2.5deg); } }
+/* reduced motion: the finished picture, "hi" halfway down the string */
+.tc.is-still .tc-string { stroke-dashoffset: 0; }
+.tc.is-still .tc-far-in, .tc.is-still .tc-near { transform: none; }
+.tc.is-still .tc-hi { opacity: 1; }
+.tc.is-still .tc-buzz path { stroke-dashoffset: 0; }
+
+/* whole-pixel hatch: 2 screen px at any size, snapped to the pixel grid */
+.ca-hatch { stroke-width: 2px; vector-effect: non-scaling-stroke; shape-rendering: crispEdges; opacity: .2; }
