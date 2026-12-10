@@ -28,7 +28,7 @@ export const vibesIntro = {
   soft: "one small screen.",
   lede: "Before every brand had an app, the text message did the heavy lifting. At Vibes I designed, and often built, the mobile pages behind a retailer’s texts: the swipe, the spin, the reveal. Here are seven, briefly.",
   meta: [
-    ["Role", "Creative design, some front-end development"],
+    ["Role", "Creative design and front‑end development"],
     ["Agency", "Vibes"],
     ["Copy", "Erika Geller"],
     ["Clients", "Chipotle, PetSmart, Lane Bryant, Redbox, Pep Boys"],

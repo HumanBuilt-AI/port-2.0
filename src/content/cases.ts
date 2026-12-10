@@ -16,6 +16,8 @@ export type Study = {
   logoW: number;
   /** Hover spotlight tint (React Bits SpotlightCard): the card art's main fill, multiplied over the art. */
   spot: string;
+  /** Fill of the Role credit card on the case page; one palette colour per study so the rows differ. */
+  role: string;
   /** Hidden studies keep their files but drop off the site (grid, case page, nav). */
   hidden?: boolean;
 };
@@ -32,6 +34,7 @@ const allStudies: Study[] = [
       "My own app turns a small business’s messy logo, PDFs and photos into a kit AI can follow, then art-directs on-brand posts that explain their choices.",
     logoW: 21,
     spot: "#FFE99D",
+    role: "#FEE68C",
   },
   {
     slug: "aon-horizon",
@@ -43,6 +46,7 @@ const allStudies: Study[] = [
       "A climate-risk visualizer rebuilt around the questions people bring to it, with a conversational layer for asking the data.",
     logoW: 16,
     spot: "#DDCCFD",
+    role: "#FF8970",
   },
   {
     slug: "chipotle-raincheck",
@@ -53,6 +57,7 @@ const allStudies: Study[] = [
     blurb: "The text-to-Wallet campaign that drew 5.3 million requests in about five hours.",
     logoW: 13,
     spot: "#DDCCFD",
+    role: "#FEE68C",
   },
   {
     slug: "creditninja",
@@ -63,6 +68,7 @@ const allStudies: Study[] = [
     blurb: "A loan eligibility flow redesigned as a conversation, with a 40% lift in completion.",
     logoW: 19,
     spot: "#FFE99D",
+    role: "#FDD5DD",
   },
   {
     slug: "sauza-lasso",
@@ -74,6 +80,7 @@ const allStudies: Study[] = [
       "A phone-to-iPad in-store game that won a Verizon Partner Innovation Award for its use of WebSockets.",
     logoW: 12,
     spot: "#DDCCFD",
+    role: "#DCF26A",
   },
   {
     slug: "verizon-indycar",
@@ -85,6 +92,7 @@ const allStudies: Study[] = [
       "A mobile web and VR activation that lifted engagement with Ways to Win by 124% over the prior year.",
     logoW: 20,
     spot: "#DDCCFD",
+    role: "#D4BEFC",
   },
 ];
 

@@ -179,7 +179,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             </div>
           </section>
 
-          <dl className="cs-meta">
+          <dl className="cs-meta" style={{ "--role": s.role } as React.CSSProperties}>
             {p.meta.map(([k, v]) => (
               <div key={k}>
                 <dt className="fine">{k}</dt>
