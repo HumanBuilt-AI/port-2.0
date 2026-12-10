@@ -38,6 +38,8 @@ function fromOf(el: Element): string {
 }
 
 function onClick(e: MouseEvent) {
+  // the click spark (Spark.tsx) holds a link click and replays it with link.click(); count only the real one
+  if (!e.isTrusted) return;
   if (e.type === "auxclick" && e.button !== 1) return;
   const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
   if (!a) return;
