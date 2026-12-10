@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
 import { NavScroll } from "@/components/NavScroll";
 import { ArrowCircle } from "@/components/ArrowCircle";
+import { Spark } from "@/components/Spark";
 import { SectionBadge } from "@/components/SectionBadge";
 import { RobotInit } from "@/components/RobotInit";
 import { CaseHeroArt } from "@/components/CaseHeroArt";
@@ -59,9 +60,11 @@ function Campaign({ c, i }: { c: VibesCampaign; i: number }) {
           {c.extra && (
             <>
               {" · "}
-              <a href={c.extra.href} target="_blank" rel="noopener">
-                {c.extra.label} ↗
-              </a>
+              <Spark>
+                <a href={c.extra.href} target="_blank" rel="noopener">
+                  {c.extra.label} ↗
+                </a>
+              </Spark>
             </>
           )}
           {" · "}
@@ -91,10 +94,12 @@ export default function VibesCampaignsPage() {
         <NavScroll />
         <div className="in">
           <BrandMark className="wordmark" href="/" label="humanbuiltAI, Scott Galetto, back home" />
-          <Link className="cs-back" href="/#work">
-            <ArrowCircle dir="w" />
-            <span>All work</span>
-          </Link>
+          <Spark>
+            <Link className="cs-back" href="/#work">
+              <ArrowCircle dir="w" />
+              <span>All work</span>
+            </Link>
+          </Spark>
         </div>
       </header>
 

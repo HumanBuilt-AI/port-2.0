@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
 import { NavScroll } from "@/components/NavScroll";
+import { Spark } from "@/components/Spark";
 import { ScaledEmbed } from "@/components/ScaledEmbed";
 import { notFound } from "next/navigation";
 import { studies } from "@/content/cases";
@@ -101,9 +102,11 @@ function Section({ b, i, slug }: { b: Block; i: number; slug: string }) {
           {b.embed.note && (
             <figcaption className="fine">
               {b.embed.note}{" "}
-              <a href={b.embed.src} target="_blank" rel="noopener">
-                Open in a new tab ↗
-              </a>
+              <Spark>
+                <a href={b.embed.src} target="_blank" rel="noopener">
+                  Open in a new tab ↗
+                </a>
+              </Spark>
             </figcaption>
           )}
         </figure>
@@ -126,10 +129,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         <NavScroll />
         <div className="in">
           <BrandMark className="wordmark" href="/" label="humanbuiltAI, Scott Galetto, back home" />
-          <Link className="cs-back" href="/#work">
-            <ArrowCircle dir="w" />
-            <span>All work</span>
-          </Link>
+          <Spark>
+            <Link className="cs-back" href="/#work">
+              <ArrowCircle dir="w" />
+              <span>All work</span>
+            </Link>
+          </Spark>
         </div>
       </header>
 
@@ -167,12 +172,14 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             <div className="cs-hero-foot">
               <p className="lede">{p.lede}</p>
               {p.links && (
-                <div className="cs-links">
+                <div className="cs-links" style={{ "--spark": s.role } as React.CSSProperties}>
                   {p.links.map((l) => (
-                    <a key={l.href} href={l.href} target="_blank" rel="noopener">
-                      <span>{l.label}</span>
-                      <ArrowCircle />
-                    </a>
+                    <Spark key={l.href}>
+                      <a href={l.href} target="_blank" rel="noopener">
+                        <span>{l.label}</span>
+                        <ArrowCircle />
+                      </a>
+                    </Spark>
                   ))}
                 </div>
               )}
