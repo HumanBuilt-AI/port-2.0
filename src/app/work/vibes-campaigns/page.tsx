@@ -121,7 +121,7 @@ export default function VibesCampaignsPage() {
             </div>
           </section>
 
-          <dl className="cs-meta" style={{ "--role": "#D4BEFC" } as React.CSSProperties}>
+          <dl className="cs-meta">
             {vibesIntro.meta.map(([k, v]) => (
               <div key={k}>
                 <dt className="fine">{k}</dt>

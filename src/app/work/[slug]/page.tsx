@@ -10,6 +10,7 @@ import { ArrowCircle } from "@/components/ArrowCircle";
 import { SectionBadge } from "@/components/SectionBadge";
 import { CaseIcon } from "@/components/CaseIcon";
 import { CaseHeroArt, hasCaseHeroArt } from "@/components/CaseHeroArt";
+import { ResultLine } from "@/components/ResultLine";
 import { RobotInit } from "@/components/RobotInit";
 
 export function generateStaticParams() {
@@ -179,7 +180,17 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             </div>
           </section>
 
-          <dl className="cs-meta" style={{ "--role": s.role } as React.CSSProperties}>
+          <section className="cs-short" aria-label="The short version" style={{ "--role": s.role } as React.CSSProperties}>
+            {(["problem", "approach", "result"] as const).map((k) => (
+              <div key={k}>
+                <span className="cs-lab">{k[0].toUpperCase() + k.slice(1)}</span>
+                <p>{p.short[k]}</p>
+              </div>
+            ))}
+          </section>
+          <ResultLine />
+
+          <dl className="cs-meta">
             {p.meta.map(([k, v]) => (
               <div key={k}>
                 <dt className="fine">{k}</dt>
@@ -188,15 +199,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             ))}
           </dl>
           {p.disclaimer && <p className="fine cs-disclaimer">{p.disclaimer}</p>}
-
-          <section className="cs-short" aria-label="The short version">
-            {(["problem", "approach", "result"] as const).map((k, i) => (
-              <div key={k} className={i === 2 ? "on-dark" : ""}>
-                <span className={`pill${i === 2 ? " on-dark" : ""}`}>{k}</span>
-                <p>{p.short[k]}</p>
-              </div>
-            ))}
-          </section>
 
           {p.heroSet ? (
             <div className="cs-media phones cs-lead">
