@@ -6,7 +6,7 @@ import { useEffect } from "react";
  * moves it frosts over into a pill (.scrolled). Over a dark card it flips to the light-on-dark version
  * (.on-night). .drop-night says a dark card sits where the dropdowns open, so they switch to smoked glass. The coral flood at the end of Approach is handled in story-motion.js (.on-coral).
  */
-const NIGHT = ".hi, .hero, .brand, .cs-hero, .cs-block.on-dark .cs-card, .cs-embed";
+const NIGHT = ".hi, .hero, .brand, .cs-hero, .cs-block.on-dark .cs-card, .cs-embed, .cs-next";
 
 export function NavScroll() {
   useEffect(() => {
