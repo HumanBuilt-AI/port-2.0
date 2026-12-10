@@ -5,7 +5,6 @@ import { NavScroll } from "@/components/NavScroll";
 import { ArrowCircle } from "@/components/ArrowCircle";
 import { SectionBadge } from "@/components/SectionBadge";
 import { RobotInit } from "@/components/RobotInit";
-import { CaseHeroArt } from "@/components/CaseHeroArt";
 import { vibesCampaigns, vibesIntro, type VibesCampaign } from "@/content/vibes";
 
 /**
@@ -112,8 +111,10 @@ export default function VibesCampaignsPage() {
                   {vibesIntro.title} <span className="soft">{vibesIntro.soft}</span>
                 </h1>
               </div>
-              <div className="cs-hero-side has-art">
-                <CaseHeroArt slug="vibes-campaigns" />
+              <div className="cs-hero-side">
+                <span className="numeral" aria-hidden="true">
+                  07
+                </span>
               </div>
             </div>
             <div className="cs-hero-foot">
