@@ -199,7 +199,8 @@ export function startStory(gsap, ScrollTrigger) {
       var p = reduce ? 1 : Math.min(1, pAll / f), fl = reduce ? 0 : seg(pAll, f + .02, .97);
       // 06 ship it: coral floods the whole page from the rocket
       var x = reduce ? 0 : -start + p * maxX;
-      ft.style.transform = 'translate3d(' + (-x).toFixed(1) + 'px,0,0)';
+      // whole pixels only: the track is its own layer, and a fractional offset resamples every caption and line in it
+      ft.style.transform = 'translate3d(' + Math.round(-x) + 'px,0,0)';
       window.__flowFlood = fl;
       if (fl > 0) {
         var fr = flood.getBoundingClientRect(), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;

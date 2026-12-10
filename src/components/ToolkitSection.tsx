@@ -257,7 +257,7 @@ export function ToolkitSection() {
 
           {cur && (
             <button type="button" className="tm-back" onClick={back}>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8 H3 M7 4 L3 8 L7 12" /></svg>
+              <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M11.5 7.5 H2.5 M6 4 L2.5 7.5 L6 11" /></svg>
               All stacks
             </button>
           )}
