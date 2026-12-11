@@ -128,6 +128,19 @@ export function startStory(gsap, ScrollTrigger) {
       if (OB[k + '-arrow']) t.from(q(key('arrow')), { x: -36, opacity: 0, duration: .25, ease: 'power2.out' }, 0);
       if (OB[k + '-blob']) t.from(q(key('blob')), { scale: 0, svgOrigin: org(OB[k + '-blob'], .5, .55), duration: .5 }, .05);
       var objs = Object.keys(OB).filter(function (o) { return o.indexOf(k + '-o') === 0 || o.indexOf(k + '-k') === 0; }).sort(function (a, b) { return OB[a][0] - OB[b][0]; });
+      if (k === 0) {
+        // 01 the mess: the character pops up, then everything it has to deal with bursts out of its head and lands in a pile
+        var head = [OB['0-char'][0] + (OB['0-char'][2] - OB['0-char'][0]) * .4, OB['0-char'][1] + 10];
+        t.from(q(key('char')), { scaleY: .1, scaleX: .6, opacity: 0, svgOrigin: org(OB['0-char'], .5, 1), duration: .45, ease: 'back.out(2.2)' }, .2);
+        var pile0 = objs.filter(function (o) { return o.charAt(2) === 'k' || o === '0-o299'; }), bits = objs.filter(function (o) { return pile0.indexOf(o) < 0; });
+        pile0.forEach(function (o, i) {
+          var b = OB[o], cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+          t.from(q(key(o.slice(2))), { x: head[0] - cx, y: head[1] - cy, scale: .1, opacity: 0, rotation: (i % 2 ? 1 : -1) * (60 + i * 25), svgOrigin: cx + ' ' + cy, duration: .7, ease: 'back.out(1.3)' }, .5 + i * .08);
+        });
+        bits.forEach(function (o, i) { t.from(q(key(o.slice(2))), { scale: 0, opacity: 0, svgOrigin: org(OB[o], .5, .5), duration: .3 }, 1 + i * .02); });
+        tl[k] = t;
+        return t;
+      }
       objs.forEach(function (o, i) { var card = o.charAt(2) === 'k'; t.from(q(key(o.slice(2))), { scale: card ? .15 : .3, opacity: 0, rotation: card ? (i % 2 ? 70 : -70) : (i % 2 ? 8 : -8), svgOrigin: org(OB[o], .5, .5), duration: card ? .45 : .35 }, .22 + i * (.3 / Math.max(1, objs.length))); });
       var cb = OB[k + '-char'];
       if (cb) t.from(q(key('char')), k === 5 ? { scale: .2, opacity: 0, svgOrigin: org(cb, .2, 1), duration: .45 } : { scaleY: .1, scaleX: .6, opacity: 0, svgOrigin: org(cb, .5, 1), duration: .45, ease: 'back.out(2.2)' }, .4);
@@ -222,8 +235,8 @@ export function startStory(gsap, ScrollTrigger) {
       for (var k = 0; k < 6; k++) {
         var left = (PL[k] + k * GAP) * s - x, c = (left + (PR[k] + k * GAP) * s - x) / 2;
         var pr = reduce ? 1 : (k === 0 ? 1 : seg(c, vw * .98, vw * .55));
-        // step 01 is driven by its own trigger below; the rest build when they first need to move
-        if (tl[k] || reduce || (k && pr > 0)) build(k).progress(pr);
+        // step 01 plays on its own trigger below; the rest build as they scroll in
+        if (reduce || (k && (tl[k] || pr > 0))) build(k).progress(pr);
         if (pr > .5) idx = k + 1;
         if (k) { var th = threads[k - 1]; th.style.strokeDashoffset = th._l * (1 - (reduce ? 1 : seg(c, vw * 1.35, vw * .9))); }
       }
@@ -236,8 +249,10 @@ export function startStory(gsap, ScrollTrigger) {
       G.registerPlugin(ScrollTrigger);
       ScrollTrigger.addEventListener('refreshInit', layout);
       ScrollTrigger.create({ trigger: flow, start: 'top top', end: 'bottom bottom', scrub: .9, onUpdate: function (st) { render(st.progress); } });
-      // step 01 builds as the section arrives
-      ScrollTrigger.create({ trigger: flow, start: 'top 75%', end: 'top 5%', scrub: .6, onUpdate: function (st) { build(0).progress(st.progress); }, onLeave: function () { build(0).progress(1); } });
+      // step 01 plays once its drawing is well into view, and resets when you scroll back above the section
+      build(0).progress(0);
+      ScrollTrigger.create({ trigger: art, start: 'top 72%', onEnter: function () { build(0).timeScale(1).play(); }, onLeaveBack: function () { build(0).pause().progress(0); } });
+      if (flow.getBoundingClientRect().top < window.innerHeight * .5) build(0).progress(1);
       // re-measure when the heading changes height (web fonts landing, the counter wrapping on narrow iPads)
       var headEl = document.querySelector('.flow-head'), headH = headEl.offsetHeight, rT;
       var reflow = function () { var h = headEl.offsetHeight; if (h === headH) return; headH = h; clearTimeout(rT); rT = setTimeout(function () { ScrollTrigger.refresh(); }, 120); };
