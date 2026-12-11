@@ -109,8 +109,8 @@ export function BrandSection() {
                 </div>
                 <div className="brand-foot">
                   <span className="foot" data-for="chipotle"><span className="tag"><i></i>real brand</span> <span>Chipotle is real, and so is the last screen: the RAINCHECK page I designed at Vibes. <Link href="/work/chipotle-raincheck">See the case study</Link></span></span>
-                  <span className="foot" data-for="lateplate" hidden><span className="tag"><i></i>made-up brand</span> <span>Late Plate is fictional. The idea isn’t: set the system up once and every agent starts on brand.</span></span>
-                  <span className="foot" data-for="alibi" hidden><span className="tag"><i></i>made-up brand</span> <span>The Alibi is fictional. The idea isn’t: set the system up once and every agent starts on brand.</span></span>
+                  <span className="foot" data-for="lateplate" hidden><span className="tag"><i></i>made-up brand</span> <span>Late Plate is made up, but I designed it. The idea is real: set the system up once and every agent starts on brand.</span></span>
+                  <span className="foot" data-for="alibi" hidden><span className="tag"><i></i>made-up brand</span> <span>The Alibi is made up, but I designed it. The idea is real: set the system up once and every agent starts on brand.</span></span>
                 </div>
               </div>
               <div className="phone-col">
