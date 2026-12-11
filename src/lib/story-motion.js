@@ -141,9 +141,17 @@ export function startStory(gsap, ScrollTrigger) {
         tl[k] = t;
         return t;
       }
-      objs.forEach(function (o, i) { var card = o.charAt(2) === 'k'; t.from(q(key(o.slice(2))), { scale: card ? .15 : .3, opacity: 0, rotation: card ? (i % 2 ? 70 : -70) : (i % 2 ? 8 : -8), svgOrigin: org(OB[o], .5, .5), duration: card ? .45 : .35 }, .22 + i * (.3 / Math.max(1, objs.length))); });
+      // opacity gets its own short tween: a long fade leaves stacked pieces half see-through, which reads as broken art if the scroll stops there
+      objs.forEach(function (o, i) {
+        var card = o.charAt(2) === 'k', at = .22 + i * (.3 / Math.max(1, objs.length)), el = q(key(o.slice(2)));
+        t.from(el, { scale: card ? .15 : .3, rotation: card ? (i % 2 ? 70 : -70) : (i % 2 ? 8 : -8), svgOrigin: org(OB[o], .5, .5), duration: card ? .45 : .35 }, at);
+        t.from(el, { opacity: 0, duration: .08, ease: 'none' }, at);
+      });
       var cb = OB[k + '-char'];
-      if (cb) t.from(q(key('char')), k === 5 ? { scale: .2, opacity: 0, svgOrigin: org(cb, .2, 1), duration: .45 } : { scaleY: .1, scaleX: .6, opacity: 0, svgOrigin: org(cb, .5, 1), duration: .45, ease: 'back.out(2.2)' }, .4);
+      if (cb) {
+        t.from(q(key('char')), k === 5 ? { scale: .2, svgOrigin: org(cb, .2, 1), duration: .45 } : { scaleY: .1, scaleX: .6, svgOrigin: org(cb, .5, 1), duration: .45, ease: 'back.out(2.2)' }, .4);
+        t.from(q(key('char')), { opacity: 0, duration: .1, ease: 'none' }, .4);
+      }
       tl[k] = t;
       return t;
     }
@@ -185,7 +193,7 @@ export function startStory(gsap, ScrollTrigger) {
     var vw0 = function () { return window.innerWidth; };
     var rkfly = art.querySelector('#rkfly');
     var flowHead = document.querySelector('.flow-head .in') || document.querySelector('.flow-head');
-    var puffs = q('[data-o="5-o282"],[data-o="5-o998"],[data-o="5-o145"]');
+    var puffs = q('[data-o="5-o282"],[data-o="5-o998"],[data-o="5-o145"],.rkbk');  // .rkbk: the cream behind the rocket, which stays put when she takes off
     function puff(v) { puffs.forEach(function (el) { el.style.fillOpacity = v; }); }
     var rocket = q('[data-o="5-char"]'); var s = 1, start = 0, maxX = 0, vw = 0, lastIdx = 0, f = 1, flood = $('fflood'), tr = 0;
     function layout() {
