@@ -168,6 +168,8 @@ svg { overflow: visible; }
 .fsteps .n { display: block; font: 500 calc(var(--s) * 27px)/1 var(--text); margin-bottom: calc(var(--s) * 10px); }
 .fsteps h3 { font: 700 calc(var(--s) * 40px)/1.05 var(--display); letter-spacing: -0.025em; white-space: nowrap; }
 .fsteps p { font: 400 calc(var(--s) * 21px)/1.25 var(--text); margin-top: calc(var(--s) * 10px); max-width: 22ch; }
+/* 06's caption sits beside the rocket: keep it narrow so it wraps before the sparkle */
+.fsteps #ft5 p { max-width: calc(var(--s) * 200px); }
 @media (max-width: 640px) {
   .ftrack { --H: min(46svh, 100svh - 440px, 112vw); bottom: 4svh; }
   /* phones: counter moves up beside the badge, step captions get fixed readable sizes, and layout() sizes the art to whatever room is left */
@@ -179,6 +181,7 @@ svg { overflow: visible; }
   .fsteps .n { font-size: 12px; margin-bottom: 5px; }
   .fsteps h3 { font-size: 21px; }
   .fsteps p { font-size: 13px; margin-top: 4px; }
+  .fsteps #ft5 p { max-width: 128px; }
 }
 @media (max-width: 640px) and (max-height: 600px) { .fh-lede { display: none; } }
 .static .flow .stage { padding-block: 200px 60px; overflow-x: auto; overflow-y: hidden; }
