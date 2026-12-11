@@ -2,7 +2,12 @@ import { SectionBadge } from "@/components/SectionBadge";
 import Link from "next/link";
 import { BriefHeading } from "@/components/BriefHeading";
 
-const PICKS = [["chipotle", "Chipotle"], ["lateplate", "Late Plate"], ["alibi", "The Alibi"]] as const;
+// the brand picker: key, name, what it is, and three colours from its tokens file
+const PICKS = [
+  { k: "chipotle", name: "Chipotle", kind: "Real client", sw: ["#A63C39", "#3B1F14", "#F6EFE6"] },
+  { k: "lateplate", name: "Late Plate", kind: "Made up", sw: ["#C8402A", "#E9B23A", "#F3EDE2"] },
+  { k: "alibi", name: "The Alibi", kind: "Made up", sw: ["#17152B", "#B9A58A", "#AA390F"] },
+] as const;
 
 /* Each screen starts as the same generic app and changes as the brand files switch on (story-motion.js
    toggles .tokens/.guard/.comps/.open on every .screen). Text with data-v/-c/-o swaps for the voice,
@@ -109,11 +114,17 @@ export function BrandSection() {
                 </div>
               </div>
               <div className="phone-col">
-                <div className="brief-pick" role="group" aria-label="Pick a brand for the demo">
-                  <span>Brief for</span>
-                  {PICKS.map(([k, label]) => (
-                    <button key={k} type="button" data-pick={k} aria-pressed={k === "chipotle"}>{label}</button>
-                  ))}
+                <div className="brief-pick">
+                  <p className="bp-lede" id="bp-lede">Pick a brand. Same prompt, only the files change.</p>
+                  <div className="bp-opts" role="group" aria-labelledby="bp-lede">
+                    {PICKS.map((o) => (
+                      <button key={o.k} type="button" data-pick={o.k} aria-pressed={o.k === "chipotle"}>
+                        <span className="bp-sw" aria-hidden="true">{o.sw.map((c) => <i key={c} style={{ background: c }} />)}</span>
+                        <span className="bp-name">{o.name}</span>
+                        <span className="bp-kind">{o.kind}</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
                 <div className="phone" id="bphone" aria-label="Phone mockup of a free burrito offer" role="group">
                   <ChipotleScreen />

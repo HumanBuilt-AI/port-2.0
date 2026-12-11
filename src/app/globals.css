@@ -345,11 +345,23 @@ button.cta { border: 0; width: 100%; font: inherit; cursor: default; -webkit-use
 .phone-col .phone { display: flex; flex-direction: column; }
 .phone-col .screen { flex: 1 1 0; min-height: 0; height: auto; }
 .phone-col { display: flex; flex-direction: column; align-items: center; gap: 16px; justify-self: center; }
-.brief-pick { display: flex; align-items: baseline; gap: 14px; font-size: 14px; color: #8A8A85; }
-.brief-pick button { font: inherit; color: #8A8A85; background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; text-decoration-thickness: 1px; transition: color .25s, text-decoration-color .25s; }
-.brief-pick button:hover { color: var(--white); }
-.brief-pick button[aria-pressed="true"] { color: var(--white); text-decoration-color: var(--sun); }
-.brief-pick button:focus-visible { outline: 1px solid var(--white); outline-offset: 3px; }
+.brief-pick { width: 340px; max-width: 100%; display: grid; gap: 10px; }
+.bp-lede { margin: 0; font-size: 13px; line-height: 1.4; color: #A3A39F; text-align: center; }
+.bp-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bp-opts button { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 8px; row-gap: 1px; align-items: center; text-align: left; font: inherit; color: #B9B9B5; background: transparent; border: 1px solid #3E3E3B; border-radius: 10px; padding: 8px 10px; cursor: pointer; transition: border-color .25s, background .25s, color .25s, transform .2s; }
+.bp-opts button:hover { border-color: #6A6A66; color: var(--white); }
+.bp-opts button:active { transform: translateY(1px); }
+.bp-opts button[aria-pressed="true"] { border-color: var(--white); background: #262624; color: var(--white); cursor: default; }
+.bp-opts button:focus-visible { outline: 1px solid var(--white); outline-offset: 3px; }
+.bp-sw { grid-row: 1 / 3; display: grid; grid-template-columns: repeat(3, 6px); gap: 2px; }
+.bp-sw i { width: 6px; height: 18px; border-radius: 1px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.bp-name { font-size: 14px; line-height: 1.2; white-space: nowrap; }
+.bp-kind { font-size: 11.5px; line-height: 1.2; color: #8A8A85; white-space: nowrap; }
+/* switching brands: the new screen comes in, and the agent files flick off and back on as if re-read */
+.screen.swap-in { animation: bp-in .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes bp-in { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+.folder.agents li.reread .sw { transition-duration: .12s; }
+@media (prefers-reduced-motion: reduce) { .screen.swap-in { animation: none; } }
 .brand-foot .foot:not([hidden]) { display: contents; }
 .brand-foot .foot[hidden] { display: none !important; }
 .brand-foot { margin-top: 26px; padding-bottom: clamp(32px, 4vw, 56px); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 14px; color: var(--night-text); }
@@ -377,6 +389,10 @@ button.cta { border: 0; width: 100%; font: inherit; cursor: default; -webkit-use
   .screen .cta { margin-top: .2em; }
   .screen.comps .s-photo { height: 7em; max-height: 7em; }
   .phone-col { margin-top: auto; gap: 10px; }
+  .bp-lede, .bp-kind { display: none; }
+  .bp-opts button { padding: 7px 8px; grid-template-rows: auto; }
+  .bp-sw i { height: 12px; width: 5px; } .bp-sw { grid-template-columns: repeat(3, 5px); }
+  .bp-name { font-size: 13px; }
   .phone-col .phone { margin-top: 0; }
   .screen[data-brand="chipotle"].comps .cta { top: 44%; }
   /* Late Plate: the buzzer button comes up under the headline so it stays above the crop */
