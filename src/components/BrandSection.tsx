@@ -4,9 +4,9 @@ import { BriefHeading } from "@/components/BriefHeading";
 
 // the brand picker: key, name, what it is, and three colours from its tokens file
 const PICKS = [
-  { k: "chipotle", name: "Chipotle", kind: "Real client", sw: ["#A63C39", "#3B1F14", "#F6EFE6"] },
-  { k: "lateplate", name: "Late Plate", kind: "Made up", sw: ["#C8402A", "#E9B23A", "#F3EDE2"] },
-  { k: "alibi", name: "The Alibi", kind: "Made up", sw: ["#17152B", "#B9A58A", "#AA390F"] },
+  { k: "chipotle", name: "Chipotle", kind: "Burrito offer", sw: ["#A63C39", "#3B1F14", "#F6EFE6"] },
+  { k: "lateplate", name: "Late Plate", kind: "Food delivery", sw: ["#C8402A", "#E9B23A", "#F3EDE2"] },
+  { k: "alibi", name: "The Alibi", kind: "Hotel check-in", sw: ["#17152B", "#B9A58A", "#AA390F"] },
 ] as const;
 
 /* Each screen starts as the same generic app and changes as the brand files switch on (story-motion.js
@@ -59,7 +59,7 @@ function LatePlateScreen() {
       </div>
       <div className="promo">Add a drink for $1.99! <span>Add</span></div>
       <div className="rate">Rate your driver ★★★★★</div>
-      <button type="button" className="cta"><i className="ring"></i><span data-g="Track order" data-v="Watch her come" data-c="Hold to buzz her in" data-o="Buzzed in">Track order</span></button>
+      <button type="button" className="cta"><i className="ring"></i><span data-g="Track order" data-v="Track delivery" data-c="Hold to buzz her in" data-o="Buzzed in">Track order</span></button>
     </div>
   );
 }

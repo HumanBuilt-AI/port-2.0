@@ -345,10 +345,10 @@ button.cta { border: 0; width: 100%; font: inherit; cursor: default; -webkit-use
 .phone-col .phone { display: flex; flex-direction: column; }
 .phone-col .screen { flex: 1 1 0; min-height: 0; height: auto; }
 .phone-col { display: flex; flex-direction: column; align-items: center; gap: 16px; justify-self: center; }
-.brief-pick { width: 340px; max-width: 100%; display: grid; gap: 10px; }
+.brief-pick { width: 390px; max-width: 100%; display: grid; gap: 10px; }
 .bp-lede { margin: 0; font-size: 13px; line-height: 1.4; color: #A3A39F; text-align: center; }
 .bp-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.bp-opts button { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 8px; row-gap: 1px; align-items: center; text-align: left; font: inherit; color: #B9B9B5; background: transparent; border: 1px solid #3E3E3B; border-radius: 10px; padding: 8px 10px; cursor: pointer; transition: border-color .25s, background .25s, color .25s, transform .2s; }
+.bp-opts button { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 7px; row-gap: 1px; align-items: center; text-align: left; min-width: 0; font: inherit; color: #B9B9B5; background: transparent; border: 1px solid #3E3E3B; border-radius: 10px; padding: 8px 10px; cursor: pointer; transition: border-color .25s, background .25s, color .25s, transform .2s; }
 .bp-opts button:hover { border-color: #6A6A66; color: var(--white); }
 .bp-opts button:active { transform: translateY(1px); }
 .bp-opts button[aria-pressed="true"] { border-color: var(--white); background: #262624; color: var(--white); cursor: default; }
