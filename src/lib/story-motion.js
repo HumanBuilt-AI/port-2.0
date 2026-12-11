@@ -92,6 +92,13 @@ export function startStory(gsap, ScrollTrigger) {
     brand.querySelectorAll('.brand-foot .foot').forEach(function (f) { f.hidden = f.dataset.for !== k; });
     bphone.setAttribute('aria-label', LABELS[k] || '');
     brandFrame(prog(brand));
+    if (!reduce) {
+      next.classList.remove('swap-in'); void next.offsetWidth; next.classList.add('swap-in');
+      // the files that are on flick off, then back on one by one, as if the agent re-reads the new brand's brief
+      var lit = files.filter(function (li) { return li.classList.contains('on'); });
+      lit.forEach(function (li) { li.classList.add('reread'); li.classList.remove('on'); });
+      lit.forEach(function (li, i) { setTimeout(function () { li.classList.remove('reread'); li.classList.toggle('on', files.indexOf(li) < Math.floor(seg(prog(brand), .06, .62) * 6)); }, 140 + i * 90); });
+    }
     track('brief_brand', { brand: k });
   }
   picks.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.pick); }); });
