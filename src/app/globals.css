@@ -300,11 +300,14 @@ button.cta { border: 0; width: 100%; font: inherit; cursor: default; -webkit-use
 .screen[data-brand="chipotle"].voice .s-note { color: var(--ch-ink); font-weight: 700; font-size: .95em; }
 .screen[data-brand="chipotle"].voice .ch-why { display: block; margin: 0; font-size: .74em; line-height: 1.45; text-align: center; color: #5A3A2A; }
 .ch-art { position: absolute; inset: 0; z-index: 1; background: #F3EADD; }
-.ch-art img { position: absolute; inset: 2.3em 0 .6em; width: 100%; height: calc(100% - 2.9em); object-fit: contain; object-position: 50% 0; transition: opacity .6s; }
+.ch-art img { position: absolute; inset: .75em 0 0; width: 100%; height: calc(100% - .75em); object-fit: cover; object-position: 50% 0; transition: opacity .6s; }
 .ch-art .ch-open { opacity: 0; }
 .screen[data-brand="chipotle"].comps .ch-art { display: block; animation: ch-in .5s ease both; }
 @keyframes ch-in { from { opacity: 0; } }
 .screen[data-brand="chipotle"].open .ch-open { opacity: 1; }
+/* the button jumps between the bottom bar and the pill over the burrito: no layout tweens (they slid it in from the left) */
+.screen[data-brand="chipotle"] .cta { transition: background .3s, color .3s; }
+.screen[data-brand="chipotle"].comps .cta { animation: ch-in .4s ease both; }
 .screen[data-brand="chipotle"].comps .cta { position: absolute; z-index: 2; left: 50%; top: 66%; width: auto; transform: translate(-50%, -50%); padding: .6em 1em; border-radius: 2em; font-size: .78em; white-space: nowrap; background: rgba(59,31,20,.92); color: var(--ch-bg); margin: 0; }
 .screen[data-brand="chipotle"].comps .cta .ring { display: block; width: 1.2em; height: 1.2em; }
 .screen[data-brand="chipotle"].comps .cta .ring::after { inset: .2em; background: var(--ch-ink); }
