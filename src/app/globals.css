@@ -296,8 +296,8 @@ button.cta { border: 0; width: 100%; font: inherit; cursor: default; -webkit-use
 .screen[data-brand="chipotle"].voice .t { font: 800 2em/.95 var(--font-display), sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
 .screen[data-brand="chipotle"].voice .s-note { color: var(--ch-ink); font-weight: 700; font-size: .95em; }
 .screen[data-brand="chipotle"].voice .ch-why { display: block; margin: 0; font-size: .74em; line-height: 1.45; text-align: center; color: #5A3A2A; }
-.ch-art { position: absolute; inset: 0; z-index: 1; background: #F5EBE0; }
-.ch-art img { position: absolute; inset: 2.3em 0 0; width: 100%; height: calc(100% - 2.3em); object-fit: cover; object-position: 50% 0; transition: opacity .6s; }
+.ch-art { position: absolute; inset: 0; z-index: 1; background: #F3EADD; }
+.ch-art img { position: absolute; inset: 2.3em 0 .6em; width: 100%; height: calc(100% - 2.9em); object-fit: contain; object-position: 50% 0; transition: opacity .6s; }
 .ch-art .ch-open { opacity: 0; }
 .screen[data-brand="chipotle"].comps .ch-art { display: block; animation: ch-in .5s ease both; }
 @keyframes ch-in { from { opacity: 0; } }
