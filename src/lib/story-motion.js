@@ -3,6 +3,7 @@
    Runs once in the browser; StoryMotion calls it after the page has mounted. */
 import { seg7 } from './seg7';
 import { scrollRevealInto } from '@/components/reactbits/ScrollReveal';
+import { track } from './track';
 
 let started = false;
 export function startStory(gsap, ScrollTrigger) {
@@ -41,7 +42,7 @@ export function startStory(gsap, ScrollTrigger) {
   var hasPromptHero = !!$('hb-prompt');
   if (hasPromptHero) setPrompt(pi);
   var files = Array.prototype.slice.call(document.querySelectorAll('#files li'));
-  var screen = $('screen');
+  var screens = Array.prototype.slice.call(document.querySelectorAll('#bphone .screen'));
 
   function heroFrame(p) {
     if (!hasPromptHero) return; // the old prompt hero is gone; nothing to drive
@@ -61,8 +62,11 @@ export function startStory(gsap, ScrollTrigger) {
     $('hb-h').style.display = p < .58 ? 'none' : '';
     $('hb-hint').style.opacity = 1 - seg(p, 0, .06);
   }
-  var opened = false, hold = 0, holdT = null, cta = $('s-cta');
-  function setOpen(v) { opened = v; screen.classList.toggle('open', v); if (!v) { hold = 0; screen.style.setProperty('--h', 0); } else screen.style.setProperty('--h', 1); }
+  // Brand demo: three screens share the files and the hold-to-finish ending; the picker swaps which one shows.
+  var LABELS = { chipotle: 'Phone mockup of a free burrito offer', lateplate: 'Phone mockup of a food delivery tracker', alibi: 'Phone mockup of a hotel check-in screen' };
+  var bphone = $('bphone'), picks = Array.prototype.slice.call(document.querySelectorAll('[data-pick]'));
+  var screen = screens[0], opened = false, hold = 0, holdT = null;
+  function setOpen(v) { opened = v; screens.forEach(function (s) { s.classList.toggle('open', v); s.style.setProperty('--h', v ? 1 : 0); }); if (!v) hold = 0; }
   function holdTick() {
     hold = Math.min(1, hold + 1 / 60); screen.style.setProperty('--h', hold);
     if (hold >= 1) { setOpen(true); holdT = null; brandFrame(prog(brand)); return; }
@@ -70,11 +74,27 @@ export function startStory(gsap, ScrollTrigger) {
   }
   function holdStart(e) { if (!screen.classList.contains('comps') || opened) return; if (e) e.preventDefault(); if (!holdT) holdT = requestAnimationFrame(holdTick); }
   function holdEnd() { if (holdT) { cancelAnimationFrame(holdT); holdT = null; } if (!opened) { hold = 0; screen.style.setProperty('--h', 0); } }
-  cta.addEventListener('pointerdown', holdStart);
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (t) { cta.addEventListener(t, holdEnd); });
-  cta.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) holdStart(e); });
-  cta.addEventListener('keyup', holdEnd);
-  cta.addEventListener('dblclick', function () { if (screen.classList.contains('comps') && opened) { setOpen(false); brandFrame(prog(brand)); } });
+  screens.forEach(function (s) {
+    var cta = s.querySelector('.cta');
+    cta.addEventListener('pointerdown', holdStart);
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (t) { cta.addEventListener(t, holdEnd); });
+    cta.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) holdStart(e); });
+    cta.addEventListener('keyup', holdEnd);
+    cta.addEventListener('dblclick', function () { if (screen.classList.contains('comps') && opened) { setOpen(false); brandFrame(prog(brand)); } });
+  });
+  function pick(k) {
+    var next = screens.filter(function (s) { return s.dataset.brand === k; })[0];
+    if (!next || next === screen) return;
+    holdEnd(); screen = next;
+    if (prog(brand) <= .68) setOpen(false);   // before the auto-open point, each brand gets its own hold
+    screens.forEach(function (s) { s.hidden = s !== next; });
+    picks.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pick === k ? 'true' : 'false'); });
+    brand.querySelectorAll('.brand-foot .foot').forEach(function (f) { f.hidden = f.dataset.for !== k; });
+    bphone.setAttribute('aria-label', LABELS[k] || '');
+    brandFrame(prog(brand));
+    track('brief_brand', { brand: k });
+  }
+  picks.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.pick); }); });
   function brandFrame(p) {
     var k = reduce ? 5 : Math.floor(seg(p, .06, .62) * 6);   // all five files on by ~60%
     files.forEach(function (li, i) { li.classList.toggle('on', i < k); });
@@ -82,23 +102,21 @@ export function startStory(gsap, ScrollTrigger) {
     var brief = k >= 1 ? 'on' : 'off';
     if (brand.dataset.brief !== brief) { brand.dataset.brief = brief; brand.dispatchEvent(new Event('hb:brief')); }
     var on = function (key) { return files.some(function (li) { return li.dataset.k === key && li.classList.contains('on'); }); };
-    screen.classList.toggle('tokens', on('tokens'));
-    screen.classList.toggle('guard', on('guard'));
-    screen.classList.toggle('comps', on('comps'));
     var voice = on('voice'), comps = on('comps');
-    $('s-title').textContent = voice ? 'Good evening, Ms. Hart.' : 'Welcome! Check in now';
-    $('s-note').textContent = voice ? 'Your room is ready. We never saw you.' : 'Your room is ready for check-in.';
-    $('s-sub').textContent = voice ? 'Your room' : 'Room number';
-    $('s-room').textContent = voice ? 'Seven' : '412';
-    $('s-meta').textContent = voice ? 'Late checkout, already sorted' : 'Check-out: 11:00 AM';
+    screens.forEach(function (s) {
+      s.classList.toggle('tokens', on('tokens'));
+      s.classList.toggle('voice', voice);
+      s.classList.toggle('guard', on('guard'));
+      s.classList.toggle('comps', comps);
+    });
     if (!comps) setOpen(false);
-    else if (k >= 6 && p > .68 && !opened) setOpen(true);   // doors open, then the section holds so you see the room
+    else if (k >= 6 && p > .68 && !opened) setOpen(true);   // the ending plays, then the section holds so you see it
     var open = comps && opened;
-    if (open) {
-      $('s-title').textContent = 'Welcome in, Ms. Hart.';
-      $('s-note').textContent = 'Room Seven, third floor. Nobody saw a thing.';
-    }
-    $('s-cta-t').textContent = open ? 'You’re in' : comps ? 'Hold to open' : voice ? 'Take me upstairs' : 'Check in';
+    // copy: the most specific state wins (opened > components > voice > generic); only the visible screen needs it
+    screen.querySelectorAll('[data-g]').forEach(function (el) {
+      var d = el.dataset, t = (open && d.o) || (comps && d.c) || (voice && d.v) || d.g;
+      if (el.textContent !== t) el.textContent = t;
+    });
   }
   // The floating menu (.index) frosts and flips light-on-dark in NavScroll.tsx; only the coral flood lives here.
   function barFrame() {
@@ -255,7 +273,8 @@ export function startStory(gsap, ScrollTrigger) {
       var phone = bGrid.querySelector('.phone'), copy = bGrid.firstElementChild;
       if (!phone || !copy) return;
       var gap = parseFloat(getComputedStyle(bGrid).rowGap) || 18;
-      var left = bStage.getBoundingClientRect().bottom - copy.getBoundingClientRect().bottom - gap;
+      var pk = bGrid.querySelector('.brief-pick'), pkh = pk ? pk.offsetHeight + 10 : 0;   // the brand picker sits above the phone
+      var left = bStage.getBoundingClientRect().bottom - copy.getBoundingClientRect().bottom - gap - pkh;
       var pw = Math.max(220, Math.min(window.innerWidth * .8, 300, left / (2.0556 * .55)));
       phone.style.setProperty('--pw', pw.toFixed(1) + 'px');
       return;

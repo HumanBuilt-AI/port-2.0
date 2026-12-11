@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Funnel_Display, Host_Grotesk } from "next/font/google";
+import { Archivo_Narrow, Courier_Prime, Funnel_Display, Host_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@/components/Analytics";
 
@@ -17,6 +17,10 @@ const text = Host_Grotesk({
   display: "swap",
 });
 
+// Late Plate, the made-up delivery app in The Brief: its own type, loaded only when that screen shows (no preload).
+const lpHead = Archivo_Narrow({ variable: "--font-lp", subsets: ["latin"], weight: "700", display: "swap", preload: false });
+const lpMono = Courier_Prime({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "700"], display: "swap", preload: false });
+
 export const metadata: Metadata = {
   title: "Scott Galetto, AI-fluent design technologist",
   description:
@@ -33,7 +37,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable}`}>
+    <html lang="en" className={`${display.variable} ${text.variable} ${lpHead.variable} ${lpMono.variable}`}>
       <body>
         {children}
         <Analytics />
