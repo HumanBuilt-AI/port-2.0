@@ -9,6 +9,7 @@ import { BrandUnfold } from "@/components/studio/BrandUnfold";
 import { StudioVideo } from "@/components/studio/StudioVideo";
 import { IconSets } from "@/components/studio/IconSets";
 import { LabThumb } from "@/components/studio/LabCard";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import { apps, brands, lab, studioIntro, video } from "@/content/studio";
 import { iconSets } from "@/content/studio-icons";
 
@@ -122,9 +123,12 @@ export default function StudioPage() {
             <div className={`st-apps${shownApps.length === 1 ? " one" : ""}`}>
               {shownApps.map((a) => (
                 <article className="st-app" key={a.id} id={`app-${a.id}`}>
-                  <a className="st-app-art" href={a.links[0].href} target="_blank" rel="noopener" aria-label={`${a.links[0].label}: ${a.name}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={a.img} alt={a.alt} loading="lazy" decoding="async" />
+                  {/* Same hover as the Work cards: SpotlightCard light in the card's colour, a small lift, title underline, arrow fills. */}
+                  <a className="st-app-link" href={a.links[0].href} target="_blank" rel="noopener" aria-label={`${a.links[0].label}: ${a.name}`}>
+                    <SpotlightCard as="span" className="case-art st-app-art" spotlightColor={a.spot}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={a.img} alt={a.alt} loading="lazy" decoding="async" />
+                    </SpotlightCard>
                   </a>
                   <div className="st-app-text">
                     <span className="st-meta">

@@ -5,6 +5,10 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { RingingPhone } from "./RingingPhone";
 import { Typewriter } from "./Typewriter";
 import { TinCans } from "./contact-art/TinCans";
+import dynamic from "next/dynamic";
+
+// the peelable robot sticker loads only on the client, after the page (WebGL2)
+const ContactSticker = dynamic(() => import("./ContactSticker").then((m) => m.ContactSticker), { ssr: false });
 
 
 /** Which illustration the contact section shows. Preview another with ?art=cans, ?art=phone or ?art=typewriter. */
@@ -60,6 +64,7 @@ export function ContactSection() {
 
   return (
     <section className="contact" id="contact" aria-labelledby="contact-h" ref={ref}>
+      <ContactSticker />
       <div className="in">
         <div className="row">
           <div className="contact-copy">

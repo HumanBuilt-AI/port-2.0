@@ -21,6 +21,8 @@ export type StudioApp = {
   /** set true to take an app off the page */
   hidden?: boolean;
   beta?: boolean;
+  /** hover light colour, same as the Work cards' `spot` */
+  spot: string;
 };
 
 export const apps: StudioApp[] = [
@@ -28,6 +30,7 @@ export const apps: StudioApp[] = [
     id: "specs",
     name: "Specs",
     beta: true,
+    spot: "#DDCCFD",
     img: "/studio/specs-cover.svg",
     alt: "Specs cover: art director glasses with brand assets in one lens and specs for AI in the other, over the line A brand kit for AI",
     tags: "Next.js · Claude API · Gemini image API · A2UI",
@@ -39,6 +42,7 @@ export const apps: StudioApp[] = [
   },
   {
     id: "six-degrees",
+    spot: "#FFE99D",
     name: "Six Degrees of Kevin Bacon",
     img: "/studio/app-six-degrees.webp",
     alt: "Six Degrees of Kevin Bacon in glowing retro letters beside a waving bobblehead on a bright blue and pink backdrop",
