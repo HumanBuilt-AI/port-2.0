@@ -24,9 +24,9 @@ export const metadata: Metadata = {
 const shownApps = apps.filter((a) => !a.hidden);
 const pad = (n: number) => String(n).padStart(2, "0");
 const sections = [
-  { id: "apps", label: "Apps", n: shownApps.length },
-  { id: "branding", label: "Branding", n: brands.length },
   { id: "lab", label: "Lab", n: lab.length },
+  { id: "branding", label: "Branding", n: brands.length },
+  { id: "apps", label: "Apps", n: shownApps.length },
   { id: "video", label: "Video", n: 1 },
   { id: "icons", label: "Icons", n: iconSets.length },
 ];
@@ -85,6 +85,38 @@ export default function StudioPage() {
             </div>
           </section>
 
+          <section className="st-sec" id="lab" aria-labelledby="lab-h">
+            <Head
+              id="lab"
+              title="Lab"
+              count={`${pad(lab.length)} live experiments`}
+              note="Small things, built to see what’s possible. Every piece is live: open one, change the code and watch it update. Some rely on hover, so touch may behave differently."
+            />
+            <ul className="st-lab">
+              {lab.map((p) => (
+                <li key={p.slug} id={`lab-${p.slug}`}>
+                  <a className="st-lab-card" href={`/lab/play?p=${p.slug}`}>
+                    <LabThumb src={`/studio/lab/${p.slug}.webp`} alt={p.alt} />
+                    <span className="st-meta">
+                      <span>{p.tags}</span>
+                    </span>
+                    <h3>{p.name}</h3>
+                    <p>{p.desc}</p>
+                    <span className="case-foot">
+                      <span className="case-tags">Open in the playground</span>
+                      <ArrowCircle />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="st-sec" id="branding" aria-labelledby="branding-h">
+            <Head id="branding" title="Branding" count={`${pad(brands.length)} identities`} note="Each one starts as just the logo. Click it and the rest of the system unfolds from behind the mark." />
+            <BrandUnfold brands={brands} />
+          </section>
+
           <section className="st-sec" id="apps" aria-labelledby="apps-h">
             <Head id="apps" title="Apps" count={`${pad(shownApps.length)} ${shownApps.length === 1 ? "app" : "apps"}`} />
             <div className={`st-apps${shownApps.length === 1 ? " one" : ""}`}>
@@ -115,38 +147,6 @@ export default function StudioPage() {
                 </article>
               ))}
             </div>
-          </section>
-
-          <section className="st-sec" id="branding" aria-labelledby="branding-h">
-            <Head id="branding" title="Branding" count={`${pad(brands.length)} identities`} note="Each one starts as just the logo. Click it and the rest of the system unfolds from behind the mark." />
-            <BrandUnfold brands={brands} />
-          </section>
-
-          <section className="st-sec" id="lab" aria-labelledby="lab-h">
-            <Head
-              id="lab"
-              title="Lab"
-              count={`${pad(lab.length)} live experiments`}
-              note="Small things, built to see what’s possible. Every piece is live: open one, change the code and watch it update. Some rely on hover, so touch may behave differently."
-            />
-            <ul className="st-lab">
-              {lab.map((p) => (
-                <li key={p.slug} id={`lab-${p.slug}`}>
-                  <a className="st-lab-card" href={`/lab/play?p=${p.slug}`}>
-                    <LabThumb src={`/studio/lab/${p.slug}.webp`} alt={p.alt} />
-                    <span className="st-meta">
-                      <span>{p.tags}</span>
-                    </span>
-                    <h3>{p.name}</h3>
-                    <p>{p.desc}</p>
-                    <span className="case-foot">
-                      <span className="case-tags">Open in the playground</span>
-                      <ArrowCircle />
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
           </section>
 
           <section className="st-sec" id="video" aria-labelledby="video-h">

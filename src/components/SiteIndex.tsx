@@ -19,7 +19,7 @@ const workSubs: [string, string][] = [
 ];
 const sections: { icon: string; label: string; href: string; subs: [string, string][] }[] = [
   { icon: "work", label: "work", href: "#work", subs: workSubs },
-  { icon: "studio", label: "studio", href: "/studio", subs: [["apps", "/studio#apps"], ["branding", "/studio#branding"], ["lab", "/studio#lab"], ["icons", "/studio#icons"]] },
+  { icon: "studio", label: "studio", href: "/studio", subs: [["lab", "/studio#lab"], ["branding", "/studio#branding"], ["apps", "/studio#apps"], ["icons", "/studio#icons"]] },
   // Specs hidden for now: { icon: "specs", label: "specs", href: "/work/specs", subs: [["case study", "/work/specs"], ["try it", "https://specs.humanbuiltai.work"]] },
   { icon: "approach", label: "approach", href: "#flow", subs: [["the flow", "#flow"], ["the brief", "#brand"]] },
   { icon: "about", label: "about", href: "#about", subs: [["who i am", "#about"], ["toolkit", "#toolkit"]] },

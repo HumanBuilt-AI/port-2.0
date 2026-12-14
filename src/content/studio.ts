@@ -18,7 +18,7 @@ export type StudioApp = {
   tags: string;
   desc: string;
   links: { label: string; href: string }[];
-  /** off the page until it's ready (Specs, Dec 14: hidden like its case study until the app is solid) */
+  /** set true to take an app off the page */
   hidden?: boolean;
   beta?: boolean;
 };
@@ -28,7 +28,6 @@ export const apps: StudioApp[] = [
     id: "specs",
     name: "Specs",
     beta: true,
-    hidden: true,
     img: "/studio/specs-cover.svg",
     alt: "Specs cover: art director glasses with brand assets in one lens and specs for AI in the other, over the line A brand kit for AI",
     tags: "Next.js · Claude API · Gemini image API · A2UI",
