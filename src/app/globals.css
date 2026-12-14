@@ -1660,8 +1660,18 @@ html { scroll-padding-top: 88px; }
 .reel-btn svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
 .reel-full { width: 36px; padding: 0; justify-content: center; }
 .reel-btn svg .fill { fill: currentColor; stroke: none; }
+.reel-ctrl { z-index: 2; }
+/* centre play / pause: always shown while paused or at the end, on hover while playing */
+.reel-mid { position: absolute; z-index: 2; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; background: rgba(26, 26, 26, .72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #EFEEEA; cursor: pointer; opacity: 0; transform: scale(.94); transition: opacity .25s ease, transform .25s ease, background .25s; }
+.reel-mid svg { width: 28px; height: 28px; fill: currentColor; }
+.reel-mid svg .line { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.reel:not(.playing) .reel-mid, .reel-mid:focus-visible { opacity: 1; transform: none; }
+@media (hover: hover) { .reel-frame:hover .reel-mid { opacity: 1; transform: none; } .reel-mid:hover { background: rgba(26, 26, 26, .9); } }
+.reel-mid:focus-visible { outline: 1px solid #EFEEEA; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .reel-mid { transition: none; } }
 @media (max-width: 560px) {
   .reel-ctrl { left: 10px; right: 10px; bottom: 10px; }
   .reel-btn { height: 32px; padding: 0 10px 0 8px; font-size: 13px; }
   .reel-full { width: 32px; padding: 0; }
+  .reel-mid { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
 }
