@@ -1,0 +1,1995 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pictured Rocks · Lovers Leap on Lake Superior</title>
+<script type="importmap">{"imports":{"three":"/vendor/three-r186/three.module.min.js"}}</script>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+#lake {
+  --ink: #112f35;
+  --secondary: #3f6061;
+  --line: #23474442;
+  --signal: #c64723;
+  --pad: clamp(20px, 3.25vw, 56px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  color: var(--ink);
+  background: #e5efec;
+  font:
+    500 14px/1.2 'Helvetica Neue',
+    Arial,
+    sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: color 0.55s;
+}
+#lake.night,
+#lake.close {
+  --ink: #fff9e7;
+  --secondary: #eef2e9;
+  --line: #f5f4e35e;
+  --signal: #ff9266;
+}
+#lake canvas,
+#lake .veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#lake canvas {
+  z-index: -2;
+  touch-action: none;
+  cursor: grab;
+  outline-offset: -4px;
+}
+#lake canvas:active {
+  cursor: grabbing;
+}
+#lake .veil {
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #081f32c7, transparent 26%, transparent 72%, #061c2fee);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+#lake.close .veil {
+  opacity: 1;
+}
+#lake.close header p,
+#lake.close header span {
+  display: none;
+}
+#lake.close h1 {
+  font-size: clamp(27px, 3.1vw, 50px);
+  text-shadow: 0 1px 12px #061c2f99;
+}
+#lake.close nav button[aria-pressed='true'] {
+  color: #fff9e7;
+}
+header {
+  position: absolute;
+  top: max(env(safe-area-inset-top), var(--pad));
+  left: var(--pad);
+  pointer-events: none;
+}
+header p,
+.guide,
+#north {
+  font:
+    600 11px/1.2 ui-monospace,
+    'SFMono-Regular',
+    Menlo,
+    monospace;
+  letter-spacing: 0.125em;
+  text-transform: uppercase;
+}
+header p {
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header p i {
+  width: 26px;
+  border-top: 2px solid var(--signal);
+}
+h1 {
+  margin: 0 0 9px -0.055em;
+  font:
+    bold clamp(42px, min(4.7vw, 7.2vh), 90px)/0.98 Georgia,
+    'Times New Roman',
+    serif;
+  letter-spacing: -0.05em;
+  word-spacing: 0.015em;
+}
+header span {
+  color: var(--secondary);
+  font-size: clamp(14px, 1.2vw, 18px);
+  letter-spacing: -0.02em;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button:focus-visible,
+canvas:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+  flex: none;
+}
+#north {
+  position: absolute;
+  top: var(--pad);
+  right: var(--pad);
+  width: 62px;
+  height: 69px;
+  display: grid;
+  place-items: center;
+  letter-spacing: 0;
+}
+#north svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke-width: 1;
+}
+#bearing {
+  transform-origin: 32px 38px;
+}
+footer {
+  position: absolute;
+  bottom: max(env(safe-area-inset-bottom), calc(var(--pad) * 0.78));
+  left: var(--pad);
+  right: var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+nav,
+.tools,
+footer button {
+  display: flex;
+  align-items: center;
+}
+nav {
+  gap: 24px;
+}
+footer button {
+  height: 45px;
+  min-width: 40px;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  position: relative;
+}
+footer svg {
+  width: 20px;
+  height: 20px;
+}
+nav button {
+  color: var(--secondary);
+}
+nav button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--signal);
+  height: 2px;
+  transform: scaleX(0);
+  transition: transform 0.22s;
+}
+nav button[aria-pressed='true'] {
+  color: var(--ink);
+}
+nav button[aria-pressed='true']::after {
+  transform: scaleX(1);
+}
+.tools {
+  gap: 6px;
+  margin-right: -10px;
+}
+.tools i {
+  height: 20px;
+  border-left: 1px solid var(--line);
+  margin: 0 9px 0 15px;
+}
+.guide {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--secondary);
+  font-weight: 500;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+#lake [hidden],
+button[aria-pressed='true'] .off,
+button[aria-pressed='false'] .on {
+  display: none;
+}
+#notice {
+  position: absolute;
+  inset: 42% 8% auto;
+  text-align: center;
+  letter-spacing: 0.015em;
+  font-size: 15px;
+}
+#poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: -2;
+}
+@media (hover: hover) {
+  button:hover,
+  nav button:hover {
+    color: var(--signal);
+  }
+}
+@media (max-width: 970px), (pointer: coarse) {
+  .guide {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  #north {
+    width: 50px;
+    height: 54px;
+  }
+  header p {
+    font-size: 10px;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  nav {
+    gap: 16px;
+  }
+  .tools {
+    gap: 0;
+  }
+  footer button {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .tools i {
+    margin: 0 4px 0 10px;
+  }
+  header span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 485px) {
+  #lake {
+    --pad: 18px;
+  }
+  h1 {
+    font-size: clamp(30px, 8.65vw, 42px);
+  }
+  #north {
+    width: 43px;
+    height: 51px;
+  }
+  header p {
+    font-size: 9px;
+  }
+  header span {
+    font-size: 13px;
+  }
+  nav {
+    gap: 15px;
+  }
+  nav svg {
+    display: none;
+  }
+  .tools i {
+    display: none;
+  }
+  #sky span {
+    display: none;
+  }
+  footer button {
+    min-width: 40px;
+  }
+  .tools {
+    gap: 2px;
+  }
+}
+@media (max-width: 330px) {
+  #lake {
+    --pad: 12px;
+  }
+  nav {
+    gap: 10px;
+  }
+  .tools {
+    gap: 0;
+  }
+  footer button {
+    font-size: 12px;
+    min-width: 36px;
+  }
+}
+@media (max-height: 520px) {
+  #lake {
+    --pad: 16px;
+  }
+  header p {
+    font-size: 9px;
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-size: 32px;
+  }
+  header span,
+  .guide {
+    display: none;
+  }
+  #north {
+    width: 40px;
+    height: 46px;
+  }
+  footer {
+    bottom: 6px;
+  }
+  footer button {
+    height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lake,
+  #lake *,
+  #lake *::after {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<main id="lake" aria-label="Pictured Rocks interactive miniature">
+  <div class="veil"></div>
+  <header>
+    <p><i></i>Upper Peninsula, MI</p>
+    <h1>Pictured Rocks</h1>
+    <span>Lovers Leap &nbsp;·&nbsp; Lake Superior</span>
+  </header>
+  <button id="north" title="Reset view" aria-label="Reset view">
+    <svg viewBox="0 0 64 70" aria-hidden="true">
+      <circle cx="32" cy="38" r="25" opacity=".45"/>
+      <circle cx="32" cy="38" r="22" opacity=".55" stroke-dasharray=".6 5.16"/>
+      <path d="M32 10v6m0 44v6M4 38h6m44 0h6"/>
+      <g id="bearing">
+        <text x="32" y="7" text-anchor="middle" stroke="none" fill="currentColor">N</text>
+        <path d="m32 18 5 21-5-2-5 2Z" fill="var(--signal)" stroke="none"/>
+        <path d="m32 58-5-21 5 2 5-2Z" fill="currentColor" stroke="none"/>
+      </g>
+    </svg>
+  </button>
+  <footer>
+    <nav aria-label="View">
+      <button id="overview" aria-pressed="true" title="Return to overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>Overview</button>
+      <button id="shore" aria-pressed="false" title="View the arch from the lake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13q2.5-2.6 5 0t5 0 5 0 5 0M2 18q2.5-2.6 5 0t5 0 5 0 5 0M7 9a5 5 0 0 1 10 0"/></svg>Waterline</button>
+    </nav>
+    <span class="guide">Drag to orbit &nbsp; / &nbsp; Scroll to zoom</span>
+    <div class="tools">
+      <button id="sky" aria-label="Northern lights" title="Northern lights" aria-pressed="false">
+        <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/><path d="M17 3v6m-3-3h6"/></svg>
+        <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <span class="off">Night</span><span class="on">Day</span>
+      </button>
+      <i></i>
+      <button id="audio" title="Sound on" aria-label="Lake sounds" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="m16 10 5 5m-5 0 5-5"/><path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+      </button>
+      <button id="run" title="Pause" aria-label="Pause" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke-width=".4"><path class="off" d="M6 4h4v16H6zm8 0h4v16h-4z"/><path class="on" d="M6 4v16l13-8z"/></svg>
+      </button>
+    </div>
+  </footer>
+  <p id="notice" role="status">Preparing the lake…</p>
+</main>
+<script type="module">
+import * as T from 'three';
+
+// Pictured Rocks  •  a miniature of Lovers Leap, Michigan
+// Distances and elevations are compressed for the little slice of lake.
+const $ = (id) => document.getElementById(id);
+const mount = $('lake'),
+  notice = $('notice');
+const canvas = document.createElement('canvas');
+canvas.setAttribute(
+  'aria-label',
+  'Orbit with arrow keys or drag. Zoom with plus and minus. Home resets the view.',
+);
+canvas.tabIndex = 0;
+const gl = canvas.getContext('webgl2', {
+  alpha: true,
+  antialias: true,
+  powerPreference: 'high-performance',
+});
+if (!gl) {
+  const poster = new Image();
+  poster.id = 'poster';
+  poster.src = '/studio/lab/pictured-rocks.webp';
+  poster.alt = 'The forest and sandstone arch on Lake Superior';
+  poster.onload = () => {
+    notice.style.top = 'auto';
+    notice.style.bottom = '8%';
+    mount.prepend(poster);
+  };
+  notice.textContent = 'Open in a WebGL 2 browser to explore this miniature.';
+  $('north').hidden = true;
+  mount.querySelector('footer').hidden = true;
+} else start();
+
+function start() {
+  const renderer = new T.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true });
+  renderer.setClearColor(0x000000, 0);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  mount.prepend(canvas);
+  const scene = new T.Scene(),
+    camera = new T.PerspectiveCamera(27, 1, 0.35, 240);
+  const V = T.Vector3,
+    C = T.Color,
+    TAU = Math.PI * 2;
+  const { sin, cos, abs, max, min, sqrt, pow, PI } = Math;
+  let seed = 74416;
+  const random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
+  const range = (a, b) => a + (b - a) * random(),
+    choice = (arr) => arr[Math.floor(random() * arr.length)];
+  const lerp = (a, b, t) => a + (b - a) * t,
+    clamp = (x, a = 0, b = 1) => min(b, max(a, x));
+  const color = (hex, f = 1) => new C(hex).multiplyScalar(f);
+  const v = (x, y, z) => new V(x, y, z);
+  function object(g, m, parent = scene) {
+    const mesh = new T.Mesh(g, m);
+    parent.add(mesh);
+    return mesh;
+  }
+  function group(parent = scene) {
+    const g = new T.Group();
+    parent.add(g);
+    return g;
+  }
+  const land = group(),
+    lake = group(),
+    actors = group();
+  const hemi = new T.HemisphereLight(0xfff7e6, 0xb1b1cb, 1.64);
+  const sun = new T.DirectionalLight(0xffe1ad, 2.28);
+  sun.position.set(-9, 15, 11);
+  sun.castShadow = true;
+  Object.assign(sun.shadow.camera, { left: -14, right: 14, bottom: -13, top: 13, near: 1, far: 48 });
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.bias = -0.00016;
+  sun.shadow.normalBias = 0.022;
+  sun.shadow.radius = 2;
+  const rim = new T.DirectionalLight(0xffedcf, 1.06);
+  rim.position.set(3, 6, -8);
+  scene.add(hemi, sun, rim);
+
+  // Pack the static sculpted surfaces into a handful of draws.
+  class Batch {
+    p = [];
+    c = [];
+    u = [];
+    tri(a, b, d, col, uv) {
+      this.p.push(a.x, a.y, a.z, b.x, b.y, b.z, d.x, d.y, d.z);
+      for (let i = 0; i < 3; i++) {
+        const k = col[i] || col;
+        this.c.push(k.r, k.g, k.b);
+      }
+      if (uv) this.u.push(...uv);
+    }
+    quad(a, b, c, d, k) {
+      this.tri(a, b, d, k);
+      this.tri(b, c, d, k);
+    }
+    ring(a, b, k) {
+      for (let i = 0; i < a.length; i++) {
+        const j = (i + 1) % a.length;
+        this.quad(a[i], b[i], b[j], a[j], k);
+      }
+    }
+    build(parent = land, opts = {}, shadow = true) {
+      const g = new T.BufferGeometry();
+      g.setAttribute('position', new T.Float32BufferAttribute(this.p, 3));
+      g.setAttribute('color', new T.Float32BufferAttribute(this.c, 3));
+      if (this.u.length) g.setAttribute('uv', new T.Float32BufferAttribute(this.u, 2));
+      g.computeVertexNormals();
+      const m = object(
+        g,
+        new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide, ...opts }),
+        parent,
+      );
+      m.castShadow = shadow;
+      m.receiveShadow = true;
+      this.p = [];
+      this.c = [];
+      this.u = [];
+      return m;
+    }
+  }
+  const stone = new Batch(),
+    soil = new Batch(),
+    plants = new Batch(),
+    wood = new Batch(),
+    cliff = new Batch();
+  function rod(batch, a, b, r, s, col, n = 6) {
+    const axis = b.clone().sub(a).normalize();
+    const dx = v(0, 1, 0);
+    if (abs(axis.y) > 0.97) dx.set(1, 0, 0);
+    dx.cross(axis).normalize();
+    const dz = dx.clone().cross(axis);
+    const p = [],
+      q = [];
+    for (let i = 0; i < n; i++) {
+      const t = (i * TAU) / n,
+        vec = dx.clone().multiplyScalar(cos(t)).addScaledVector(dz, sin(t));
+      p.push(a.clone().addScaledVector(vec, r));
+      q.push(b.clone().addScaledVector(vec, s));
+    }
+    batch.ring(p, q, col);
+    for (let i = 1; i < n - 1; i++) batch.tri(q[0], q[i + 1], q[i], col);
+  }
+  const icos = [0, 1].map((i) => new T.DodecahedronGeometry(1, i).getAttribute('position'));
+  function lump(batch, x, y, z, w, h, d, col, detail = 0, rough = 0.12, tilt = 0) {
+    const p = icos[detail],
+      angle = range(0, TAU),
+      ca = cos(angle),
+      sa = sin(angle),
+      k = range(6, 18);
+    function vertex(i) {
+      const X = p.getX(i),
+        Y = p.getY(i),
+        Z = p.getZ(i),
+        f = 1 + rough * sin(X * k + Y * 31 + Z * 12);
+      return v(x + w * f * (X * ca - Z * sa), y + h * f * (Y + tilt * X), z + d * f * (Z * ca + X * sa));
+    }
+    for (let j = 0; j < p.count; j += 3) batch.tri(vertex(j), vertex(j + 1), vertex(j + 2), col);
+  }
+  function texture(w, h, draw) {
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    draw(c.getContext('2d'), w, h);
+    const t = new T.CanvasTexture(c);
+    t.colorSpace = T.SRGBColorSpace;
+    return t;
+  }
+
+  // Iron, pale sandstone, water stains and fine bedding lines on the cliff.
+  const strata = texture(2048, 768, (ctx, w, h) => {
+    ctx.fillStyle = '#dea673';
+    ctx.fillRect(0, 0, w, h);
+    const paint = ['#9c5539', '#af5c33', '#ede0bd', '#ffd49e', '#d28b50', '#944934', '#ffe4b8'];
+    for (let y = 0; y < h; ) {
+      const width = range(3, 56);
+      ctx.fillStyle = choice(paint);
+      ctx.globalAlpha = range(0.08, 0.37);
+      ctx.fillRect(0, y, w, width);
+      y += width;
+    }
+    for (let i = 0; i < 72; i++) {
+      const x = range(0, w),
+        y = choice([0, 0, 0, range(80, 410)]);
+      const ink = choice(['#623833', '#a1401e', '#b44a1b', '#ffe4b4', '#fff3c8', '#655e4c', '#684734']);
+      const reach = range(22, 570),
+        size = range(6, 100);
+      for (let j = 0; j < 37; j++) {
+        const offset = range(-1, 1),
+          a = x + size * offset,
+          b = y + range(-22, 35),
+          end = b + reach * (1 - 0.7 * abs(offset)) * range(0.55, 1.2);
+        ctx.globalAlpha = range(0.025, 0.13);
+        ctx.fillStyle = ink;
+        const r = range(1, 15);
+        ctx.beginPath();
+        ctx.moveTo(a - r, b);
+        ctx.lineTo(a + r, b);
+        ctx.lineTo(a + r * 0.4, end - 8);
+        ctx.lineTo(a - 2, end);
+        ctx.fill();
+      }
+    }
+    for (let i = 0; i < 3800; i++) {
+      ctx.globalAlpha = range(0.04, 0.27);
+      ctx.fillStyle = choice(paint);
+      ctx.fillRect(range(0, w), range(0, h), range(4, 192), range(0.3, 3));
+    }
+    for (let i = 0; i < 44000; i++) {
+      ctx.fillStyle = choice(['#5c4c35', '#fff9d8']);
+      ctx.globalAlpha = range(0.04, 0.19);
+      ctx.fillRect(range(0, w), range(0, h), range(0.4, 4), range(0.3, 1.8));
+    }
+  });
+  strata.wrapS = T.RepeatWrapping;
+  strata.anisotropy = 4;
+  const X = 10,
+    Z = 7;
+  // Sections, ordered west to east: x, inland edge, lakeside edge, roof, soffit.
+  const profile = [
+    [-10, -7, 3.7, 4.04],
+    [-9.3, -7, 3.45, 4.18],
+    [-8.98, -7, 2.95, 4.28],
+    [-8.2, -7, 2.55, 4.32],
+    [-7.63, -7, 2.6, 4.25],
+    [-7.44, -7, 1.75, 4.3],
+    [-6.81, -7, 1.3, 4.4],
+    [-6.2, -7, 1.2, 4.56],
+    [-5.76, -7, 0.71, 4.6],
+    [-5.34, -7, 0.6, 4.68],
+    [-4.86, -7, 0.64, 4.72],
+    [-4.6, -7, 1.12, 4.8],
+    [-4.08, -7, 1.5, 4.83],
+    [-3.47, -7, 2.24, 4.78],
+    [-2.8, -6.82, 2.21, 4.91],
+    [-2.28, -6, 2.4, 4.96],
+    [-1.87, -4.35, 2.2, 4.98],
+    [-1.65, -2.8, 2.06, 4.98],
+    [-1.32, -1.76, 1.94, 4.93, -0.32],
+    [-1.2, -1.54, 1.99, 4.9, 0.56],
+    [-1.05, -1.47, 1.92, 4.91, 1.24],
+    [-0.84, -1.39, 1.92, 4.95, 1.64],
+    [-0.62, -1.3, 1.86, 4.89, 1.88],
+    [-0.35, -1.26, 1.8, 4.87, 2.18],
+    [0.04, -1.13, 1.72, 4.86, 2.42],
+    [0.52, -1.07, 1.62, 4.79, 2.69],
+    [1.22, -1, 1.56, 4.71, 2.9],
+    [1.93, -0.89, 1.64, 4.67, 2.96],
+    [2.27, -0.78, 1.76, 4.59, 2.91],
+    [2.82, -0.81, 1.84, 4.55, 2.74],
+    [3.24, -0.86, 1.99, 4.49, 2.51],
+    [3.62, -0.96, 2.15, 4.45, 2.12],
+    [3.88, -1.05, 2.14, 4.46, 1.72],
+    [4.12, -1.16, 2.28, 4.42, 1.14],
+    [4.22, -1.26, 2.32, 4.48, 0.68],
+    [4.34, -1.28, 2.47, 4.54, -0.32],
+    [4.85, -1.49, 2.65, 4.57],
+    [5.58, -1.4, 2.64, 4.58],
+    [6.04, -1.19, 2.5, 4.47],
+    [6.12, -0.92, 1.97, 4.33],
+    [6.58, -0.68, 1.78, 4.21],
+    [6.89, -0.28, 1.14, 4.17],
+    [6.98, 0.13, 0.71, 4.08],
+  ];
+  function section(x) {
+    let j = 1;
+    while (j < profile.length - 1 && x > profile[j][0]) j++;
+    const a = profile[j - 1],
+      b = profile[j];
+    return [
+      x,
+      ...[1, 2, 3, 4].map((i) => lerp(a[i] ?? -0.32, b[i] ?? -0.32, clamp((x - a[0]) / (b[0] - a[0])))),
+    ];
+  }
+  const levels = [
+    [-0.32, -0.14],
+    [0.06, -0.09],
+    [0.16, -0.08],
+    [0.32, -0.13],
+    [0.59, -0.17],
+    [0.72, -0.04],
+    [0.84, 0],
+    [0.9, -0.037],
+    [1.32, -0.02],
+    [1.47, 0.035],
+    [1.54, -0.067],
+    [1.68, -0.05],
+    [2.06, 0.035],
+    [2.38, 0.044],
+    [2.42, -0.022],
+    [2.6, 0.013],
+    [2.88, 0.025],
+    [3.14, 0.12],
+    [3.32, 0.09],
+    [3.38, -0.02],
+    [3.5, 0.068],
+    [3.83, 0.083],
+    [3.97, 0.11],
+    [4.03, 0.04],
+    [4.3, 0.11],
+    [4.48, 0.17],
+    [4.57, 0.15],
+    [4.64, 0.02],
+    [4.74, 0.034],
+    [4.79, 0],
+    [4.87, 0],
+  ];
+  const tones = [
+    0.37, 0.48, 0.61, 0.73, 0.88, 0.95, 1.1, 0.81, 1, 0.96, 0.69, 0.95, 1.14, 1.02, 0.89, 1, 1.07, 0.93,
+    0.99, 0.78, 1.06, 1.17, 1.1, 1.18, 1.08, 1.1, 0.97, 1.02, 0.54, 0.53, 0.51,
+  ];
+  const row = (sec, side, idx) => {
+    const [x, back, front, top, bottom = -0.32] = sec;
+    const [h, lip] = levels[idx],
+      t = h / 4.87;
+    const y = max(
+      bottom,
+      h + (top - 4.87) * pow(max(0, t), 2) + 0.022 * sin(2 * x + h) + 0.032 * sin(x * 0.82 + h * 0.21),
+    );
+    const cut = idx === levels.length - 1;
+    const off =
+      y === bottom
+        ? -0.09
+        : (lip + 0.062 * sin(x * 3.4 + y) + 0.043 * sin(x * 1.7 - y * 4) + 0.027 * sin(y * 15 + x * 28)) *
+          (cut ? 0 : 1);
+    return v(
+      x === -X ? x + 0.008 : x,
+      cut ? top : y,
+      side === 1 ? front + off : back === -Z ? back + 0.008 : back - off,
+    );
+  };
+  function face(a, b, c, d, k, axis = 'x', shift = 0) {
+    const u = (p) => (p[axis] + 10 + shift) / 15,
+      t = (p) => 1 - p.y / 5.15;
+    cliff.tri(a, b, d, k, [u(a), t(a), u(b), t(b), u(d), t(d)]);
+    cliff.tri(b, c, d, k, [u(b), t(b), u(c), t(c), u(d), t(d)]);
+  }
+  const last = levels.length - 1;
+  for (let i = 1; i < profile.length; i++) {
+    const A = profile[i - 1],
+      B = profile[i];
+    for (const side of [1, -1]) {
+      const shade = range(0.93, 1.05);
+      for (let j = 1; j <= last; j++) {
+        const a = row(A, side, j - 1),
+          b = row(B, side, j - 1),
+          c = row(B, side, j),
+          d = row(A, side, j);
+        if (c.y === b.y && d.y === a.y) continue;
+        const k = color(j >= last - 1 ? 0x805939 : 0xfffcf6, tones[j - 1] * shade * range(0.96, 1.035));
+        face(a, b, c, d, k, abs(b.z - a.z) > 1.6 * (b.x - a.x) ? 'z' : 'x', side === 1 ? 0 : 5);
+      }
+    }
+    const a = row(A, 1, last),
+      b = row(B, 1, last),
+      c = row(B, -1, last),
+      d = row(A, -1, last);
+    soil.quad(a, b, c, d, color(0x85904a, range(0.77, 1.03)));
+    if (A[4] > 0 || B[4] > 0) {
+      const base = (s) => v(s[0], (s[4] ?? -0.32) + 0.11, (s[1] + s[2]) * 0.5);
+      for (const side of [1, -1]) {
+        const a = row(A, side, 0),
+          b = row(B, side, 0),
+          c = base(B),
+          d = base(A);
+        const colorUnder = color(0xa99d98, range(0.72, 0.97));
+        const uv = (p) => [(p.x + 11) / 15, (p.y * 0.3 + p.z * 0.24 + 0.5) * 0.54];
+        cliff.tri(a, b, d, colorUnder, [...uv(a), ...uv(b), ...uv(d)]);
+        cliff.tri(b, c, d, colorUnder, [...uv(b), ...uv(c), ...uv(d)]);
+      }
+    }
+  }
+  for (const s of [profile[0], profile[profile.length - 1]])
+    for (let j = 1; j <= last; j++) {
+      face(
+        row(s, -1, j - 1),
+        row(s, 1, j - 1),
+        row(s, 1, j),
+        row(s, -1, j),
+        color(0xffedd6, tones[j - 1]),
+        'z',
+      );
+    }
+
+  // Broken stacks at the cliff foot. Their outlines also drive shallow-water foam.
+  const reefs = [];
+  function stack(x, z, rx, rz, h, n = 9) {
+    const footprint = Array.from({ length: n }, (_, i) => [(TAU * i) / n, range(0.86, 1.15)]);
+    let prev;
+    const lean = range(-0.24, 0.24);
+    for (const [t, scale] of [
+      [-0.35, 0.92],
+      [0.07, 0.97],
+      [0.26, 0.93],
+      [0.32, 1.02],
+      [0.65, 0.94],
+      [0.72, 0.82],
+      [0.87, 0.86],
+      [1, 0.7],
+    ]) {
+      const ring = footprint.map(([a, f]) =>
+        v(
+          x + rx * (cos(a) * f * scale + lean * t),
+          h * (t + 0.054 * sin(a * 2 + 0.2)),
+          z + rz * sin(a) * f * scale,
+        ),
+      );
+      if (prev)
+        stone.ring(
+          prev,
+          ring,
+          color(choice([0xbc7e54, 0xb47550, 0xd1996a, 0xd5a675]), t < 0.3 ? 0.62 : range(0.78, 1)),
+        );
+      prev = ring;
+    }
+    for (let i = 0; i < n; i++)
+      stone.tri(prev[i], prev[(i + 1) % n], v(x + lean * rx, h * 1.02, z), color(0xc6986e));
+    reefs.push([x, z, rx, rz]);
+  }
+  stack(-9.15, 3.52, 0.83, 0.82, 2.34);
+  stack(-8.33, 3.2, 0.52, 0.54, 1.64);
+  stack(-7.63, 2.43, 0.52, 0.59, 2.19);
+  stack(-3.87, 1.64, 0.62, 0.66, 3.38);
+  stack(-2.91, 2.25, 0.71, 0.41, 1.04);
+  stack(5.7, 2.5, 0.58, 0.45, 1.33);
+  stack(6.47, 1.47, 0.47, 0.43, 2.56);
+  stack(6.9, 1.1, 0.41, 0.65, 1.39);
+  stack(7.66, 0.49, 0.47, 0.39, 0.75);
+  stack(7.94, -0.2, 0.28, 0.33, 0.4);
+  stack(-2.32, -5.88, 0.82, 0.71, 2.06);
+  for (const [x, z, spread, num, size] of [
+    [-8.35, 3.85, 1.28, 30, 0.46],
+    [-6.5, 1.74, 1.02, 22, 0.31],
+    [-3.94, 2.24, 1.2, 25, 0.42],
+    [-2.57, 2.52, 0.78, 11, 0.3],
+    [5.8, 2.56, 1, 17, 0.34],
+    [7.35, 0.68, 1.1, 30, 0.4],
+    [5.83, -1.63, 1.3, 15, 0.24],
+    [-2.12, -5.9, 0.89, 18, 0.41],
+    [-9.16, 5.39, 0.6, 12, 0.22],
+  ]) {
+    for (let i = 0; i < num; i++) {
+      const r = range(0.063, size),
+        a = range(0, TAU),
+        u = range(0.2, spread),
+        px = x + u * cos(a),
+        pz = z + u * sin(a) * 0.64;
+      lump(
+        stone,
+        px,
+        r * 0.11,
+        pz,
+        r,
+        r * range(0.54, 1.18),
+        r * 0.83,
+        color(choice([0x8a6c5a, 0x685c54, 0xc69772, 0xb78563, 0x77645a])),
+        0,
+        0.22,
+        0.28,
+      );
+      if (r > 0.17) reefs.push([px, pz, r, r * 0.8]);
+    }
+  }
+  cliff.build(land, { map: strata });
+  stone.build();
+  soil.build();
+
+  // North woods. Conifers have separate skirts of asymmetric, hanging boughs.
+  const greens = [0x164b3d, 0x225945, 0x17483d, 0x386647, 0x356442, 0x204e43, 0x45754b];
+  const maples = [0xe58821, 0xe5a335, 0xeab13e, 0xdd6826, 0xbf4620, 0xcb4d24, 0xdca12c, 0x9b9e39, 0x81903b];
+  const bark = color(0x513a29);
+  function pine(x, y, z, h, wind = 0) {
+    const base = v(x, y - 0.07, z),
+      top = v(x + wind, y + h, z + range(-0.05, 0.05) * h);
+    const col = color(choice(greens), range(0.78, 1.22));
+    const tiers = h > 1.6 ? 6 : 4,
+      rad = h * range(0.115, 0.205),
+      bare = range(0.12, 0.29);
+    rod(wood, base, top, h * 0.024, 0.005, bark, 6);
+    for (let j = 0; j < tiers; j++) {
+      const f = j / (tiers - 1),
+        t = lerp(bare, 0.862, f),
+        r = rad * (1 - 0.69 * f) * range(0.85, 1.1);
+      const center = base.clone().lerp(top, t),
+        apex = base.clone().lerp(top, min(1.01, t + 0.29 - 0.12 * f));
+      const n = h > 1.45 ? 14 : 10,
+        skirt = [],
+        crown = [],
+        shift = range(0, TAU);
+      const k = col.clone().multiplyScalar(0.6 + f * 0.66);
+      for (let i = 0; i < n; i++) {
+        const a = (i * TAU) / n + shift,
+          s = r * (i % 2 ? 0.72 : 1) * range(0.86, 1.17),
+          dx = cos(a) * s,
+          dz = sin(a) * s;
+        skirt.push(
+          v(center.x + dx, center.y + (i % 2 ? 0.09 : -0.16) * r + range(-0.14, 0.14) * r, center.z + dz),
+        );
+        crown.push(
+          v(
+            center.x + dx * 0.46,
+            lerp(center.y, apex.y, 0.41) + range(-0.07, 0.07) * r,
+            center.z + dz * 0.46,
+          ),
+        );
+      }
+      for (let i = 0; i < n; i++) {
+        const b = (i + 1) % n;
+        plants.tri(center, skirt[i], skirt[b], col.clone().multiplyScalar(0.47));
+        plants.quad(skirt[i], crown[i], crown[b], skirt[b], k);
+        plants.tri(crown[i], apex, crown[b], k);
+      }
+    }
+  }
+  function maple(x, y, z, h) {
+    const r = range(0.22, 0.33) * h,
+      trunk = random() < 0.45 ? color(0xd0b68b) : bark;
+    const col = color(choice(maples), range(0.88, 1.11));
+    const p = v(x, y + h * 0.39, z);
+    rod(wood, v(x, y - 0.05, z), v(x + 0.06, y + h * 0.8, z), h * 0.033, 0.02, trunk);
+    for (let i = 0; i < 5; i++) {
+      const a = i * 2.4,
+        s = i === 4 ? 0 : r * range(0.38, 0.69);
+      const q = v(x + s * cos(a), y + h * (i === 4 ? 0.83 : range(0.53, 0.76)), z + s * sin(a));
+      rod(wood, p, q, h * 0.015, 0.01, trunk, 4);
+      const b = r * range(0.54, 0.81);
+      lump(
+        plants,
+        q.x,
+        q.y,
+        q.z,
+        b,
+        b * range(0.95, 1.44),
+        b,
+        col.clone().multiplyScalar(i === 4 ? 1.08 : range(0.64, 1.03)),
+        0,
+        0.14,
+      );
+    }
+  }
+  const trees = [];
+  function tree(x, z, h, type = 'pine', wind = 0) {
+    const y = section(x)[3];
+    if (type === 'pine') pine(x, y, z, h, wind);
+    else maple(x, y, z, h);
+    trees.push([x, z, h]);
+  }
+  for (const p of [
+    [-9, -5.8, 3.2],
+    [-8, -3.6, 4.42],
+    [-7.1, -4.9, 3.93],
+    [-5.4, -5.6, 4.45],
+    [-4.7, -4, 3.54],
+    [-3.51, -5.72, 3.23],
+    [-3.16, -1.02, 3.13],
+    [-1.75, -0.37, 2.6],
+    [-8.94, 1.67, 3.49],
+    [-7.97, 1.45, 2.43],
+    [-3.16, 1.43, 2.16],
+    [-5.5, 0.1, 1.91, 'maple'],
+    [-6.74, 0.5, 2.41, 'maple'],
+    [-4.21, -0.32, 2.86, 'maple'],
+    [-1.92, 1.1, 1.06, 'maple'],
+  ])
+    tree(...p);
+  for (let j = 0; j < 720; j++) {
+    const x = range(-9.65, -0.43),
+      [, back, front] = section(x),
+      z = range(back + 0.32, front - 0.33);
+    const h = range(1.04, 3.35) * clamp((front - z + 2) / 3, 0.55, 1) * clamp((-x + 2) / 4, 0.6, 1);
+    if (trees.every(([a, b, c]) => (a - x) ** 2 + (b - z) ** 2 > ((h + c) * 0.183) ** 2))
+      tree(x, z, h, random() < 0.38 ? 'maple' : 'pine', range(-0.12, 0.14));
+  }
+  // Windswept outcrop above the arch. A few white pines stand clear of the canopy.
+  for (const p of [
+    [-0.35, 0.54, 1.24],
+    [0.13, 0.17, 1.06],
+    [1.27, 0.27, 0.51],
+    [3.9, 0.43, 0.79],
+    [4.54, 0.25, 1.56, 'pine', 0.17],
+    [5.94, 0.84, 1.34, 'pine', 0.25],
+    [5.07, 1.16, 0.97, 'maple'],
+    [4.46, 1.64, 0.56],
+    [6.31, 0.54, 0.63],
+  ])
+    tree(...p);
+
+  // Low scrub, broken cliff edges, scattered tufts of bluestem.
+  for (let i = 0; i < 790; i++) {
+    const x = range(-9.94, 6.81),
+      [, back, front, y] = section(x);
+    const z = i < 270 ? front - range(0.03, 0.37) : i < 390 ? back + range(0.03, 0.36) : range(back, front);
+    const r = range(0.057, 0.29) * (x > 0 && x < 4 ? 0.57 : 1);
+    const c = choice([
+      0x454f23, 0x687332, 0x737b33, 0x9ba23b, 0xa19735, 0x54723b, 0xbb7026, 0xb06425, 0x35582f,
+    ]);
+    if (random() < 0.62)
+      lump(plants, x, y + 0.021, z, r * 1.2, r * range(0.55, 1.26), r, color(c), 0, 0.19);
+    else
+      for (let j = 0; j < 6; j++) {
+        const ox = x + range(-0.07, 0.07),
+          oz = z + range(-0.056, 0.056);
+        plants.tri(
+          v(ox - 0.018, y - 0.016, oz),
+          v(ox + 0.018, y - 0.016, oz + 0.021),
+          v(ox + range(-0.11, 0.11), y + range(0.04, 0.2), oz + 0.058),
+          color(c),
+        );
+      }
+  }
+  // A bare snag and fallen timber against the rock.
+  function snag(x, z, h, lean) {
+    const [, back, front, y] = section(x),
+      base = v(x, y - 0.05, z),
+      top = v(x + lean, y + h, z + 0.06);
+    const silver = color(0x89745c);
+    rod(wood, base, top, 0.053, 0.012, silver);
+    for (let i = 0; i < 8; i++) {
+      const a = base.clone().lerp(top, 0.24 + i * 0.092);
+      const b = a
+        .clone()
+        .add(v((i % 2 ? 1 : -1) * range(0.1, 0.36), range(0.05, 0.28), range(-0.28, 0.28)));
+      rod(wood, a, b, 0.024, 0.009, silver, 4);
+      rod(wood, b, b.clone().add(v(0.08, 0.14, 0.03)), 0.01, 0.002, silver, 4);
+    }
+  }
+  snag(-0.65, 1.31, 1.46, 0.16);
+  snag(5.86, 1.68, 0.93, 0.21);
+  rod(wood, v(-9.1, 0.15, 4.34), v(-7.36, 0.06, 3.9), 0.086, 0.07, color(0xb1906b));
+  rod(wood, v(-8.35, 0.14, 4.15), v(-8.54, 0.36, 4.25), 0.035, 0.017, bark);
+
+  // Open-grown pine with a crooked leader reaching toward the lake.
+  function whitePine(x, z, height) {
+    const base = section(x)[3];
+    const trunk = [
+      [-0.11, 0],
+      [0, 0.28],
+      [0.17, 0.43],
+      [0.18, 0.61],
+      [0.31, 0.76],
+      [0.39, 1],
+    ];
+    const points = trunk.map(([u, t]) => v(x + u, base + height * t, z + t * 0.18));
+    for (let j = 1; j < points.length; j++) {
+      const k = (1 - j / 6) * 0.067;
+      rod(wood, points[j - 1], points[j], k + 0.014, k, bark);
+    }
+    for (let j = 0; j < 12; j++) {
+      const t = 0.28 + 0.058 * j,
+        stem = points[Math.floor(t * 5)].clone().lerp(points[Math.ceil(t * 5)], (t * 5) % 1);
+      const a = j * 2.49,
+        b = range(0.51, 0.93) * (1.48 - t);
+      const end = stem.clone().add(v(b * cos(a) + 0.14, 0.12 + range(0, 0.1), b * sin(a)));
+      const bend = stem.clone().lerp(end, 0.64);
+      bend.y -= 0.11;
+      rod(wood, stem, bend, 0.031, 0.019, bark, 5);
+      rod(wood, bend, end, 0.019, 0.008, bark, 5);
+      for (let k = 0; k < 3; k++)
+        lump(
+          plants,
+          end.x + cos(k * 2) * 0.118,
+          end.y + range(0.02, 0.11),
+          end.z + 0.16 * sin(k * 2),
+          0.27 * b + 0.055,
+          0.17 * b + 0.05,
+          0.25 * b + 0.063,
+          color(choice([0x24553e, 0x285837, 0x336440, 0x42713d])),
+          0,
+          0.17,
+        );
+    }
+    lump(plants, x + 0.41, base + height, z + 0.16, 0.32, 0.22, 0.25, color(0x416c3e));
+  }
+  whitePine(5.35, 0.15, 2.21);
+  for (const [x, z, h] of [
+    [3.17, 0.24, 0.76],
+    [3.84, -0.34, 1.03],
+    [5.23, -0.82, 1.29],
+    [5.79, 1.61, 0.65],
+    [-0.74, -0.72, 1.59],
+    [0.62, 0.22, 0.79],
+  ])
+    pine(x, section(x)[3], z, h, 0.11);
+  for (const [x, z, h] of [
+    [4.03, 1.32, 1.07],
+    [5.87, -0.24, 0.99],
+    [-2.57, 0.72, 1.71],
+  ])
+    maple(x, section(x)[3], z, h);
+  plants.build();
+  wood.build();
+
+  // Encode the distance to the actual cliff and offshore rocks once, in lake metres.
+  // Shallows and small breakers then stay attached to the shore from every angle.
+  function shoreField() {
+    const w = 576,
+      h = 400,
+      data = new Uint8Array(w * h);
+    const cuts = profile.map((s) => [s[0], s[1] + 0.075, s[2] - 0.075]);
+    const segments = [];
+    for (let j = 1; j < cuts.length; j++) {
+      if (profile[j][4] > 0 && profile[j - 1][4] > 0) continue;
+      for (const n of [1, 2]) segments.push([cuts[j - 1][0], cuts[j - 1][n], cuts[j][0], cuts[j][n]]);
+    }
+    for (const j of [0, 18, 35, cuts.length - 1])
+      segments.push([cuts[j][0], cuts[j][1], cuts[j][0], cuts[j][2]]);
+    for (let j = 0; j < h; j++)
+      for (let i = 0; i < w; i++) {
+        const x = ((i + 0.5) / w - 0.5) * 2 * X,
+          z = ((j + 0.5) / h - 0.5) * 2 * Z;
+        let d = 36;
+        for (let k = 0; k < segments.length; k++) {
+          const p = segments[k],
+            xx = x - p[0],
+            zz = z - p[1],
+            dx = p[2] - p[0],
+            dz = p[3] - p[1];
+          const a = clamp((xx * dx + zz * dz) / (dx * dx + dz * dz));
+          d = min(d, (xx - dx * a) ** 2 + (zz - dz * a) ** 2);
+        }
+        d = sqrt(d);
+        for (let k = 0; k < reefs.length; k++) {
+          const p = reefs[k],
+            dx = x - p[0],
+            dz = z - p[1];
+          if (abs(dx) > p[2] + d || abs(dz) > p[3] + d) continue;
+          d = min(d, max(0, sqrt((dx / p[2]) ** 2 + (dz / p[3]) ** 2) - 1) * min(p[2], p[3]));
+        }
+        data[j * w + i] = Math.round(d * 42.5);
+      }
+    const tex = new T.DataTexture(data, w, h, T.RedFormat);
+    tex.minFilter = tex.magFilter = T.LinearFilter;
+    tex.needsUpdate = true;
+    return tex;
+  }
+  const mirror = new T.WebGLRenderTarget(640, 480, { depthBuffer: true });
+  const reflected = camera.clone(),
+    mirrorMatrix = new T.Matrix4();
+  const time = { value: 0 },
+    twilight = { value: 0 },
+    closeUp = { value: 0 };
+  const tracks = [new T.Vector4(), new T.Vector4()];
+  const uniforms = {
+    clockT: time,
+    night: twilight,
+    nearView: closeUp,
+    coast: { value: shoreField() },
+    reflection: { value: mirror.texture },
+    reflectionMatrix: { value: mirrorMatrix },
+    paddlers: { value: tracks },
+  };
+  const noiseGLSL = `
+float hash21(vec2 p){
+  vec3 p3=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
+  p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);
+}
+float n2(vec2 p){
+ vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(hash21(i),hash21(i+vec2(1,0)),f.x),
+            mix(hash21(i+vec2(0,1)),hash21(i+1.),f.x),f.y);
+}
+float waves(vec2 p,float t){
+ return .56*n2(p+vec2(t*.39,t*.68))+.29*n2(p*1.93-vec2(t*.47,t*.86))+.15*n2(p*4.1+vec2(t*.76,t));
+}
+`;
+  const waterShader =
+    `
+varying vec3 wp;
+uniform sampler2D coast,reflection;
+uniform mat4 reflectionMatrix;
+uniform float clockT,night,nearView;
+uniform vec4 paddlers[2];
+` +
+    noiseGLSL +
+    `
+float wake(vec2 q,vec4 boat,float t){
+ vec2 d=q-boat.xy;
+ vec2 b=vec2(-dot(d,boat.zw),abs(dot(d,vec2(boat.w,-boat.z))));
+ float s=smoothstep(-.67,-.08,b.x)*(1.-smoothstep(.28,2.25,b.x));
+ float a=abs(b.y-.17-.22*b.x-.018*sin(13.*b.x-t*3.));
+ return s*((1.-smoothstep(.008,.045,a))*.92+(1.-smoothstep(.0,.21,a))*.26);
+}
+vec3 lakeColor(vec3 lit){
+ vec2 p=wp.xz;
+ float t=clockT;
+ vec2 uv=p/vec2(20.,14.)+.5;
+ float d=texture2D(coast,uv).r*6.+length(max(abs(p)-vec2(10.,7.),vec2(0.)));
+ float curl=waves(p*.63,t*.26);
+ float c=waves(p*vec2(1.7,4.8)+sin(p.yx*2.+t*.53)*.16,t);
+ float r=waves(p*vec2(3.4,13.)+vec2(c,sin(p.x+t*.5))*.6,t*1.31);
+ float ripple=(c-.5)*.63+(r-.5)*.37;
+ float distanceToEdge=(d+curl*.95-.48);
+ float shelf=1.-smoothstep(.26,4.2,distanceToEdge-.38*sin(p.x*.97+p.y*.5));
+ float deep=smoothstep(2.,5.7,distanceToEdge);
+ vec3 surface=mix(vec3(.025,.43,.56),vec3(.015,.255,.415),deep);
+ surface=mix(surface,vec3(.065,.687,.695),shelf);
+ surface=mix(surface,vec3(.37,.786,.68),shelf*shelf*(.45+curl*.5));
+ surface+=ripple*vec3(.15,.18,.16)+(curl-.5)*.078;
+ float caustic=1.-smoothstep(.0,.05,abs(waves(p*2.+c*.37,t*.54)-.54));
+ surface+=vec3(.056,.064,.045)*caustic*shelf;
+ // A reflected camera gives the arch a real moving reflection.
+ vec4 pos=reflectionMatrix*vec4(wp,1.);
+ vec2 screen=pos.xy/pos.w*.5+.5;
+ screen+=vec2(.012*(c-.5),ripple*.109)*(1.+nearView*.63);
+ vec4 refl=texture2D(reflection,clamp(screen,.002,.998));
+ float shade=clamp(lit.r*.76+.24,.44,1.13);
+ float viewAngle=normalize(cameraPosition-wp).y;
+ float f=.32+.46*pow(max(0.,1.-viewAngle),3.);
+ surface*=mix(vec3(shade),vec3(.12,.38,.55),night);
+ surface=mix(surface,sqrt(max(refl.rgb,vec3(0.)))*vec3(.89,.97,.97),f*refl.a*(1.-.26*night));
+ float edge=d+.12*ripple+.05*sin(6.*p.x+3.*p.y+t);
+ float foam=1.-smoothstep(.017,.12,edge);
+ foam+=.66*(1.-smoothstep(.006,.042,abs(edge-.19-.035*sin(t*2.+p.x*2.))))*smoothstep(.32,.6,c);
+ float spark=smoothstep(.67,.775,c*.52+r*.48);
+ float ripples=smoothstep(.55,.81,r)*.18;
+ float w=wake(p,paddlers[0],t)+wake(p,paddlers[1],t);
+ float crest=smoothstep(.52,.65,c)*smoothstep(.68,.76,r);
+ surface=mix(surface,mix(vec3(.89,1.,.971),vec3(.36,.85,.91),night),clamp(foam*(.69+ripple)+w*(.8+c*.2)+spark*.82+crest+ripples,0.,1.));
+ surface+=.11*night*vec3(.12,1.,.88)*pow(max(0.,.78+.21*sin(p.x*.89+c*2.+t*.37)),4.);
+ float fade=smoothstep(10.,48.,length(wp.xz-cameraPosition.xz))*nearView;
+ surface=mix(surface,mix(vec3(.56,.769,.758),vec3(.055,.159,.234),night),fade);
+ return surface*surface;
+}
+`;
+  const surfaceMat = new T.MeshLambertMaterial({ color: 0xffffff });
+  surfaceMat.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, uniforms);
+    s.vertexShader =
+      'varying vec3 wp;\n' +
+      s.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nwp=(modelMatrix*vec4(position,1.)).xyz;',
+      );
+    s.fragmentShader =
+      waterShader +
+      s.fragmentShader.replace(
+        '#include <opaque_fragment>',
+        'outgoingLight=lakeColor(outgoingLight);\n#include <opaque_fragment>',
+      );
+  };
+  const surface = object(new T.PlaneGeometry(2 * X, 2 * Z), surfaceMat, lake);
+  surface.rotation.x = -PI / 2;
+  surface.receiveShadow = true;
+  const block = object(
+    new T.BoxGeometry(X * 2, 1.08, Z * 2),
+    new T.ShaderMaterial({
+      uniforms,
+      vertexShader: `varying vec3 pt,n;void main(){pt=position;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+      fragmentShader:
+        `varying vec3 pt,n;uniform float night,clockT;uniform sampler2D coast;` +
+        noiseGLSL +
+        `
+ void main(){
+  float h=pt.y/1.08+.5;vec2 p=pt.xz;
+  float shelf=1.-smoothstep(.05,.82,texture2D(coast,p/vec2(20.,14.)+.5).r);
+  float r=waves(vec2((pt.x+pt.z)*2.3,h*2.),clockT*.46);
+  vec3 sea=mix(vec3(.035,.21,.275),vec3(.04,.425,.5)+vec3(.09,.21,.13)*shelf,h*.86);
+  sea+=pow(h,4.)*vec3(.03,.1,.1)+.034*(r-.5);
+  sea*=1.-abs(n.x)*.24;
+  sea+=.14*smoothstep(.967,1.,h)+.045*(1.-smoothstep(.01,.024,abs(h-.065)));
+  sea=mix(sea,sea*vec3(.19,.32,.51),night);
+  gl_FragColor=vec4(sea,1.);
+ }`,
+    }),
+    lake,
+  );
+  // Leave the top open. A hidden cap can flicker through the water on mobile GPUs.
+  const blockIndex = block.geometry.index;
+  block.geometry.setIndex([...blockIndex.array.slice(0, 12), ...blockIndex.array.slice(18)]);
+  block.position.y = -0.54;
+  const shadowTex = texture(768, 576, (ctx, w, h) => {
+    ctx.filter = 'blur(29px)';
+    ctx.fillStyle = '#0c3939';
+    ctx.fillRect(87, 89, w - 175, h - 178);
+  });
+  const baseShadow = object(
+    new T.PlaneGeometry(25.86, 20.14),
+    new T.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.32 }),
+    lake,
+  );
+  baseShadow.rotation.x = -PI / 2;
+  baseShadow.position.set(0.08, -1.21, -0.18);
+
+  // Paper-light daytime sky and a curtain of aurora at night.
+  const sky = object(
+    new T.PlaneGeometry(2, 2),
+    new T.ShaderMaterial({
+      uniforms: { clockT: time, night: twilight, nearView: closeUp, aspect: { value: 1 } },
+      vertexShader: `varying vec2 st;void main(){st=uv;gl_Position=vec4(position.xy,1.,1.);}`,
+      fragmentShader:
+        `varying vec2 st;uniform float clockT,night,nearView,aspect;` +
+        noiseGLSL +
+        `
+  void main(){
+    float t=clockT;
+    vec2 p=st;
+    float grain=(hash21(gl_FragCoord.xy)-.5)*.009;
+    vec3 day=mix(vec3(.968,.957,.903),vec3(.823,.905,.905),smoothstep(-.1,1.25,p.y+p.x*.1));
+    day=mix(day,mix(vec3(.995,.91,.742),vec3(.38,.692,.84),smoothstep(.14,.87,p.y)),nearView);
+    vec3 dark=mix(vec3(.038,.10,.175),vec3(.026,.057,.129),p.y);
+    float s=p.x*aspect;
+    if(night>.001){
+      for(int i=0;i<2;i++){
+        float k=float(i);
+        float u=s+.4*sin(s*2.+t*.043+k*3.)+.06*sin(s*5.-t*.09+k);
+        float h=.62-.21*nearView+.087*sin(3.5*u+k*4.+.09*t)+.17*k+.06*cos(s*3.+.13*t)+.015*sin(s*19.+k*4.+t*.18);
+        float y=p.y-h;
+        float glow=exp(-abs(y)*9.)*smoothstep(-.05,.038,y);
+        float stria=.3+.64*n2(vec2(u*42.-p.y*4.,t*.14+k))+.17*n2(vec2(u*147.-p.y*13.,t*.33));
+        dark+=mix(vec3(.09,.64,.437),vec3(.16,.25,.54),k)*glow*stria;
+      }
+      vec2 cell=vec2(s,p.y)*83.;
+      float star=hash21(floor(cell));
+      float starSize=mix(.046,.123,hash21(floor(cell)*13.));
+      dark+=smoothstep(.958,1.,star)*(1.-smoothstep(.005,starSize,length(fract(cell)-.5)))*(.71+.15*sin(t*1.7+star*1000.))*smoothstep(.24,.7,p.y);
+      dark+=vec3(.039,.08,.104)*exp(-10.*abs(p.y-.36));
+    }
+    gl_FragColor=vec4(mix(day,dark,night)+grain,1.);
+  }`,
+      depthWrite: false,
+      depthTest: false,
+    }),
+  );
+  sky.frustumCulled = false;
+  sky.renderOrder = -10;
+  function reflect() {
+    reflected.position.copy(camera.position);
+    reflected.position.y *= -1;
+    const target = camera.getWorldDirection(v(0, 0, 0));
+    target.y *= -1;
+    reflected.up.set(0, -1, 0);
+    reflected.lookAt(target.add(reflected.position));
+    reflected.projectionMatrix.copy(camera.projectionMatrix);
+    reflected.updateMatrixWorld();
+    mirrorMatrix.multiplyMatrices(reflected.projectionMatrix, reflected.matrixWorldInverse);
+    lake.visible = sky.visible = false;
+    renderer.setRenderTarget(mirror);
+    renderer.render(scene, reflected);
+    renderer.setRenderTarget(null);
+    lake.visible = sky.visible = true;
+  }
+
+  // A pair of sea kayaks. Arc-length sampling keeps their speed steady on the bends.
+  const course = new T.CatmullRomCurve3(
+    [
+      [-7.85, 5.12],
+      [-5.6, 4.33],
+      [-2.52, 4.27],
+      [0.6, 4.39],
+      [2.15, 2.7],
+      [2.33, -0.45],
+      [2.41, -3.43],
+      [4.49, -5.05],
+      [7.55, -4.16],
+      [8.91, -1.54],
+      [8.97, 2.13],
+      [7.11, 4.89],
+      [3.86, 5.8],
+      [0.18, 5.77],
+      [-4.63, 6.09],
+      [-7.12, 5.97],
+    ].map(([x, z]) => v(x, 0, z)),
+    true,
+  );
+  course.arcLengthDivisions = 600;
+  const basic = (hex) => new T.MeshLambertMaterial({ color: hex, flatShading: true });
+  function part(parent, geo, mat, x = 0, y = 0, z = 0) {
+    const m = object(geo, mat, parent);
+    m.position.set(x, y, z);
+    return m;
+  }
+  const round = new T.SphereGeometry(1, 12, 8),
+    tube = new T.CylinderGeometry(1, 1, 1, 8);
+  function egg(parent, mat, x, y, z, w, h, d) {
+    const m = part(parent, round, mat, x, y, z);
+    m.scale.set(w, h, d);
+    return m;
+  }
+  const up = v(0, 1, 0),
+    ink = basic(0x182331),
+    ivory = basic(0xfff3d3),
+    skin = basic(0xc88356);
+  function link(m, a, b, r) {
+    const dir = b.clone().sub(a);
+    m.position.copy(a).lerp(b, 0.5);
+    m.scale.set(r, dir.length(), r);
+    m.quaternion.setFromUnitVectors(up, dir.normalize());
+  }
+  function kayak(index, paint, vest, cap, offset) {
+    const boat = group(actors),
+      boatBody = group(boat);
+    const hull = new Batch(),
+      coat = color(paint);
+    let prev;
+    for (let j = 0; j <= 16; j++) {
+      const u = j / 8 - 1,
+        w = 0.186 * (1 - pow(abs(u), 1.75)) + 0.005;
+      const cross = [
+        [-0.92, 0.095],
+        [0, 0.137],
+        [0.92, 0.095],
+        [1, 0.055],
+        [0.64, -0.04],
+        [0, -0.087],
+        [-0.64, -0.04],
+        [-1, 0.055],
+      ];
+      const ring = cross.map(([z, h]) => v(u * 0.985, h + 0.08 * pow(abs(u), 3), w * z));
+      if (prev)
+        for (let i = 0; i < 8; i++) {
+          const k = (i + 1) % 8;
+          hull.quad(
+            prev[i],
+            prev[k],
+            ring[k],
+            ring[i],
+            i === 2 || i === 7 ? color(0x412a1c) : i > 2 && i < 7 ? color(0xffe6a1) : coat,
+          );
+        }
+      prev = ring;
+    }
+    for (const f of [-1, 1])
+      for (let j = 0; j < 3; j++) {
+        const x = f * (0.4 + j * 0.106);
+        rod(hull, v(x, 0.145, -0.093), v(x + f * 0.08, 0.149, 0.093), 0.0065, 0.0065, color(0x33313b), 4);
+        rod(hull, v(x, 0.145, 0.093), v(x + f * 0.08, 0.149, -0.093), 0.0065, 0.0065, color(0x33313b), 4);
+      }
+    hull.build(boatBody, {}, false);
+    egg(boatBody, ink, -0.036, 0.125, 0, 0.28, 0.044, 0.147);
+    egg(boatBody, ink, -0.328, 0.147, 0, 0.076, 0.017, 0.082);
+    egg(boatBody, ink, 0.321, 0.146, 0, 0.062, 0.015, 0.079);
+    const torso = group(boatBody);
+    torso.position.set(-0.066, 0.157, 0);
+    egg(torso, ink, 0, 0.105, 0, 0.091, 0.162, 0.113);
+    egg(torso, basic(vest), -0.012, 0.111, 0, 0.105, 0.135, 0.122);
+    for (const z of [-0.059, 0.059]) egg(torso, ink, -0.01, 0.17, z, 0.101, 0.085, 0.014);
+    egg(torso, skin, 0.009, 0.31, 0, 0.073, 0.088, 0.074);
+    egg(torso, ink, -0.017, 0.336, 0, 0.077, 0.075, 0.081);
+    const hat = basic(cap);
+    egg(torso, hat, 0, 0.367, 0, 0.092, 0.049, 0.088);
+    egg(torso, hat, 0.059, 0.358, 0, 0.096, 0.009, 0.085);
+    const paddle = group(boatBody);
+    paddle.position.set(0.094, 0.288, 0);
+    part(paddle, tube, ink).scale.set(0.011, 1.12, 0.011);
+    const arms = [];
+    for (const sign of [-1, 1]) {
+      egg(paddle, ivory, 0, 0.516 * sign, 0, 0.055, 0.131, 0.016);
+      egg(paddle, ink, 0, 0.41 * sign, 0, 0.029, 0.039, 0.014);
+      const hand = egg(boatBody, skin, 0, 0, 0, 0.026, 0.026, 0.026);
+      arms.push({ sign, hand, upper: part(boatBody, tube, ink), lower: part(boatBody, tube, ink) });
+    }
+    const shadow = object(
+      new T.CircleGeometry(1, 24),
+      new T.MeshBasicMaterial({ color: 0x073243, transparent: true, opacity: 0.48, depthWrite: false }),
+      boat,
+    );
+    shadow.scale.set(0.88, 0.181, 1);
+    shadow.rotation.x = -PI / 2;
+    shadow.position.y = 0.006;
+    return (t) => {
+      const u = (t / 86 + offset) % 1,
+        p = course.getPointAt(u),
+        d = course.getTangentAt(u);
+      const phase = t * 2.9 + offset * 23;
+      boat.position.copy(p);
+      boat.rotation.y = -Math.atan2(d.z, d.x);
+      tracks[index].set(p.x, p.z, d.x, d.z);
+      boatBody.position.y = 0.013 + 0.012 * sin(phase * 1.81);
+      boatBody.rotation.set(0.053 * sin(phase + 0.4), 0.015 * sin(phase), 0.019 * cos(phase * 1.8));
+      torso.rotation.y = 0.41 * cos(phase);
+      torso.rotation.x = 0.112 * sin(phase);
+      torso.rotation.z = -0.055 + 0.045 * sin(phase * 2);
+      paddle.rotation.order = 'YXZ';
+      paddle.rotation.set(PI / 2 + 0.615 * sin(phase), 0.43 * cos(phase), 0);
+      paddle.position.x = 0.122 + 0.024 * sin(phase * 2);
+      for (const a of arms) {
+        const s = a.sign;
+        const wrist = v(0, s * 0.159, 0)
+          .applyQuaternion(paddle.quaternion)
+          .add(paddle.position);
+        const shoulder = v(0, 0.184, s * 0.109)
+          .applyQuaternion(torso.quaternion)
+          .add(torso.position);
+        const elbow = shoulder
+          .clone()
+          .lerp(wrist, 0.46)
+          .add(v(-0.019, -0.037, s * 0.061));
+        a.hand.position.copy(wrist);
+        link(a.upper, shoulder, elbow, 0.024);
+        link(a.lower, elbow, wrist, 0.02);
+      }
+    };
+  }
+  const kayaks = [
+    kayak(0, 0xff3512, 0xffb512, 0xffecb2, 0.155),
+    kayak(1, 0xffbb0a, 0xe43915, 0x387683, 0.782),
+  ];
+
+  // Two hikers where the path breaks out of the trees.
+  function walker(x, z, shirt, hat, dir) {
+    const p = group(land);
+    p.position.set(x, section(x)[3] + 0.014, z);
+    p.rotation.y = dir;
+    const jacket = basic(shirt);
+    for (const s of [-1, 1]) {
+      part(p, tube, ink, s * 0.04, 0.112, s * 0.024).scale.set(0.03, 0.229, 0.03);
+      egg(p, ink, s * 0.04, 0.03, 0.024 + s * 0.024, 0.042, 0.026, 0.062);
+      const arm = part(p, tube, jacket);
+      link(arm, v(s * 0.068, 0.38, 0), v(s * 0.109, 0.277, s * 0.031 + 0.03), 0.03);
+      egg(p, skin, s * 0.109, 0.268, s * 0.031 + 0.03, 0.027, 0.034, 0.027);
+    }
+    egg(p, jacket, 0, 0.317, 0, 0.096, 0.129, 0.078);
+    egg(p, ink, 0, 0.337, -0.071, 0.082, 0.104, 0.05);
+    egg(p, skin, 0, 0.482, 0, 0.057, 0.072, 0.061);
+    egg(p, basic(hat), 0, 0.519, 0, 0.069, 0.048, 0.071);
+    egg(p, basic(hat), 0, 0.511, 0.034, 0.081, 0.011, 0.081);
+    p.scale.setScalar(1.1);
+  }
+  walker(1.99, 1.21, 0xd93717, 0xffedcd, 0.6);
+  walker(1.57, 1, 0x315d6a, 0xf0a837, -0.23);
+
+  // Gulls bank in wide arcs above the lake, with articulated, dark-tipped wings.
+  function gull(i) {
+    const g = group(actors),
+      wings = [];
+    egg(g, ivory, 0, 0, 0, 0.169, 0.048, 0.054);
+    egg(g, ivory, 0.124, 0.043, 0, 0.056, 0.05, 0.05);
+    egg(g, basic(0xed9a28), 0.181, 0.039, 0, 0.039, 0.013, 0.015);
+    const tail = new Batch();
+    tail.tri(v(-0.09, 0, 0), v(-0.217, 0.015, 0.076), v(-0.217, 0.015, -0.076), color(0xf2eee0));
+    tail.build(g, {}, false);
+    for (const s of [-1, 1]) {
+      const wing = group(g),
+        b = new Batch();
+      wings.push(wing);
+      const a = v(0.088, 0, 0.015 * s),
+        d = v(-0.097, 0, 0.02 * s),
+        e = v(-0.033, 0.112, 0.247 * s),
+        f = v(0.124, 0.11, 0.244 * s);
+      b.quad(a, d, e, f, color(0xe0e6e4));
+      b.quad(f, e, v(-0.098, 0.06, 0.401 * s), v(0.029, 0.08, 0.384 * s), color(0xfffaf0));
+      b.tri(
+        v(0.029, 0.08, 0.384 * s),
+        v(-0.098, 0.06, 0.401 * s),
+        v(-0.161, 0.005, 0.554 * s),
+        color(0x152430),
+      );
+      b.build(wing, {}, false);
+    }
+    const scale = [1.04, 0.82, 0.72][i];
+    g.scale.setScalar(scale);
+    return (t) => {
+      const a = t * 0.247 + i * 0.326 - 0.23;
+      const x = 3.4 + cos(a) * (5.2 - i * 0.45),
+        z = sin(a) * 4.1 - 1.3 + i * 0.64;
+      g.position.set(x, 6.55 + i * 0.54 + 0.34 * sin(a * 2.3 + i), z);
+      g.rotation.order = 'YXZ';
+      g.rotation.y = -Math.atan2(4.1 * cos(a), -(5.2 - i * 0.45) * sin(a));
+      g.rotation.x = -0.35 + 0.27 * sin(a * 3.1);
+      g.rotation.z = 0.08 * cos(a * 2.3 + i);
+      const flap = pow(max(0, sin(t * 1.36 + i)), 4) * sin(11 * t + i) * 0.7;
+      wings[0].rotation.x = flap + 0.062;
+      wings[1].rotation.x = -flap - 0.062;
+    };
+  }
+  const gulls = [0, 1, 2].map(gull);
+
+  // Thin rivulets peel away from a notch on the western wall.
+  const falls = group(actors),
+    streams = [];
+  for (let i = 0; i < 16; i++) {
+    const x = -5.29 + range(-0.19, 0.19),
+      speed = range(0.73, 1.14),
+      phase = random();
+    const g = new T.BufferGeometry(),
+      p = [],
+      w = range(0.004, 0.024);
+    for (let k = 0; k <= 26; k++) {
+      const u = k / 26;
+      for (const s of [-1, 1])
+        p.push(
+          x + s * w * (1 + u) + 0.06 * u * u,
+          4.72 - 4.66 * u * u,
+          0.57 + 0.77 * u + 0.061 * sin(u * 6) + range(-0.026, 0.026),
+        );
+    }
+    const indices = [];
+    for (let k = 0; k < 52; k += 2) indices.push(k, k + 1, k + 2, k + 2, k + 1, k + 3);
+    g.setIndex(indices);
+    g.setAttribute('position', new T.Float32BufferAttribute(p, 3));
+    const m = new T.MeshBasicMaterial({
+      color: 0xe9fff8,
+      transparent: true,
+      depthWrite: false,
+      opacity: 0.47,
+      side: T.DoubleSide,
+    });
+    const ribbon = object(g, m, falls);
+    streams.push((t) => {
+      ribbon.position.x = 0.013 * sin(t * speed * 3 + phase * TAU);
+      m.opacity = 0.37 + 0.17 * cos(5 * t + phase * TAU) - 0.16 * twilight.value;
+    });
+  }
+  const spray = new T.BufferGeometry(),
+    pts = new Float32Array(140 * 3);
+  spray.setAttribute('position', new T.BufferAttribute(pts, 3));
+  const drops = new T.Points(
+    spray,
+    new T.PointsMaterial({
+      color: 0xd4fafb,
+      size: 0.08,
+      opacity: 0.76,
+      transparent: true,
+      depthWrite: false,
+    }),
+  );
+  drops.frustumCulled = false;
+  falls.add(drops);
+  function animateLife(t) {
+    kayaks.forEach((f) => f(t));
+    gulls.forEach((f) => f(t));
+    streams.forEach((f) => f(t));
+    for (let i = 0; i < pts.length / 3; i++) {
+      const u = (i * 0.618 + t * (i % 3 === 0 ? 0.69 : 1.43)) % 1,
+        x = -5.29 + 0.17 * sin(i * 28.61);
+      if (i % 3 === 0) {
+        pts.set([x + 0.111 * u * sin(i), 4.66 - 4.64 * u * u, 0.57 + 0.86 * u + 0.05 * cos(i)], i * 3);
+      } else
+        pts.set(
+          [x + 0.36 * u * sin(i), 0.022 + (0.68 + 0.46 * sin(i)) * u * (1 - u), 1.38 + 0.41 * u * cos(i)],
+          i * 3,
+        );
+    }
+    spray.attributes.position.needsUpdate = true;
+    drops.material.opacity = 0.78 - 0.52 * twilight.value;
+  }
+
+  // While down at the waterline the cut edges give way to the open lake.
+  const beyond = group(lake);
+  const ridges = [];
+  for (let i = 0; i < 3; i++) {
+    const batch = new Batch();
+    const z = -28 - i * 10;
+    let prev;
+    for (let j = 0; j <= 380; j++) {
+      const x = (j - 190) * 0.44,
+        h = 0.79 + i * 1.27 + 0.57 * sin(x * 0.22 + i) + 0.54 * cos(x * 0.073 + i * 2) + range(-0.08, 0.15);
+      const p = v(x, h, z);
+      if (prev) batch.quad(v(prev.x, -0.12, z), v(x, -0.12, z), p, prev, color(0xffffff));
+      batch.tri(
+        v(x - 0.29, h - 0.33, z),
+        v(x, h + range(0, 0.63), z),
+        v(x + 0.29, h - 0.33, z),
+        color(0xffffff),
+      );
+      prev = p;
+    }
+    const ridge = batch.build(beyond, { transparent: true, depthWrite: false }, false);
+    ridge.renderOrder = -3 - i;
+    ridges.push(ridge);
+  }
+  let W,
+    H,
+    az = 0.44,
+    elev = 0.418,
+    zoom = 1,
+    focus = 0,
+    goal = 0,
+    mode = 0;
+  let raf = 0,
+    prevTime = 0,
+    lastReflection = -100,
+    dirty = true,
+    shadowDirty = true;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reduced.matches,
+    hidden = false,
+    sounding = false,
+    sound = null;
+  const press = (id, state) => $(id).setAttribute('aria-pressed', String(!!state));
+  const ease = (t) => t * t * (3 - 2 * t);
+  function resize() {
+    W = max(1, mount.clientWidth);
+    H = max(1, mount.clientHeight);
+    const scale = min(devicePixelRatio || 1, 2, sqrt(2950000 / (W * H)));
+    renderer.setPixelRatio(scale);
+    renderer.setSize(W, H, false);
+    const ratio = min(0.64, 768 / max(W, H));
+    mirror.setSize(max(2, Math.ceil(W * ratio)), max(2, Math.ceil(H * ratio)));
+    sky.material.uniforms.aspect.value = W / H;
+    dirty = true;
+    invalidate();
+  }
+  function aim() {
+    const a = W / H,
+      close = ease(focus),
+      portrait = clamp((1.37 - a) / 0.62);
+    const dy = lerp(0.008, 0.033, portrait) + 0.028 * clamp(1 - abs(a - 1.23) / 0.31);
+    const distance =
+      (max(47.2, 53.9 / a) * (H < 490 ? 1.04 : 1) * (1 + 0.061 * clamp(1 - abs(a - 1.24) / 0.31))) / zoom;
+    const target = v(-0.24, 1.96, 0);
+    const tall = clamp((0.78 - a) / 0.32);
+    const yaw = az + tall * 0.16,
+      pitch = clamp(elev + tall * 0.185, 0.09, 1.3);
+    const pos = v(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch))
+      .multiplyScalar(distance)
+      .add(target);
+    const level = v(3.36, 1.04, 11.47);
+    const look = v(1.19, 2.51, 0.44);
+    pos.lerp(level, close);
+    target.lerp(look, close);
+    camera.position.copy(pos);
+    camera.lookAt(target);
+    camera.fov = lerp(27, clamp(42 / a + 13, 45, 76), pow(close, 2.2));
+    camera.setViewOffset(
+      W,
+      H,
+      -W * (1 - close) * lerp(0.035, 0.001, portrait),
+      -H * dy * (1 - close),
+      W,
+      H,
+    );
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+    $('bearing').style.transform =
+      'rotate(' + -lerp(yaw, Math.atan2(level.x - look.x, level.z - look.z), close) + 'rad)';
+    closeUp.value = clamp((close - 0.7) / 0.3);
+    beyond.visible = closeUp.value > 0.001;
+    const k = closeUp.value;
+    block.visible = baseShadow.visible = k < 0.95;
+    const expand = pow(k, 5) * 7;
+    surface.scale.set(1 + expand, 1 + expand, 1);
+    for (const s of ridges) s.material.opacity = k;
+  }
+  const daySky = color(0xfff9ed),
+    nightSky = color(0xa2ceff),
+    dayGround = color(0xb1b1cb),
+    nightGround = color(0x668ab8);
+  const white = color(0xffe1ad),
+    moon = color(0x87b8ff),
+    gold = color(0xffedcf),
+    aqua = color(0x69ecdd);
+  function lighting() {
+    const p = twilight.value;
+    hemi.color.copy(daySky).lerp(nightSky, p);
+    hemi.groundColor.copy(dayGround).lerp(nightGround, p);
+    hemi.intensity = lerp(1.71, 0.91, p);
+    sun.color.copy(white).lerp(moon, p);
+    sun.intensity = lerp(2.29, 0.64, p);
+    rim.color.copy(gold).lerp(aqua, p);
+    rim.intensity = lerp(1.03, 1.24, p);
+    for (let i = 0; i < 3; i++)
+      ridges[i].material.color.copy(color([0x578581, 0x8ba49a, 0xb3bdad][i])).lerp(color(0x234654), p);
+  }
+  function invalidate() {
+    if (!raf && !hidden && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+  function frame(now) {
+    raf = 0;
+    if (hidden || document.hidden) return;
+    const dt = prevTime ? clamp((now - prevTime) / 1000, 0, 0.1) : 0;
+    prevTime = now;
+    if (!paused) time.value += dt;
+    const switching = focus !== goal,
+      changing = twilight.value !== mode;
+    if (switching) {
+      focus = reduced.matches ? goal : clamp(focus + Math.sign(goal - focus) * dt * 0.87);
+      dirty = true;
+    }
+    if (changing) {
+      twilight.value = reduced.matches
+        ? mode
+        : clamp(twilight.value + Math.sign(mode - twilight.value) * dt * 0.995);
+      lighting();
+    }
+    if (dirty) aim();
+    animateLife(time.value);
+    if (shadowDirty) {
+      renderer.shadowMap.needsUpdate = true;
+      shadowDirty = false;
+    }
+    if (dirty || changing || now - lastReflection > 142) {
+      reflect();
+      lastReflection = now;
+    }
+    renderer.render(scene, camera);
+    dirty = false;
+    notice.hidden = true;
+    if (!paused || focus !== goal || mode !== twilight.value) invalidate();
+  }
+  function view(close) {
+    goal = Number(close);
+    if (!close) {
+      az = 0.44;
+      elev = 0.418;
+      zoom = 1;
+    }
+    canvas.style.cursor = close ? 'default' : '';
+    mount.classList.toggle('close', close);
+    mount.querySelector('h1').textContent = close ? 'Lovers Leap' : 'Pictured Rocks';
+    mount.querySelector('.guide').hidden = close;
+    press('overview', !close);
+    press('shore', close);
+    dirty = true;
+    invalidate();
+  }
+  $('overview').onclick = $('north').onclick = () => view(false);
+  $('shore').onclick = () => view(true);
+  $('sky').onclick = () => {
+    mode = 1 - mode;
+    press('sky', mode);
+    mount.classList.toggle('night', !!mode);
+    $('sky').title = mode ? 'Return to daylight' : 'Northern lights';
+    invalidate();
+  };
+  function pause(stop) {
+    paused = stop;
+    press('run', paused);
+    $('run').title = paused ? 'Play' : 'Pause';
+    $('run').setAttribute('aria-label', $('run').title);
+    prevTime = 0;
+    volume();
+    invalidate();
+  }
+  $('run').onclick = () => pause(!paused);
+  reduced.addEventListener('change', (e) => pause(e.matches));
+
+  // Pointer capture gives the same orbit on a mouse and a phone. Pinch to zoom.
+  const touch = new Map();
+  const spacing = () => {
+    const [a, b] = touch.values();
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  };
+  function move(dx, dy, scale = 1) {
+    if (goal) return;
+    az -= dx;
+    elev = clamp(elev + dy, 0.095, 1.21);
+    zoom = clamp(zoom * scale, 0.68, 2.5);
+    dirty = true;
+    invalidate();
+  }
+  canvas.addEventListener('pointerdown', (e) => {
+    if (goal || e.button !== 0) return;
+    canvas.setPointerCapture(e.pointerId);
+    touch.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const prev = touch.get(e.pointerId);
+    if (!prev) return;
+    const gap = touch.size === 2 ? spacing() : 0;
+    touch.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (touch.size === 1)
+      move(((e.clientX - prev.x) * 4.8) / min(W, H), ((e.clientY - prev.y) * 2.1) / min(W, H));
+    if (gap > 1) move(0, 0, spacing() / gap);
+  });
+  for (const evt of ['pointerup', 'pointercancel', 'lostpointercapture'])
+    canvas.addEventListener(evt, (e) => touch.delete(e.pointerId));
+  canvas.addEventListener(
+    'wheel',
+    (e) => {
+      if (goal || (e.ctrlKey && abs(e.deltaY) > 60)) return;
+      e.preventDefault();
+      move(0, 0, Math.exp(-clamp(e.deltaY * (e.deltaMode ? 16 : 1), -160, 160) * 0.0016));
+    },
+    { passive: false },
+  );
+  canvas.addEventListener('keydown', (e) => {
+    const keys = {
+      ArrowLeft: [0.1, 0],
+      ArrowRight: [-0.1, 0],
+      ArrowUp: [0, 0.075],
+      ArrowDown: [0, -0.075],
+      '+': [0, 0, 1.12],
+      '=': [0, 0, 1.12],
+      '-': [0, 0, 0.89],
+    };
+    if (e.key === 'Home') view(false);
+    else if (keys[e.key]) {
+      e.preventDefault();
+      move(...keys[e.key]);
+    }
+  });
+
+  // A quiet surf bed made with filtered noise. No sound until a button press.
+  function createSound() {
+    const ctx = new AudioContext(),
+      master = ctx.createGain();
+    master.gain.value = 0;
+    master.connect(ctx.destination);
+    for (const [frequency, swell, gain] of [
+      [280, 0.117, 0.21],
+      [1090, 0.197, 0.056],
+      [3900, 0.063, 0.024],
+    ]) {
+      const buffer = ctx.createBuffer(2, ctx.sampleRate * 6, ctx.sampleRate);
+      for (let c = 0; c < 2; c++) {
+        const channel = buffer.getChannelData(c);
+        for (let i = 0; i < channel.length; i++) channel[i] = Math.random() * 2 - 1;
+      }
+      const src = ctx.createBufferSource(),
+        filter = ctx.createBiquadFilter(),
+        level = ctx.createGain();
+      const lfo = ctx.createOscillator(),
+        depth = ctx.createGain();
+      src.buffer = buffer;
+      src.loop = true;
+      filter.type = 'bandpass';
+      filter.Q.value = 0.8;
+      filter.frequency.value = frequency;
+      level.gain.value = gain;
+      depth.gain.value = gain * 0.72;
+      lfo.frequency.value = swell;
+      lfo.connect(depth).connect(level.gain);
+      src.connect(filter).connect(level).connect(master);
+      lfo.start();
+      src.start();
+    }
+    return { ctx, master };
+  }
+  function volume() {
+    if (!sound) return;
+    const gain = sound.master.gain;
+    gain.setTargetAtTime(sounding && !hidden && !document.hidden ? 0.78 : 0, sound.ctx.currentTime, 0.09);
+  }
+  $('audio').onclick = async () => {
+    try {
+      if (!sound) sound = createSound();
+      await sound.ctx.resume();
+      sounding = !sounding;
+
+      volume();
+      press('audio', sounding);
+      $('audio').title = sounding ? 'Sound off' : 'Sound on';
+    } catch {
+      $('audio').title = 'Audio unavailable';
+      $('audio').disabled = true;
+    }
+  };
+  function visibility() {
+    prevTime = 0;
+    volume();
+    invalidate();
+  }
+  document.addEventListener('visibilitychange', visibility);
+  new IntersectionObserver(([entry]) => {
+    hidden = !entry.isIntersecting;
+    visibility();
+  }).observe(mount);
+  new ResizeObserver(resize).observe(mount);
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    hidden = true;
+    notice.textContent = 'Waiting for graphics to recover…';
+    notice.hidden = false;
+    volume();
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    hidden = false;
+    dirty = shadowDirty = true;
+    visibility();
+  });
+  lighting();
+  resize();
+  pause(paused);
+}
+</script>
+</body>
+</html>
