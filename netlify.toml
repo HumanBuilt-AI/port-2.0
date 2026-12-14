@@ -4,3 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Studio lab pieces run in sandboxed frames, so ES module imports from /vendor need CORS (also set in next.config.ts)
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"

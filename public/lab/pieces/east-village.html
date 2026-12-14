@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>East Village miniature</title>
+<script type="importmap">{"imports":{"three":"/vendor/three-r186/three.module.min.js","three/addons/":"/vendor/three-r186/addons/"}}</script>
+<style>
+  * {
+    box-sizing: border-box
+  }
+
+  body {
+    margin: 0;
+    background: #e9e6dc;
+    color: #313d37;
+    font-family: Arial, sans-serif;
+    overflow: hidden
+  }
+
+  #world {
+    position: fixed;
+    inset: 0
+  }
+
+  canvas {
+    display: block;
+    touch-action: none
+  }
+
+  header {
+    position: absolute;
+    top: 36px;
+    left: 42px;
+    right: 42px;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    pointer-events: none
+  }
+
+  h1 {
+    font-size: 34px;
+    letter-spacing: -1.6px;
+    margin: 0;
+    font-weight: 700
+  }
+
+  h1 span {
+    color: #b3593b
+  }
+
+  header p {
+    font-size: 13px;
+    margin-top: 7px;
+    opacity: .65
+  }
+
+  button {
+    cursor: pointer;
+    border: 1px solid #34433722;
+    border-radius: 50px;
+    background: #f5f3ebdb;
+    color: inherit;
+    padding: 12px 18px;
+    font: inherit;
+    font-size: 12px;
+    pointer-events: auto
+  }
+
+  button:hover {
+    background: #fff
+  }
+
+  button:focus-visible {
+    outline: 3px solid #b3593b
+  }
+
+  aside {
+    position: absolute;
+    left: 43px;
+    top: 40%;
+    pointer-events: none
+  }
+
+  aside small {
+    font-size: 9px;
+    letter-spacing: 2px
+  }
+
+  h2 {
+    font-size: 27px;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    font-weight: 500;
+    margin: 15px 0
+  }
+
+  aside p {
+    font-size: 12px;
+    line-height: 1.7;
+    opacity: .65
+  }
+
+  aside span {
+    font-size: 9px;
+    letter-spacing: 1px;
+    opacity: .55
+  }
+
+  #label {
+    position: absolute;
+    right: 42px;
+    bottom: 150px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    writing-mode: vertical-rl
+  }
+
+  footer {
+    position: absolute;
+    bottom: 28px;
+    left: 42px;
+    right: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px
+  }
+
+  footer small {
+    display: block;
+    opacity: .5;
+    margin: 8px 0 0 15px;
+    font-size: 9px
+  }
+
+  i {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #637b50;
+    border-radius: 100%;
+    margin-right: 6px
+  }
+
+  nav {
+    display: flex;
+    gap: 4px;
+    background: #f5f3ebbb;
+    padding: 5px;
+    border-radius: 40px;
+    box-shadow: 0 8px 40px #34433712
+  }
+
+  nav button {
+    border: 0;
+    background: transparent
+  }
+
+  footer p {
+    opacity: .5;
+    font-size: 10px
+  }
+
+  body.night {
+    color: #ded9c8;
+    background: #252f3c
+  }
+
+  @media(max-width:800px) {
+    header {
+      top: 24px;
+      left: 22px;
+      right: 22px
+    }
+
+    h1 {
+      font-size: 27px
+    }
+
+    aside {
+      left: 22px;
+      top: 115px
+    }
+
+    aside h2 {
+      font-size: 20px
+    }
+
+    aside p,
+    aside span {
+      display: none
+    }
+
+    footer {
+      bottom: 20px;
+      left: 15px;
+      right: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px
+    }
+
+    footer>div,
+    footer p {
+      display: none
+    }
+
+    #label {
+      display: none
+    }
+
+    nav button {
+      padding: 12px
+    }
+
+    header button {
+      padding: 10px;
+      font-size: 10px
+    }
+  }
+
+  body.night button {
+    color: #313d37
+  }
+
+  .weather {
+    position: absolute;
+    right: 30px;
+    top: 105px;
+    width: 235px;
+    padding: 17px;
+    background: #f5f3ebe8;
+    border: 1px solid #34433716;
+    border-radius: 19px;
+    color: #313d37;
+    box-shadow: 0 8px 30px #34433708
+  }
+
+  .weather summary {
+    font-size: 11px;
+    cursor: pointer;
+    list-style: none
+  }
+
+  .weather summary span {
+    float: right;
+    opacity: .5
+  }
+
+  .weather-row {
+    display: grid;
+    grid-template-columns: 75px 1fr;
+    gap: 8px 9px;
+    margin-top: 18px;
+    align-items: center
+  }
+
+  .weather-row button {
+    grid-row: span 2;
+    padding: 10px 5px;
+    border-radius: 12px;
+    background: #e4e5da
+  }
+
+  .weather-row button[aria-pressed=true] {
+    background: #405b4d;
+    color: #fff
+  }
+
+  .weather label {
+    font-size: 9px;
+    opacity: .8
+  }
+
+  .weather output {
+    float: right
+  }
+
+  .weather input {
+    width: 100%;
+    margin: 0;
+    accent-color: #5a715c;
+    cursor: pointer
+  }
+
+  .night .weather-row button[aria-pressed=true] {
+    color: #fff
+  }
+
+  @media(max-width:800px) {
+    .weather {
+      top: 95px;
+      right: 15px;
+      width: 150px;
+      padding: 12px
+    }
+
+    .weather summary {
+      font-size: 9px
+    }
+
+    .weather summary span {
+      display: none
+    }
+
+    .weather-row {
+      grid-template-columns: 53px 1fr;
+      gap: 5px;
+      margin-top: 12px
+    }
+
+    .weather-row button {
+      font-size: 10px
+    }
+
+    .weather label {
+      font-size: 8px
+    }
+
+    aside {
+      max-width: 145px
+    }
+
+    aside h2 {
+      font-size: 18px
+    }
+  }
+</style>
+</head>
+<body>
+  <main id="world"></main>
+    <header>
+      <div>
+        <h1>East Village<span> .</span></h1>
+        <p>A little piece of New York.</p>
+      </div><button id="time">◐ Day</button>
+    </header>
+    <aside><small>MANHATTAN, NEW YORK</small>
+      <h2>City blocks.<br>Endless stories.</h2>
+      <p>A miniature around Avenue A<br>& Tompkins Square Park.</p><span>40.7265° N · 73.9815° W</span>
+    </aside>
+    <section class="weather" aria-label="Weather controls">
+      <details open>
+        <summary>Make it your New York <span>☀ / ☂</span></summary>
+        <div class="weather-row"><button id="toggle-night" aria-pressed="false">◐ Night</button><label for="night-intensity">Darkness <output id="night-value">85%</output></label><input id="night-intensity" type="range" min="0" max="100" value="85"></div>
+        <div class="weather-row"><button id="toggle-rain" aria-pressed="false">☂ Rain</button><label for="rain-intensity">Intensity <output id="rain-value">55%</output></label><input id="rain-intensity" type="range" min="0" max="100" value="55"></div>
+        <div class="weather-row"><button id="toggle-wind" aria-pressed="false">≋ Wind</button><label for="wind-intensity">Strength <output id="wind-value">45%</output></label><input id="wind-intensity" type="range" min="0" max="100" value="45"></div>
+      </details>
+    </section>
+    <div id="label">EAST VILLAGE / NYC</div>
+    <footer>
+      <div><i></i> A neighborhood in motion<small>Interpretive geography · handcrafted in 3D</small></div>
+      <nav aria-label="View controls"><button id="spin" aria-pressed="false">↻ Orbit</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset view</button><button id="pause" aria-pressed="false">Pause</button></nav>
+      <p>Drag to look around · Scroll to zoom</p>
+    </footer>
+
+  <script type="module">
+    import * as T from 'three';
+    import {
+      OrbitControls
+    } from 'three/addons/controls/OrbitControls.js';
+    const scene = new T.Scene(),
+      renderer = new T.WebGLRenderer({
+        antialias: true
+      });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFSoftShadowMap;
+    renderer.setClearColor(0xe9e6dc);
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    document.querySelector('#world').append(renderer.domElement);
+    renderer.domElement.tabIndex = 0;
+    renderer.domElement.setAttribute('aria-label', 'Interactive East Village miniature. Drag to orbit and scroll to zoom.');
+    const camera = new T.PerspectiveCamera(35, innerWidth / innerHeight, .1, 500);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.maxPolarAngle = 1.45;
+    controls.minDistance = 45;
+    controls.maxDistance = 260;
+    controls.target.set(0, 5, 0);
+
+    function reset() {
+      camera.position.set(85, 77, 95);
+      if (innerWidth < 800) camera.position.multiplyScalar(1.42);
+      controls.target.set(0, 5, 0);
+      controls.update()
+    }
+    reset();
+    const ambient = new T.HemisphereLight(0xfff5dc, 0x798b86, 2.4);
+    scene.add(ambient);
+    const sun = new T.DirectionalLight(0xffd3a1, 3.3);
+    sun.position.set(-35, 60, 30);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, {
+      left: -60,
+      right: 60,
+      top: 60,
+      bottom: -60,
+      near: 1,
+      far: 160
+    });
+    sun.shadow.normalBias = .05;
+    scene.add(sun);
+    const block = new T.Group();
+    scene.add(block);
+    const mats = new Map();
+
+    function mat(c) {
+      if (!mats.has(c)) mats.set(c, new T.MeshStandardMaterial({
+        color: c,
+        roughness: .88
+      }));
+      return mats.get(c)
+    }
+
+    function box(x, y, z, w, h, d, c, parent = block) {
+      const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat(c));
+      m.position.set(x, y, z);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      parent.add(m);
+      return m
+    }
+
+    function cylinder(x, y, z, r, h, c, parent = block) {
+      let m = new T.Mesh(new T.CylinderGeometry(r, r, h, 10), mat(c));
+      m.position.set(x, y, z);
+      m.castShadow = true;
+      parent.add(m);
+      return m
+    }
+
+    function text(s, x, y, z, w, color = '#e3dac3', bg = '#304c42', rot = 0) {
+      let c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 96;
+      let a = c.getContext('2d');
+      a.fillStyle = bg;
+      a.fillRect(0, 0, 512, 96);
+      a.fillStyle = color;
+      a.font = 'bold 43px Arial';
+      a.textAlign = 'center';
+      a.textBaseline = 'middle';
+      a.fillText(s, 256, 49);
+      let m = new T.Mesh(new T.PlaneGeometry(w, w * 96 / 512), new T.MeshBasicMaterial({
+        map: new T.CanvasTexture(c),
+        side: T.DoubleSide
+      }));
+      m.position.set(x, y, z);
+      m.rotation.y = rot;
+      block.add(m);
+      return m
+    }
+    box(0, -2.85, 0, 66, 4.3, 56, 0x7c7466);
+    box(0, -.35, 0, 66, .7, 56, 0xb4aa96);
+    for (let y = -4.4; y < -.8; y += .7) box(0, y, 28.015, 66, .07, .03, 0x9a8f7b);
+    box(0, .04, 0, 66, .12, 56, 0x686c69); // street surface
+    // Avenue A runs through the center; east-west streets enclose the park fragment.
+    box(-7, .16, 0, 2, .25, 56, 0xc1bdb0);
+    box(3, .16, 0, 2, .25, 56, 0xc1bdb0);
+    for (const z of [-18, 19]) box(0, .19, z, 66, .34, 2.5, 0xc7c0af);
+    for (let z = -26; z < 28; z += 5) box(-2, .13, z, .15, .04, 2.3, 0xd9c999);
+    for (const z of [-22, 23])
+      for (let x = -6; x < 3; x += 1.2) box(x, .14, z, .65, .04, 3, 0xe4dfce);
+    const foliage = [];
+    const colors = [0x9b5440, 0xb47757, 0x8a493b, 0xc49a75, 0x755f50, 0xad6951];
+    let seed = 23;
+
+    function rnd() {
+      seed = (seed * 16807) % 2147483647;
+      return (seed - 1) / 2147483646
+    }
+
+    function building(x, z, w, d, h, index, face = 1) {
+      let c = colors[index % colors.length];
+      box(x, h / 2 + .3, z, w, h, d, c);
+      box(x, h + .45, z, w + .45, .5, d + .5, 0xddd0b7);
+      box(x, h + .8, z, w - .5, .25, d - .5, 0x595b56);
+      box(x, h - 1, z, w + .2, .28, d + .2, 0xc7ad8e);
+      let front = z + face * d / 2;
+      for (let y = 4.2; y < h - 1.5; y += 2.7) {
+        box(x, y - 1.02, front + face * .05, w, .12, .18, 0xb28c70);
+        for (let xx = x - w / 2 + 1; xx < x + w / 2 - .3; xx += 1.6) {
+          box(xx, y, front + face * .08, .82, 1.45, .18, 0xdfc7a6);
+          box(xx, y, front + face * .19, .62, 1.16, .08, 0x344a4a);
+          box(xx, y - .03, front + face * .25, .64, .06, .07, 0xb8b5a0)
+        }
+      }
+      // Side windows face Avenue A.
+      for (let y = 4.2; y < h - 1.5; y += 2.7)
+        for (let zz = z - d / 2 + 1; zz < z + d / 2; zz += 2) {
+          box(x + w / 2 + .04, y, zz, .12, 1.3, .75, 0x344a4a)
+        }
+      for (let y = 5; y < h - 1; y += 2.7) {
+        box(x, y - 1, front + face * .8, 2.8, .12, 1.3, 0x333b37);
+        for (let dx of [-1.35, 1.35]) box(x + dx, y - .5, front + face * 1.35, .07, 1, .07, 0x333b37);
+        box(x, y, front + face * 1.35, 2.8, .06, .06, 0x333b37);
+        let ladder = box(x + .5, y - 1.8, front + face * 1.4, .1, 2.8, .1, 0x333b37);
+        ladder.rotation.z = -.4;
+        for (let k = 0; k < 6; k++) box(x + .5 + (k - 3) * .16, y - 2.7 + k * .4, front + face * 1.4, .65, .06, .08, 0x333b37)
+      }
+      box(x, 1.6, front + face * .1, w - .65, 2.5, .12, 0x304342);
+      for (let dx of [-w / 3, 0, w / 3]) box(x + dx, 1.6, front + face * .2, .12, 2.5, .1, 0xd0b795);
+      box(x, 2.85, front + face * .65, w, .3, 1.4, [0x547568, 0xa24e38, 0xd6b16b][index % 3]);
+      text(['DELI & GROCERY', 'RECORDS', 'COFFEE', 'BOOKS', 'PIZZA', 'FLOWERS'][index % 6], x, 3.17, front + face * .85, w - .5, '#efe4c7', '#394a40', face < 0 ? Math.PI : 0);
+      if (index % 3 === 0) {
+        for (let dx of [-.8, .8])
+          for (let dz of [-.8, .8]) box(x + dx, h + 1.7, z + dz, .12, 2, .12, 0x41443e);
+        cylinder(x, h + 3.1, z, 1.45, 2.2, 0x8c6f50);
+        let roof = new T.Mesh(new T.ConeGeometry(1.6, .7, 12), mat(0x4d5751));
+        roof.position.set(x, h + 4.55, z);
+        block.add(roof)
+      } else box(x, h + 1.15, z, 1.5, .7, 2, 0x9a9c8f)
+    }
+    for (let i = 0; i < 5; i++) {
+      building(-28 + i * 4.25, -9, 4.1, 13, 12 + Math.floor(rnd() * 4) * 2.7, i);
+      building(-28 + i * 4.25, 9, 4.1, 13, 13 + Math.floor(rnd() * 3) * 2.7, i + 5)
+    }
+    for (let i = 0; i < 6; i++) building(7 + i * 4.5, -25, 4.3, 5, 10 + Math.floor(rnd() * 3) * 2.7, i + 10);
+    // Tompkins Square Park, east of Avenue A.
+    box(18, .22, 1, 27, .45, 31, 0x85916b);
+    box(18, .48, 1, 2, .08, 31, 0xc6b99b);
+    box(18, .49, 2, 27, .08, 2, 0xc6b99b);
+    for (let x = 6; x < 32; x += .9)
+      for (let z of [-14.5, 16.5]) box(x, 1, z, .06, 1.3, .06, 0x354d43);
+    for (let z = -14; z < 17; z += .9) box(5.5, 1, z, .06, 1.3, .06, 0x354d43);
+    for (let z of [-14.5, 16.5]) box(18, 1.65, z, 26, .07, .07, 0x354d43);
+
+    function tree(x, z, s = 1) {
+      cylinder(x, 2 * s, z, .22 * s, 3.5 * s, 0x736149);
+      for (let k = 0; k < 4; k++) {
+        let m = new T.Mesh(new T.IcosahedronGeometry((1.5 + k * .12) * s, 1), mat([0x657c4c, 0x7c8d50, 0x8f995a, 0x5c7953][k]));
+        m.position.set(x + Math.sin(k * 3) * s, 4 * s + k * .3, z + Math.cos(k * 3) * s);
+        m.castShadow = true;
+        foliage.push({
+          m,
+          x: m.position.x,
+          phase: rnd() * 6
+        });
+        block.add(m)
+      }
+    }
+    for (let i = 0; i < 27; i++) {
+      let x = 7 + rnd() * 23,
+        z = -12 + rnd() * 26;
+      if (Math.abs(x - 18) > 2 && Math.abs(z - 2) > 2) tree(x, z, .7 + rnd() * .45)
+    }
+    for (let z = -24; z < 26; z += 10) tree(-8, z, .65);
+    for (let z of [-8, 9])
+      for (let x of [15, 21]) {
+        box(x, 1, z, 2.4, .18, .65, 0x8c7153);
+        box(x, 1.4, z - .32, 2.4, .7, .12, 0x8c7153);
+        for (let dx of [-.9, .9]) box(x + dx, .65, z, .1, .7, .5, 0x35453e)
+      }
+    text('TOMPKINS SQUARE PARK', 18, .8, 16.6, 10);
+    text('AVENUE A', -6, 3.5, 18, 4, '#f0ead9', '#335a48');
+    cylinder(-6, 1.8, 18, .07, 3.5, 0x414b45);
+    text('E 7 ST', -6, 3, 18.1, 2.8, '#f0ead9', '#335a48');
+    const movers = [];
+
+    function car(x, z, c, dir) {
+      let g = new T.Group();
+      block.add(g);
+      box(0, .7, 0, 1.5, .7, 3, c, g);
+      box(0, 1.25, 0, 1.3, .65, 1.6, c, g);
+      box(0, 1.3, .85, 1.1, .4, .04, 0x526d72, g);
+      for (let xx of [-.8, .8])
+        for (let zz of [-.9, .9]) {
+          let wheel = cylinder(xx, .45, zz, .3, .18, 0x303632, g);
+          wheel.rotation.z = Math.PI / 2
+        }
+      g.position.set(x, 0, z);
+      movers.push({
+        g,
+        dir
+      })
+    }
+    car(-4, -10, 0xe6b448, 1);
+    car(0, 15, 0xc3c5b9, -1);
+    car(-4, 20, 0x678c83, 1);
+    for (let i = 0; i < 22; i++) {
+      let x = i < 12 ? -6.1 : 4.2,
+        z = -25 + rnd() * 50;
+      cylinder(x, .95, z, .14, .65, [0xa55d47, 0x384f5d, 0xd6b573][i % 3]);
+      let head = new T.Mesh(new T.SphereGeometry(.19, 6, 5), mat(0xc79977));
+      head.position.set(x, 1.48, z);
+      block.add(head);
+      for (let dx of [-.1, .1]) box(x + dx, .47, z, .09, .45, .09, 0x34403e)
+    }
+    for (let z = -25; z < 28; z += 12) {
+      cylinder(3.7, 2.6, z, .07, 5, 0x424d44);
+      box(3.4, 5.1, z, .8, .12, .3, 0x424d44);
+      box(3.1, 5, z, .4, .12, .4, 0xf1d797)
+    }
+    // Street life and hand-painted neighborhood advertising.
+    function rod(a, b, r, c, parent = block) {
+      let av = new T.Vector3(...a),
+        bv = new T.Vector3(...b),
+        v = bv.clone().sub(av);
+      let m = cylinder(0, 0, 0, r, v.length(), c, parent);
+      m.position.copy(av.add(bv).multiplyScalar(.5));
+      m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), v.normalize());
+      return m
+    }
+
+    function person(x, z, c, parent = block) {
+      cylinder(x, 1.05, z, .17, .72, c, parent);
+      let h = new T.Mesh(new T.SphereGeometry(.2, 7, 6), mat(0xc99a77));
+      h.position.set(x, 1.62, z);
+      parent.add(h);
+      for (let dx of [-.11, .11]) box(x + dx, .52, z, .12, .65, .12, 0x354149, parent)
+    }
+
+    function poster(lines, x, y, z, w, h, bg, rot = 0) {
+      let cv = document.createElement('canvas');
+      cv.width = 256;
+      cv.height = 384;
+      let cx = cv.getContext('2d');
+      cx.fillStyle = bg;
+      cx.fillRect(0, 0, 256, 384);
+      cx.strokeStyle = '#ecd9ac';
+      cx.lineWidth = 8;
+      cx.strokeRect(14, 14, 228, 356);
+      cx.fillStyle = '#f5e6c5';
+      cx.textAlign = 'center';
+      lines.forEach((l, i) => {
+        cx.font = (i === 0 ? 'bold 37' : 'bold 28') + 'px Arial';
+        cx.fillText(l, 128, 80 + i * 65)
+      });
+      let tx = new T.CanvasTexture(cv);
+      tx.colorSpace = T.SRGBColorSpace;
+      let m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({
+        map: tx,
+        roughness: 1
+      }));
+      m.position.set(x, y, z);
+      m.rotation.y = rot;
+      block.add(m)
+    }
+    poster(['LIVE', 'JAZZ', 'TONIGHT', '8 PM'], -8.86, 10, 10, 4, 6, '#884335', Math.PI / 2);
+    poster(['NYC', '24 HOUR', 'DELI', '& COFFEE'], -30.08, 8, 9, 4, 6, '#3f665c', -Math.PI / 2);
+    poster(['EAST', 'VILLAGE', 'RECORD', 'FAIR'], 25, 7, -22.4, 3, 4.5, '#c09041');
+    for (let i = 0; i < 4; i++) {
+      car(i % 2 ? -4 : 0, -24 + i * 13, 0xe9b436, i % 2 ? 1 : -1);
+      let g = movers.at(-1).g;
+      box(0, 1.74, 0, .65, .22, .5, 0xf7d66b, g);
+      box(0, 1.76, .27, .5, .12, .04, 0x303c3a, g)
+    }
+
+    function vendor(x, z) {
+      let g = new T.Group();
+      g.position.set(x, 0, z);
+      block.add(g);
+      box(0, 1, 0, 1.25, 1.3, 2, 0xb6bcb4, g);
+      box(0, 1.75, 0, 1.5, .15, 2.25, 0xd5d6c6, g);
+      for (let zz of [-.7, .7]) {
+        let wh = cylinder(.7, .4, zz, .3, .15, 0x343e39, g);
+        wh.rotation.z = Math.PI / 2
+      }
+      cylinder(0, 2.5, 0, .05, 2, 0xddd7be, g);
+      for (let j = 0; j < 8; j++) {
+        let geo = new T.ConeGeometry(1.65, .7, 8, 1, true, j * Math.PI / 4, Math.PI / 4);
+        let m = new T.Mesh(geo, mat(j % 2 ? 0xe9be55 : 0xa34f3e));
+        m.position.y = 3.5;
+        g.add(m)
+      }
+      person(-1.1, 0, 0xf1eee0, g);
+      box(0, 1.9, .4, .8, .15, .5, 0xb16c35, g)
+    }
+    vendor(4.6, 20);
+    vendor(-6.5, -16);
+    const bikes = [];
+    for (let i = 0; i < 4; i++) {
+      let g = new T.Group();
+      block.add(g);
+      for (let z of [-.65, .65]) {
+        let wheel = new T.Mesh(new T.TorusGeometry(.45, .055, 5, 12), mat(0x35443e));
+        wheel.rotation.y = Math.PI / 2;
+        wheel.position.set(0, .6, z);
+        g.add(wheel)
+      }
+      for (let pair of [
+          [
+            [0, .6, -.65],
+            [0, 1.25, 0]
+          ],
+          [
+            [0, 1.25, 0],
+            [0, .6, .65]
+          ],
+          [
+            [0, .6, -.65],
+            [0, .6, .65]
+          ]
+        ]) rod(...pair, .045, 0x608e92, g);
+      rod([0, .6, .65], [0, 1.5, .5], .04, 0x35443e, g);
+      rod([-.35, 1.5, .5], [.35, 1.5, .5], .04, 0x35443e, g);
+      person(0, 0, [0xb06443, 0x486f7c, 0xcda650, 0x737e4a][i], g);
+      g.position.set(1.5, 0, -23 + i * 13);
+      bikes.push(g)
+    }
+    const walkers = [];
+    for (let i = 0; i < 7; i++) {
+      let g = new T.Group();
+      block.add(g);
+      person(0, 0, [0xb36348, 0x526b7a, 0xcdb477][i % 3], g);
+      let dog = new T.Group();
+      g.add(dog);
+      dog.position.set(.9, .2, .65);
+      box(0, .5, 0, .35, .35, .8, [0xb79565, 0xe0d2b6, 0x5e554b][i % 3], dog);
+      box(0, .7, .4, .35, .35, .35, 0xb09a7a, dog);
+      for (let x of [-.12, .12])
+        for (let z of [-.25, .25]) box(x, .22, z, .08, .35, .08, 0x6d6254, dog);
+      rod([0, 1.15, 0], [.9, .8, 1], .015, 0x624b38, g);
+      g.position.set(i < 4 ? 17.8 : 8 + i * 3, 0, i < 4 ? -10 + i * 7 : 2);
+      walkers.push({
+        g,
+        base: g.position.clone(),
+        phase: i
+      })
+    }
+    // A quiet, distant skyline leaves the floating neighborhood as the focal point.
+    const skyline = new T.Group();
+    scene.add(skyline);
+    const skylineMat = new T.MeshStandardMaterial({
+      color: 0xa7b0aa,
+      roughness: 1,
+      transparent: true,
+      opacity: .18,
+      depthWrite: false
+    });
+    for (let i = 0; i < 24; i++) {
+      let h = 10 + rnd() * 24;
+      let m = new T.Mesh(new T.BoxGeometry(4 + rnd() * 5, h, 5), skylineMat);
+      m.position.set(-90 + i * 6, h / 2 - 18, -84 - rnd() * 9);
+      skyline.add(m);
+      if (i === 8 || i === 17) {
+        let sp = new T.Mesh(new T.ConeGeometry(.6, 8, 4), skylineMat);
+        sp.position.set(m.position.x, h - 14, -87);
+        skyline.add(sp)
+      }
+    }
+    const glowMat = new T.MeshStandardMaterial({
+      color: 0xffdc8e,
+      emissive: 0xffb84f,
+      emissiveIntensity: 0
+    });
+    for (let z = -25; z < 28; z += 12) {
+      let lamp = box(3.1, 4.95, z, .42, .17, .42, 0xffdc8e);
+      lamp.material = glowMat
+    }
+    const litWindows = new T.InstancedMesh(new T.BoxGeometry(.48, .8, .06), glowMat, 60);
+    let wi = 0,
+      dummy = new T.Object3D();
+    for (let i = 0; i < 5; i++)
+      for (let row = 0; row < 3; row++)
+        for (let k = 0; k < 4; k++) {
+          dummy.position.set(-29 + i * 4.25 + (k % 2) * 1.6, 4.2 + row * 2.7, k < 2 ? -2.26 : 15.74);
+          dummy.updateMatrix();
+          litWindows.setMatrixAt(wi++, dummy.matrix)
+        }
+    block.add(litWindows);
+    const rainGeo = new T.BufferGeometry(),
+      rainCount = 2200,
+      rainArray = new Float32Array(rainCount * 6);
+    for (let i = 0; i < rainCount; i++) {
+      let p = i * 6;
+      rainArray[p] = (rnd() - .5) * 65;
+      rainArray[p + 1] = rnd() * 48;
+      rainArray[p + 2] = (rnd() - .5) * 55;
+      rainArray[p + 3] = rainArray[p];
+      rainArray[p + 4] = rainArray[p + 1] - 1;
+      rainArray[p + 5] = rainArray[p + 2]
+    }
+    rainGeo.setAttribute('position', new T.BufferAttribute(rainArray, 3));
+    const rainMat = new T.LineBasicMaterial({
+      color: 0xc5dbe1,
+      transparent: true,
+      opacity: .5,
+      depthWrite: false
+    });
+    const rainLines = new T.LineSegments(rainGeo, rainMat);
+    block.add(rainLines);
+    let paused = false,
+      night = false,
+      nightAmount = 0,
+      rainAmount = 0,
+      windAmount = 0,
+      elapsed = 0;
+    const settings = {
+        night: 85,
+        rain: 55,
+        wind: 45
+      },
+      enabled = {
+        night: false,
+        rain: false,
+        wind: false
+      };
+
+    function weather() {
+      nightAmount = enabled.night ? settings.night / 100 : 0;
+      rainAmount = enabled.rain ? settings.rain / 100 : 0;
+      windAmount = enabled.wind ? settings.wind / 100 : 0;
+      let color = new T.Color(0xe9e6dc).lerp(new T.Color(0x172235), nightAmount);
+      renderer.setClearColor(color);
+      sun.intensity = (3.3 - 3 * nightAmount) * (1 - rainAmount * .45);
+      ambient.intensity = 2.4 - 1.6 * nightAmount;
+      sun.color.set(new T.Color(0xffd3a1).lerp(new T.Color(0x9eb9ee), nightAmount));
+      glowMat.emissiveIntensity = nightAmount * 2;
+      document.body.classList.toggle('night', nightAmount > .45);
+      rainLines.visible = rainAmount > 0;
+      rainGeo.setDrawRange(0, Math.floor(rainCount * rainAmount) * 2);
+      rainMat.opacity = .3 + rainAmount * .35;
+      skylineMat.opacity = .18 - nightAmount * .08;
+      document.querySelector('#time').textContent = nightAmount > .45 ? '◐ Night' : '◐ Day';
+    }
+    for (let key of ['night', 'rain', 'wind']) {
+      let button = document.querySelector('#toggle-' + key),
+        slider = document.querySelector('#' + key + '-intensity');
+      button.onclick = () => {
+        enabled[key] = !enabled[key];
+        button.setAttribute('aria-pressed', enabled[key]);
+        weather()
+      };
+      slider.oninput = () => {
+        settings[key] = +slider.value;
+        document.querySelector('#' + key + '-value').textContent = slider.value + '%';
+        enabled[key] = true;
+        button.setAttribute('aria-pressed', 'true');
+        weather()
+      }
+    }
+    document.querySelector('#time').onclick = () => {
+      enabled.night = !enabled.night;
+      if (!settings.night) settings.night = 85;
+      document.querySelector('#night-intensity').value = settings.night;
+      document.querySelector('#night-value').textContent = settings.night + '%';
+      document.querySelector('#toggle-night').setAttribute('aria-pressed', enabled.night);
+      weather()
+    };
+    weather();
+    document.querySelector('#spin').onclick = e => {
+      controls.autoRotate = !controls.autoRotate;
+      e.target.setAttribute('aria-pressed', controls.autoRotate)
+    };
+    document.querySelector('#pause').onclick = e => {
+      paused = !paused;
+      e.target.textContent = paused ? 'Resume' : 'Pause';
+      e.target.setAttribute('aria-pressed', paused)
+    };
+    document.querySelector('#plus').onclick = () => {
+      camera.position.sub(controls.target).multiplyScalar(.85).add(controls.target)
+    };
+    document.querySelector('#minus').onclick = () => {
+      camera.position.sub(controls.target).multiplyScalar(1.15).add(controls.target)
+    };
+    document.querySelector('#reset').onclick = reset;
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight)
+    });
+    let last = 0;
+    renderer.setAnimationLoop(t => {
+      let dt = Math.min((t - last) / 1000, .05);
+      last = t;
+      if (!paused) {
+        elapsed += dt;
+        for (let {
+            g,
+            dir
+          }
+          of movers) {
+          g.position.z += dir * dt * 1.8;
+          if (g.position.z > 26) g.position.z = -26;
+          if (g.position.z < -26) g.position.z = 26
+        }
+        for (let g of bikes) {
+          g.position.z += dt * 2.5;
+          if (g.position.z > 26) g.position.z = -26
+        }
+        for (let {
+            g,
+            base,
+            phase
+          }
+          of walkers) {
+          g.position.z = base.z + Math.sin(elapsed * .25 + phase) * 1.5;
+          g.position.y = Math.sin(elapsed * 5 + phase) * .035
+        }
+        for (let {
+            m,
+            x,
+            phase
+          }
+          of foliage) m.position.x = x + Math.sin(elapsed * 2 + phase) * windAmount * .55;
+        for (let i = 0; i < rainCount; i++) {
+          let p = i * 6;
+          rainArray[p + 1] -= dt * (15 + rainAmount * 18);
+          rainArray[p] += dt * windAmount * 9;
+          if (rainArray[p + 1] < .5) {
+            rainArray[p + 1] = 45;
+            rainArray[p] = (rnd() - .5) * 65
+          }
+          if (rainArray[p] > 33) rainArray[p] = -33;
+          rainArray[p + 3] = rainArray[p] - windAmount * .7;
+          rainArray[p + 4] = rainArray[p + 1] - .8 - rainAmount;
+          rainArray[p + 5] = rainArray[p + 2]
+        }
+        rainGeo.attributes.position.needsUpdate = true;
+        block.position.y = Math.sin(elapsed * .5) * .22
+      }
+      controls.update();
+      renderer.render(scene, camera)
+    });
+  </script>
+</body>
+</html>

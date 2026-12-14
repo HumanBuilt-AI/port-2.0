@@ -9,8 +9,7 @@ import { studies } from "@/content/cases";
  * drop down on hover or keyboard focus. On phones the sections show as icons only.
  */
 const LI = "https://www.linkedin.com/in/scottgaletto";
-// Studio is hidden for now. To restore it, add this back to `sections` (after work):
-// { icon: "studio", label: "studio", href: "#work", subs: [["side projects", "#work"], ["experiments", "#work"]] },
+// Studio (Dec 14): its own page, /studio, with apps, branding, lab experiments and icon sets.
 // Work sub-links come straight from cases.ts (hidden studies drop out), so the menu stays in sync.
 // Label = the client part of the name ("Aon / Horizon" -> "aon"). Vibes campaigns is a collection
 // page, not a study in cases.ts, so it's added by hand at the end (matches the Work grid).
@@ -20,6 +19,7 @@ const workSubs: [string, string][] = [
 ];
 const sections: { icon: string; label: string; href: string; subs: [string, string][] }[] = [
   { icon: "work", label: "work", href: "#work", subs: workSubs },
+  { icon: "studio", label: "studio", href: "/studio", subs: [["lab", "/studio#lab"], ["branding", "/studio#branding"], ["apps", "/studio#apps"], ["icons", "/studio#icons"]] },
   // Specs hidden for now: { icon: "specs", label: "specs", href: "/work/specs", subs: [["case study", "/work/specs"], ["try it", "https://specs.humanbuiltai.work"]] },
   { icon: "approach", label: "approach", href: "#flow", subs: [["the flow", "#flow"], ["the brief", "#brand"]] },
   { icon: "about", label: "about", href: "#about", subs: [["who i am", "#about"], ["toolkit", "#toolkit"]] },

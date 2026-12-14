@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wicker Park After the Rain</title>
+<script type="importmap">{"imports":{"three":"/vendor/three-r186/three.module.min.js","three/addons/":"/vendor/three-r186/addons/"}}</script>
+<style>
+  .wicker {
+    --ink: #faf0db;
+    --muted: #aeb8ca;
+    --edge: #b4cbec35;
+    --blue: #70caff;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    min-height: 560px;
+    height: 100svh;
+    overflow: hidden;
+    background: #111a2b;
+    color: var(--ink);
+    font: 11px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+    letter-spacing: .14em;
+    color-scheme: dark;
+  }
+  body:has(> .wicker) { margin: 0; background: #111a2b; }
+  .wicker *, .wicker *::before, .wicker *::after { box-sizing: border-box; }
+  .wicker__scene, .wicker__scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .wicker::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg,#09101b94,transparent 29%,transparent 73%,#090e18d9); }
+  .wicker__mast, .wicker__title, .wicker__status, .wicker__controls, .wicker__error { z-index: 1; position: absolute; }
+  .wicker__mast { top: 28px; left: 36px; font-weight: 700; }
+  .wicker__dot, .wicker__status i { display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 12px var(--blue); }
+  .wicker__muted, .wicker__title p, .wicker__controls small { color: var(--muted); }
+  .wicker__title { top: 76px; left: 36px; pointer-events: none; text-shadow: 0 2px 22px #0b101e; }
+  .wicker__title p { margin: 0 0 12px; }
+  .wicker__title p span { display: inline-block; width: 18px; height: 1px; vertical-align: middle; margin: 0 5px; background: #8ca0be; }
+  .wicker h1 { font: 400 clamp(36px, 5.8vw, 96px)/.91 Georgia, serif; letter-spacing: -.066em; margin: 0 0 21px; }
+  .wicker h1 em { color: #e9be98; font-weight: 400; }
+  .wicker__stop { display: inline-flex; gap: 8px; align-items: center; border: 1px solid var(--edge); padding: 6px 9px; background: #111b2dba; }
+  .wicker__stop i { width: 14px; height: 3px; background: var(--blue); }
+  .wicker__status { top: 30px; right: 36px; width: 166px; padding: 10px 12px; border: 1px solid var(--edge); background: #121b2ccc; }
+  .wicker__status div { color: var(--muted); font-size: 9px; }
+  .wicker__status strong { display: block; font: 600 13px/1.5 system-ui, sans-serif; letter-spacing: 0; margin-top: 5px; }
+  .wicker progress { display: block; width: 100%; height: 3px; margin-top: 7px; accent-color: var(--blue); }
+  .wicker__controls { inset: auto 36px 25px; display: flex; gap: 12px; align-items: center; }
+  .wicker__views, .wicker__actions { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--edge); background: #111a2de0; }
+  .wicker button { border: 1px solid transparent; background: transparent; color: var(--muted); padding: 9px 11px; font: inherit; letter-spacing: .02em; white-space: nowrap; cursor: pointer; }
+  .wicker button b { color: var(--ink); font: 600 12px system-ui, sans-serif; margin-left: 3px; }
+  .wicker button:hover, .wicker button[aria-pressed=true] { background: #20324b; border-color: #79b8e05c; color: var(--blue); }
+  .wicker button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .wicker button:disabled { opacity: .45; cursor: default; }
+  .wicker__controls small { margin-left: auto; text-align: right; }
+  .wicker__error { inset: 49% 10% auto; text-align: center; }
+  .wicker[data-view=street] h1 { font-size: clamp(32px,4.3vw,68px); }
+  @media (max-width: 700px) {
+    .wicker__mast, .wicker__title { left: 16px; }
+    .wicker__mast { top: 18px; }
+    .wicker__title { top: 52px; }
+    .wicker__status { top: auto; right: 16px; bottom: 130px; width: 140px; }
+    .wicker__controls { inset: auto 16px 14px; flex-wrap: wrap; gap: 5px; }
+    .wicker__controls small { flex-basis: 100%; text-align: left; margin: 0; }
+    .wicker button { padding: 7px 9px; }
+  }
+</style>
+</head>
+<body>
+  <main class="wicker" aria-label="Wicker Park After the Rain">
+    <div class="wicker__scene" aria-hidden="true"></div>
+    <header class="wicker__mast">
+      <span class="wicker__dot"></span> HUMANBUILTAI <span class="wicker__muted">/ LABS</span>
+    </header>
+    <div class="wicker__title">
+      <p>FIELD STUDY 01 <span></span> CHICAGO, IL</p>
+      <h1>Wicker Park<br><em>After the Rain</em></h1>
+      <div class="wicker__stop"><i></i> BLUE LINE <b>·</b> DAMEN</div>
+    </div>
+    <p class="wicker__error" hidden></p>
+    <aside class="wicker__status" aria-label="Train status">
+      <div><i></i> TRAIN SEQUENCE</div>
+      <strong>Approaching Damen</strong>
+      <progress aria-label="Train sequence progress" max="1" value="0"></progress>
+    </aside>
+    <footer class="wicker__controls">
+      <div class="wicker__views" role="group" aria-label="Camera view">
+        <button type="button" data-view="orbit" aria-pressed="true">01 <b>Overview</b></button>
+        <button type="button" data-view="street" aria-pressed="false">02 <b>Street level</b></button>
+      </div>
+      <div class="wicker__actions">
+        <button type="button" data-action="replay">↻ <b>Replay</b></button>
+        <button type="button" data-action="pause" aria-pressed="false">Ⅱ <b>Pause</b></button>
+        <button type="button" data-action="sound" aria-pressed="false">♪ <b>Sound off</b></button>
+      </div>
+      <small>DRAG TO ORBIT <span>·</span> SCROLL TO ZOOM</small>
+    </footer>
+  </main>
+
+  <script type="module">
+    const root = document.querySelector('.wicker');
+
+    if (root) initialize();
+
+    async function initialize() {
+      try {
+        const [THREE, { OrbitControls }, { Reflector }, { EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] =
+          await Promise.all([
+            import('three'),
+            import('three/addons/controls/OrbitControls.js'),
+            import('three/addons/objects/Reflector.js'),
+            import('three/addons/postprocessing/EffectComposer.js'),
+            import('three/addons/postprocessing/RenderPass.js'),
+            import('three/addons/postprocessing/UnrealBloomPass.js'),
+            import('three/addons/postprocessing/OutputPass.js')
+          ]);
+        start(THREE, OrbitControls, Reflector, EffectComposer, RenderPass, UnrealBloomPass, OutputPass);
+      } catch (error) {
+        console.error(error);
+        const message = root.querySelector('.wicker__error');
+        message.hidden = false;
+        message.textContent = 'The 3D scene could not start. Try a browser with WebGL enabled.';
+        root.querySelectorAll('button').forEach(button => { button.disabled = true; });
+      }
+    }
+
+    function start(T, OrbitControls, Reflector, EffectComposer, RenderPass, UnrealBloomPass, OutputPass) {
+      const mount = root.querySelector('.wicker__scene');
+      const scene = new T.Scene();
+      scene.background = new T.Color('#182338');
+      scene.fog = new T.FogExp2('#263449', .012);
+      const camera = new T.PerspectiveCamera(41, 1, .08, 170);
+      const renderer = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.localClippingEnabled = true;
+      renderer.toneMapping = T.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.18;
+      mount.append(renderer.domElement);
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = .08;
+      controls.enablePan = false;
+      controls.minDistance = 3;
+      controls.maxDistance = 76;
+      controls.maxPolarAngle = Math.PI / 2 - .014;
+      const composer = new EffectComposer(renderer);
+      composer.addPass(new RenderPass(scene, camera));
+      composer.addPass(new UnrealBloomPass(new T.Vector2(1, 1), .40, .38, 1.12));
+      composer.addPass(new OutputPass());
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const world = new T.Group();
+      scene.add(world);
+      let seed = 1341;
+      function random() {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+      const choose = list => list[Math.floor(random() * list.length)];
+      const mat = (color, options = {}) => new T.MeshStandardMaterial({ color, ...options });
+      const glow = (color, strength = 2) => mat(color, { emissive: color, emissiveIntensity: strength });
+      const boxGeo = new T.BoxGeometry();
+      const cylinderGeo = new T.CylinderGeometry(1, 1, 1, 12);
+      // Build repeated props into instanced batches, then animate only the train and its lighting.
+      const batches = new Map();
+      function queue(geometry, material, matrix) {
+        let materials = batches.get(geometry);
+        if (!materials) batches.set(geometry, materials = new Map());
+        let matrices = materials.get(material);
+        if (!matrices) materials.set(material, matrices = []);
+        matrices.push(matrix.clone());
+      }
+      const transform = new T.Object3D();
+      function shape(geometry, material, x, y, z, sx, sy, sz, parent = world, yaw = 0, roll = 0) {
+        if (parent !== world) {
+          const mesh = new T.Mesh(geometry, material);
+          mesh.position.set(x, y, z);
+          mesh.scale.set(sx, sy, sz);
+          mesh.rotation.set(0, yaw, roll);
+          parent.add(mesh);
+          return mesh;
+        }
+        transform.position.set(x, y, z);
+        transform.scale.set(sx, sy, sz);
+        transform.rotation.set(0, yaw, roll);
+        transform.updateMatrix();
+        queue(geometry, material, transform.matrix);
+      }
+      const box = (m, ...args) => shape(boxGeo, m, ...args);
+      const cylinder = (m, ...args) => shape(cylinderGeo, m, ...args);
+
+      scene.add(new T.HemisphereLight('#a5c3ff', '#77504e', 2));
+      const evening = new T.DirectionalLight('#e4b9a7', 2.1);
+      evening.position.set(-15, 15, -9);
+      scene.add(evening);
+      const fill = new T.DirectionalLight('#719fff', 1.25);
+      fill.position.set(12, 6, 18);
+      scene.add(fill);
+
+      // Hand-drawn textures keep the demo self-contained.
+      function texture(width, height, draw, srgb = true) {
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        draw(canvas.getContext('2d'), width, height);
+        const map = new T.CanvasTexture(canvas);
+        if (srgb) map.colorSpace = T.SRGBColorSpace;
+        map.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+        return map;
+      }
+      const brick = texture(256, 256, (ctx, w, h) => {
+        ctx.fillStyle = '#554641';
+        ctx.fillRect(0, 0, w, h);
+        for (let y = 0; y < 16; y++) {
+          for (let x = -1; x < 8; x++) {
+            const shade = Math.floor(120 + random() * 65);
+            ctx.fillStyle = 'rgb(' + shade + ',' + (shade - 36) + ',' + (shade - 49) + ')';
+            ctx.fillRect(x * 32 + (y % 2) * 16, y * 16, 30, 14);
+          }
+        }
+        for (let i = 0; i < 7000; i++) {
+          ctx.fillStyle = random() > .5 ? '#ffffff18' : '#00000022';
+          ctx.fillRect(random() * w, random() * h, 2, 1);
+        }
+      });
+      const masonry = ['#d79d88','#b78176','#edc8a7','#a1828e'].map(color => mat(color, { map: brick }));
+      const concrete = mat('#727183', { roughness: .88 });
+      const trim = mat('#ac8c7b');
+      const dark = mat('#191f2e');
+      const iron = mat('#343b48', { metalness: .57, roughness: .44 });
+      const metal = mat('#b6c6d2', { metalness: .62, roughness: .34 });
+      const asphalt = mat('#2b303a', { roughness: .93 });
+      const paint = mat('#bbb2a1');
+      const yellow = mat('#cf9c55');
+      const amber = glow('#ffac54', 2.0);
+      const warm = glow('#ffd3a1', 1.45);
+      const blue = glow('#5fcaff', 1.5);
+      const red = glow('#ef3950', 2.5);
+      const glass = mat('#253747', { metalness: .18, roughness: .2 });
+      const foliage = ['#4b6657','#5b755c','#374c4a'].map(color => mat(color));
+      const crown = new T.IcosahedronGeometry(1, 1);
+      const foundation = mat('#273448');
+      box(foundation, 0, -1.4, 0, 34, 2.6, 24);
+      box(iron, 0, -2.36, 0, 34.25, .11, 24.25);
+      box(dark, 0, -2.7, 0, 32, .55, 22);
+      box(asphalt, 0, -.065, 0, 34, .15, 24);
+
+      const road = new Reflector(new T.PlaneGeometry(7.25, 23.95), {
+        color: '#454b5d', textureWidth: 768, textureHeight: 768, clipBias: .002
+      });
+      road.position.set(0, .027, 0);
+      road.rotation.x = -Math.PI / 2;
+      // Break up the reflection with asphalt grain and broad patches of standing water.
+      road.material.uniforms.rippleTime = { value: 0 };
+      road.material.fragmentShader = 'uniform float rippleTime;\n' + road.material.fragmentShader.replace(
+        'gl_FragColor = vec4( blendOverlay( base.rgb, color ), 1.0 );',
+        `float grain = fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233))) * 43758.5453);
+         vec2 p = vUv.xy / vUv.w;
+         float wet = smoothstep(-.32,.64,sin(p.x*67.0)*sin(p.y*31.0) + .42*sin(p.y*84.0));
+         vec2 cell = vec2(p.x * 34.0, p.y * 27.0);
+         float pulse = fract(rippleTime * .72 + fract(sin(dot(floor(cell),vec2(1.87,7.73)))*43758.54));
+         float ring = 1.0-smoothstep(.012,.05,abs(length(fract(cell)-.5)-pulse*.47));
+         vec3 shimmer = base.rgb + vec3(ring * wet * (1.0-pulse) * .067);
+         vec3 street = vec3(.041,.048,.065) + (grain-.5)*.018;
+         gl_FragColor = vec4(mix(street,blendOverlay(shimmer,color),.22 + wet*.53),1.0);`
+      );
+      world.add(road);
+      // Milwaukee is suggested by a diagonal road opening in the foreground.
+      box(asphalt, 7.7, .025, 6.2, 22, .04, 4.9, world, -.49);
+      for (let z = -10; z <= 10; z += 2.5) box(yellow, 0, .042, z, .085, .018, .91);
+      for (const z of [-5.7, 3.2]) {
+        for (let x = -2.8; x <= 2.9; x += .62) box(paint, x, .044, z, .30, .018, .94);
+      }
+      for (const side of [-1, 1]) {
+        box(concrete, side * 4.22, .10, 0, 1.1, .22, 23.7);
+        for (let z = -11; z < 12; z += 1.6) box(iron, side * 4.21, .212, z, .97, .007, .015);
+      }
+
+      function sign(text, background, foreground, width, height, x, y, z, yaw = 0, parent = world) {
+        const map = texture(512, 96, (ctx, w, h) => {
+          ctx.fillStyle = background;
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = foreground;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(5, 5, w - 10, h - 10);
+          ctx.font = 'bold 48px Arial';
+          ctx.fillStyle = foreground;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(text, w / 2, h / 2 + 2, w - 32);
+        });
+        box(mat('#ffffff', { map, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: .37 }),
+          x, y, z, width, height, .035, parent, yaw);
+      }
+
+      function building({ x, z, width, depth, floors, label, color, yaw = 0 }) {
+        const model = new T.Group();
+        model.position.set(x, .12, z);
+        model.rotation.y = yaw;
+        world.add(model);
+        const h = 1.75 + floors * 1.45;
+        box(masonry[color], 0, h / 2, 0, width, h, depth, model);
+        box(dark, 0, h + .03, 0, width * .95, .1, depth * .94, model);
+        box(trim, 0, h - .05, 0, width + .19, .17, depth + .18, model);
+        for (const edge of [-1, 1]) {
+          box(masonry[color], 0, h + .2, edge * depth / 2, width, .36, .12, model);
+          box(masonry[color], edge * width / 2, h + .2, 0, .12, .36, depth, model);
+        }
+        box(iron, width * .22, h + .28, -.3, .9, .48, .68, model);
+        box(trim, -width * .24, h + .42, -.34, .36, .8, .42, model);
+        const cols = Math.max(2, Math.floor(width / 1.03));
+        for (let floor = 0; floor < floors; floor++) {
+          const y = 2.48 + floor * 1.45;
+          for (let column = 0; column < cols; column++) {
+            const wx = (column + .5) * width / cols - width / 2;
+            const window = random() > .68 ? choose([amber, warm]) : glass;
+            box(iron, wx, y, depth / 2 + .013, .63, .91, .065, model);
+            box(window, wx, y, depth / 2 + .051, .51, .76, .024, model);
+            box(iron, wx, y + .02, depth / 2 + .07, .52, .043, .035, model);
+            box(trim, wx, y - .47, depth / 2 + .062, .72, .075, .19, model);
+            box(trim, wx, y + .47, depth / 2 + .041, .66, .085, .13, model);
+          }
+          for (const side of [-1, 1]) {
+            for (let wz = -depth / 2 + .65; wz < depth / 2 - .35; wz += 1.16) {
+              box(iron, side * (width / 2 + .012), y, wz, .057, .88, .60, model);
+              box(random() > .76 ? warm : glass, side * (width / 2 + .047), y, wz, .020, .72, .48, model);
+              box(trim, side * (width / 2 + .06), y - .46, wz, .16, .08, .70, model);
+            }
+          }
+        }
+        box(iron, 0, .82, depth / 2 + .02, width - .22, 1.62, .13, model);
+        for (let column = 0; column < cols; column++) {
+          const wx = (column + .5) * width / cols - width / 2;
+          box(column % 3 === 0 ? glass : warm, wx, .78, depth / 2 + .105, width / cols - .14, 1.16, .04, model);
+          box(iron, wx, .95, depth / 2 + .14, width / cols - .14, .048, .04, model);
+        }
+        sign(label, color % 2 ? '#163749' : '#542935', '#ffe1ad', width - .22, .42, 0, 1.62, depth / 2 + .12, 0, model);
+        for (let stripe = 0; stripe < 14; stripe++) {
+          box(stripe % 2 ? iron : trim, (stripe + .5) * (width - .26) / 14 - (width - .26) / 2,
+            1.41, depth / 2 + .37, (width - .26) / 14, .065, .57, model);
+        }
+        model.updateMatrixWorld(true);
+        model.traverse(part => {
+          if (part.isMesh) queue(part.geometry, part.material, part.matrixWorld);
+        });
+        world.remove(model);
+      }
+
+      [
+        { x: -8.0, z: 7.4, width: 5.4, depth: 4.1, floors: 3, label: 'NORTH AVE RECORDS', color: 0, yaw: Math.PI / 2 },
+        { x: -13.5, z: 7.8, width: 5.4, depth: 4.2, floors: 2, label: 'WICKER BOOKS', color: 1 },
+        { x: -8.0, z: 1.2, width: 4.0, depth: 3.7, floors: 2, label: 'COFFEE & PIE', color: 2, yaw: Math.PI / 2 },
+        { x: -7.6, z: -7.6, width: 4.6, depth: 4.1, floors: 3, label: 'DAMEN', color: 0 },
+        { x: 7.0, z: -7.6, width: 4.6, depth: 4.2, floors: 3, label: 'MILWAUKEE AVE', color: 2, yaw: -.08 },
+        { x: 12.4, z: -7.5, width: 5.5, depth: 4.1, floors: 3, label: 'CORNER MARKET', color: 1, yaw: -.12 },
+      ].forEach(building);
+
+      // Two silhouettes anchor the intersection: the low Arts Building and the stepped Northwest Tower.
+      const limestone = mat('#b6ab96');
+      const decoStone = mat('#897d71');
+      const terracotta = mat('#ae836a');
+      const checkerDark = mat('#77584d');
+      function landmarkFloor(outline, y, height, material, scale = 1) {
+        const footprint = new T.Shape(outline.map(([x, z]) => new T.Vector2(x * scale, -z * scale)));
+        const geometry = new T.ExtrudeGeometry(footprint, { depth: height, bevelEnabled: false });
+        geometry.rotateX(-Math.PI / 2);
+        shape(geometry, material, 0, y, 0, 1, 1, 1);
+      }
+      function facade(outline, visit) {
+        for (let i = 0; i < outline.length; i++) {
+          const [x, z] = outline[i];
+          const [nextX, nextZ] = outline[(i + 1) % outline.length];
+          const dx = nextX - x, dz = nextZ - z;
+          const length = Math.hypot(dx, dz);
+          const nx = dz / length, nz = -dx / length;
+          const yaw = Math.atan2(nx, nz);
+          visit({
+            length, yaw,
+            at(fraction, depth = 0) {
+              return [x + dx * fraction + nx * depth, z + dz * fraction + nz * depth];
+            }
+          });
+        }
+      }
+      const flatIron = [[4.9, 3.55], [5.30, 2.56], [13.9, -1.72], [15.0, -1.44], [15.0, 4.82]];
+      landmarkFloor(flatIron, .12, 4.55, masonry[0]);
+      landmarkFloor(flatIron, .13, .26, terracotta);
+      landmarkFloor(flatIron, 4.52, .22, limestone);
+      landmarkFloor(flatIron, 4.75, .08, dark);
+      facade(flatIron, ({ length, yaw, at }) => {
+        const [mx, mz] = at(.5, .05);
+        box(limestone, mx, 4.66, mz, length + .12, .18, .22, world, yaw);
+        box(terracotta, mx, 1.63, mz, length, .13, .17, world, yaw);
+        const bays = Math.max(1, Math.round(length / 1.08));
+        for (let bay = 0; bay < bays; bay++) {
+          const f = (bay + .5) / bays;
+          const [x, z] = at(f, .03);
+          box(iron, x, .89, z, .71, 1.21, .10, world, yaw);
+          const [gx, gz] = at(f, .091);
+          box(bay % 3 ? warm : glass, gx, .89, gz, .57, 1.06, .033, world, yaw);
+          box(iron, gx, .95, gz, .60, .046, .06, world, yaw);
+          for (const y of [2.39, 3.69]) {
+            box(limestone, x, y, z, .71, .93, .10, world, yaw);
+            box(bay % 3 === 1 ? amber : glass, gx, y, gz, .54, .74, .036, world, yaw);
+            box(iron, gx, y - .02, gz, .58, .038, .061, world, yaw);
+          }
+          for (let tile = 0; tile < 2; tile++) {
+            const [tx, tz] = at((bay + .33 + tile * .34) / bays, .072);
+            box((bay + tile) % 2 ? limestone : checkerDark, tx, 4.30, tz, .21, .16, .055, world, yaw);
+          }
+        }
+        if (length > 8) sign('FLAT IRON ARTS  /  STUDIOS', '#42302d', '#ffe4be', 3.5, .28, mx, 1.90, mz, yaw);
+      });
+
+      // Northwest Tower, drawn from the North Avenue Street View reference.
+      const towerBrick = mat('#a99a83');
+      const towerPiers = mat('#c5b49a');
+      const towerSpandrel = mat('#58616a', { metalness: .28, roughness: .64 });
+      const awningGreen = mat('#276858', { roughness: .97 });
+      const awningGeometry = new T.BoxGeometry(1, .055, .67).rotateX(.33);
+      const towerBase = [[-16.15, -10.6], [-12.40, -10.48], [-10.05, -6.20], [-10.36, -5.58], [-15.45, -5.95]];
+      landmarkFloor(towerBase, .12, 11.10, towerBrick);
+      landmarkFloor(towerBase, .13, 2.15, decoStone);
+      facade(towerBase, ({ length, yaw, at }) => {
+        const [mx, mz] = at(.5, .064);
+        for (const [y, height, projection] of [[.20, .12, .14], [2.20, .20, .24], [11.09, .15, .16]]) {
+          box(limestone, mx, y, mz, length + .04, height, projection, world, yaw);
+        }
+        const bays = Math.max(1, Math.round(length / .72));
+        const pitch = length / bays;
+        for (let bay = 0; bay < bays; bay++) {
+          const f = (bay + .5) / bays;
+          const [x, z] = at(f, .047);
+          const width = Math.min(pitch * .73, .59);
+          box(towerSpandrel, x, 6.65, z, width, 8.73, .059, world, yaw);
+          const [wx, wz] = at(f, .087);
+          for (let row = 0; row < 11; row++) {
+            const y = 2.68 + row * .758;
+            box((bay * 3 + row) % 7 < 2 ? warm : glass, wx, y, wz, width * .88, .42, .025, world, yaw);
+            box(iron, wx, y - .23, wz, width * .96, .035, .035, world, yaw);
+          }
+          const [px, pz] = at(bay / bays, .083);
+          box(towerPiers, px, 6.70, pz, .13, 8.90, .17, world, yaw);
+          box(towerPiers, px, 1.16, pz, .18, 1.94, .19, world, yaw);
+          box(glass, wx, 1.60, wz, width, .64, .035, world, yaw);
+          box(bay % 3 === 1 ? warm : glass, wx, .68, wz, width, .78, .035, world, yaw);
+          box(towerSpandrel, wx, 1.11, wz, width, .23, .065, world, yaw);
+        }
+        if (length > 4) {
+          for (const f of [.17, .39, .61]) {
+            const [x, z] = at(f, .33);
+            shape(awningGeometry, awningGreen, x, 1.02, z, length * .194, 1, 1, world, yaw);
+          }
+          const [x, z] = at(.86, .13);
+          sign('THE ROBEY', '#493e35', '#f2d7b2', .65, .19, x, .98, z, yaw);
+        }
+      });
+      // The raised corner rises directly out of the wedge and terminates in a small finial.
+      const prow = [[-12.06, -7.92], [-10.05, -6.20], [-10.36, -5.58], [-12.13, -5.80]];
+      landmarkFloor(prow, 11.16, 1.22, towerBrick);
+      facade(prow, ({ length, yaw, at }) => {
+        const [x, z] = at(.5, .044);
+        box(towerPiers, x, 12.32, z, length, .15, .13, world, yaw);
+        for (const f of [.22, .50, .78]) {
+          const [px, pz] = at(f, .06);
+          box(towerSpandrel, px, 11.75, pz, Math.min(length * .19, .22), .63, .09, world, yaw);
+        }
+      });
+      cylinder(decoStone, -10.65, 12.52, -6.15, .20, .29, .20);
+      cylinder(iron, -10.65, 12.92, -6.15, .025, .68, .025);
+
+      // Elevated track, trestle and station platform.
+      const trackZ = -3.45;
+      for (let x = -16; x <= 16; x += 4) {
+        for (const z of [trackZ - 1.2, trackZ + 1.2]) {
+          if (Math.abs(x) < 1) continue;
+          box(concrete, x, .12, z, .65, .25, .67);
+          box(iron, x, 1.9, z, .28, 3.57, .31);
+          box(iron, x, 2.97, z, .2, 1.28, .20, world, 0, .58);
+          box(iron, x, 2.97, z, .2, 1.28, .20, world, 0, -.58);
+        }
+      }
+      for (const side of [-1, 1]) {
+        const z = trackZ + side * 1.12;
+        box(iron, 0, 3.42, z, 34, .56, .18);
+        box(metal, 0, 3.75, z, 34, .077, .10);
+        for (let x = -16.7; x < 17; x += .58) {
+          box(iron, x, 3.41, z + side * .095, .06, .61, .061, world, 0, x % 2 < 1 ? .58 : -.58);
+        }
+      }
+      for (let x = -16.8; x < 17; x += .28) box(dark, x, 3.73, trackZ, .13, .10, 2.62);
+      for (const z of [trackZ - .57, trackZ + .57]) box(metal, 0, 3.82, z, 34, .085, .07);
+
+      const platformZ = trackZ + 2;
+      box(concrete, -6.8, 3.94, platformZ, 12.8, .27, 1.55);
+      box(yellow, -6.8, 4.08, platformZ - .70, 12.7, .035, .16);
+      box(iron, -7.6, 6.05, platformZ, 9.6, .19, 1.76);
+      box(metal, -7.6, 6.18, platformZ, 9.7, .09, 1.79);
+      for (let x = -12.6; x < -.65; x += .42) box(iron, x, 4.58, platformZ + .70, .044, 1.03, .05);
+      box(iron, -6.8, 5.07, platformZ + .70, 12.6, .065, .08);
+      for (let x = -11.8; x <= -3.3; x += 2.1) {
+        box(iron, x, 5.05, platformZ + .51, .12, 1.95, .12);
+        box(warm, x, 5.93, platformZ, .74, .06, .16);
+      }
+      sign('D A M E N   •   BLUE LINE', '#11618d', '#ffffff', 3.1, .48, -4.15, 5.33, platformZ + .75);
+      for (let step = 0; step < 21; step++) {
+        box(iron, -4.85 - step * .145, .23 + step * .177, .5, .33, .18, 1.1);
+        if (step % 3 === 0) {
+          for (const z of [-.04, 1.04]) box(metal, -4.85 - step * .145, .67 + step * .177, z, .05, .92, .05);
+        }
+      }
+      for (const z of [-.04, 1.04]) box(iron, -6.34, 2.92, z, 4.68, .08, .08, world, 0, -.884);
+
+      function streetLamp(x, z) {
+        cylinder(iron, x, 1.52, z, .054, 2.91, .054);
+        box(iron, x - .22, 2.94, z, .5, .071, .068);
+        box(amber, x - .43, 2.87, z, .22, .10, .18);
+        const light = new T.PointLight('#ffba72', 12, 7.5, 2);
+        light.position.set(x - .44, 2.78, z);
+        scene.add(light);
+      }
+      [[-4.15, 5.0], [4.1, 8.65], [4.13, -4.95], [-4.16, -9.4]].forEach(p => streetLamp(...p));
+      for (const [x, z] of [[-11,4.5],[-6.4,10.8],[6.15,8.7],[8.6,7.8],[11.8,9.6],[15.0,8.0],[5.55,-9.8]]) {
+        cylinder(trim, x, .72, z, .095, 1.45, .095);
+        for (let j = 0; j < 6; j++) {
+          shape(crown, choose(foliage), x + (random() - .5) * 1.15, 1.55 + random() * .77,
+            z + (random() - .5) * 1.15, .47 + random() * .4, .64, .59);
+        }
+      }
+
+      for (const [x, z] of [[-4.18, 8.8], [4.11, -6.4]]) {
+        cylinder(red, x, .40, z, .12, .39, .12);
+        cylinder(red, x, .62, z, .14, .08, .14);
+        box(iron, x, .46, z, .36, .10, .13);
+      }
+      for (const x of [4.96, 5.48, 6.0, 6.52]) {
+        cylinder(iron, x, .39, 7.12, .035, .63, .035);
+        cylinder(yellow, x, .67, 7.12, .055, .08, .055);
+      }
+
+      const train = new T.Group();
+      world.add(train);
+      const doors = [];
+      for (let car = 0; car < 4; car++) {
+        const cx = -car * 5.18;
+        box(metal, cx, 4.44, trackZ, 4.99, 1.13, 1.28, train);
+        box(iron, cx, 3.99, trackZ, 5.02, .19, 1.22, train);
+        box(metal, cx, 5.04, trackZ, 4.86, .13, 1.08, train);
+        box(dark, cx - 2.57, 4.39, trackZ, .25, .72, .82, train);
+        for (const side of [-1, 1]) {
+          const z = trackZ + side * .654;
+          box(blue, cx, 4.36, z, 4.92, .043, .032, train);
+          for (const offset of [-1.9, -.61, .61, 1.9]) {
+            box(iron, cx + offset, 4.67, z, .64, .40, .045, train);
+            box(warm, cx + offset, 4.67, z + side * .025, .55, .31, .03, train);
+            box(iron, cx + offset + .09, 4.67, z + side * .045, .036, .33, .017, train);
+          }
+          for (const offset of [-1.25, 1.25]) {
+            box(dark, cx + offset, 4.45, z, .51, .83, .032, train);
+            for (const split of [-1, 1]) {
+              const panel = new T.Group();
+              panel.position.set(cx + offset + split * .118, 4.45, z + side * .025);
+              train.add(panel);
+              box(metal, 0, 0, 0, .222, .79, .039, panel);
+              box(glass, 0, .20, side * .023, .115, .26, .02, panel);
+              if (side === 1) doors.push({ panel, x: panel.position.x, split });
+            }
+          }
+        }
+      }
+      box(glass, 2.512, 4.73, trackZ, .049, .37, .82, train);
+      for (const side of [-1, 1]) {
+        box(warm, 2.53, 4.29, trackZ + side * .46, .04, .17, .17, train);
+        box(red, -18.06, 4.35, trackZ + side * .46, .05, .13, .12, train);
+      }
+      // Mask the train at the diorama edges so it enters and leaves on the rails.
+      const trackBounds = [
+        new T.Plane(new T.Vector3(1, 0, 0), 17),
+        new T.Plane(new T.Vector3(-1, 0, 0), 17)
+      ];
+      const trainMaterials = new Map();
+      train.traverse(part => {
+        if (!part.isMesh) return;
+        if (!trainMaterials.has(part.material)) {
+          const material = part.material.clone();
+          material.clippingPlanes = trackBounds;
+          trainMaterials.set(part.material, material);
+        }
+        part.material = trainMaterials.get(part.material);
+      });
+      const trainLight = new T.PointLight('#ffd1a0', 8, 8, 2);
+      trainLight.position.set(1, 4.1, trackZ + .92);
+      train.add(trainLight);
+      const crossingLight = new T.PointLight('#ffd6a9', 0, 8, 2);
+      crossingLight.position.set(.15, 2.56, trackZ);
+      scene.add(crossingLight);
+
+      for (const [geometry, materials] of batches) {
+        for (const [material, matrices] of materials) {
+          const mesh = new T.InstancedMesh(geometry, material, matrices.length);
+          matrices.forEach((matrix, index) => mesh.setMatrixAt(index, matrix));
+          mesh.instanceMatrix.needsUpdate = true;
+          world.add(mesh);
+        }
+      }
+
+      // Sequence and camera are independent so the train keeps moving as you explore.
+      const duration = 25;
+      const status = root.querySelector('.wicker__status strong');
+      const progress = root.querySelector('progress');
+      const pause = root.querySelector('[data-action=pause]');
+      const sound = root.querySelector('[data-action=sound]');
+      const views = [...root.querySelectorAll('[data-view]')];
+      const cameraHint = root.querySelector('.wicker__controls small');
+      const from = new T.Vector3(), aimFrom = new T.Vector3();
+      const to = new T.Vector3(), aimTo = new T.Vector3();
+      let cameraTime = Infinity;
+      let mode = 'orbit';
+      let elapsed = 0;
+      let playing = !reduced;
+      let audio;
+      const clamp = value => T.MathUtils.clamp(value, 0, 1);
+      const smooth = value => { const a = clamp(value); return a * a * (3 - 2 * a); };
+      function setCamera(view, animate = true) {
+        mode = view;
+        root.dataset.view = view;
+        cameraHint.textContent = view === 'street' ? 'CURBSIDE VIEW · DAMEN AVE' : 'DRAG TO ORBIT · SCROLL TO ZOOM';
+        views.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+        from.copy(camera.position);
+        aimFrom.copy(controls.target);
+        if (view === 'street') {
+          to.set(3.7, 1.46, 8.9);
+          aimTo.set(-3.25, 3.26, -2.88);
+        } else {
+          const scale = mount.clientWidth < 700 ? 1.34 : 1;
+          to.set(30 * scale, 23 * scale, 34 * scale);
+          aimTo.set(0, 1, 0);
+        }
+        cameraTime = animate && !reduced ? 0 : Infinity;
+        controls.enableRotate = view === 'orbit';
+        controls.enableZoom = view === 'orbit';
+        if (!Number.isFinite(cameraTime)) {
+          camera.position.copy(to);
+          controls.target.copy(aimTo);
+          camera.lookAt(aimTo);
+        }
+      }
+      function updatePause() {
+        pause.setAttribute('aria-pressed', String(!playing));
+        pause.querySelector('b').textContent = playing ? 'Pause' : 'Play';
+      }
+      function updateTrain() {
+        const t = elapsed;
+        let x;
+        if (t < 9) {
+          const f = clamp(t / 9);
+          x = T.MathUtils.lerp(-18, 1.5, 1 - (1 - f) ** 2);
+        } else if (t < 15) {
+          x = 1.5;
+        } else {
+          x = 1.5 + 36 * clamp((t - 15) / 10) ** 1.6;
+        }
+        train.position.x = x;
+        const opening = smooth((t - 9.35) / .65) * (1 - smooth((t - 13.9) / .7));
+        doors.forEach(({ panel, x: closed, split }) => { panel.position.x = closed + split * .20 * opening; });
+        const underTrain = smooth((x + 3) / 4) * (1 - smooth((x - 14) / 6));
+        crossingLight.intensity = underTrain * (8 + Math.sin(x * 16) * 4);
+        const label = t < 9 ? 'Approaching Damen' : t < 15 ? 'Stopped at Damen' : 'Departing Damen';
+        if (status.textContent !== label) status.textContent = label;
+        progress.value = t / duration;
+        if (audio) {
+          const moving = t < 9 ? 1 - t / 9 : smooth((t - 15) / 7);
+          const closest = T.MathUtils.clamp(camera.position.x, x - 17, x);
+          const distance = Math.hypot(camera.position.x - closest, camera.position.y - 4, camera.position.z - trackZ);
+          const proximity = 1 / (1 + distance * .18);
+          const now = audio.context.currentTime;
+          audio.level.gain.setTargetAtTime(playing ? proximity * (.019 + moving * .19) : 0, now, .09);
+          audio.pan.pan.setTargetAtTime(T.MathUtils.clamp((closest - camera.position.x) / 15, -1, 1), now, .08);
+          audio.filter.frequency.setTargetAtTime(92 + moving * 235, now, .12);
+        }
+      }
+      views.forEach(button => button.addEventListener('click', () => setCamera(button.dataset.view)));
+      root.querySelector('[data-action=replay]').addEventListener('click', () => {
+        elapsed = 0;
+        playing = true;
+        updatePause();
+        updateTrain();
+      });
+      pause.addEventListener('click', () => { playing = !playing; updatePause(); });
+      sound.addEventListener('click', async () => {
+        try {
+          if (!audio) {
+            const context = new AudioContext();
+            const buffer = context.createBuffer(1, context.sampleRate * 3, context.sampleRate);
+            const samples = buffer.getChannelData(0);
+            let previous = 0;
+            for (let i = 0; i < samples.length; i++) {
+              previous = .88 * previous + (Math.random() * 2 - 1) * .12;
+              samples[i] = previous * (1 + .32 * Math.sin(i / context.sampleRate * Math.PI * 32));
+            }
+            const rumble = context.createBufferSource();
+            const filter = context.createBiquadFilter();
+            const level = context.createGain();
+            const pan = context.createStereoPanner();
+            filter.type = 'lowpass';
+            level.gain.value = 0;
+            rumble.buffer = buffer;
+            rumble.loop = true;
+            rumble.connect(filter).connect(level).connect(pan).connect(context.destination);
+            rumble.start();
+            audio = { context, filter, level, pan };
+            await context.resume();
+          } else if (audio.context.state === 'running') {
+            await audio.context.suspend();
+          } else {
+            await audio.context.resume();
+          }
+          const enabled = audio.context.state === 'running';
+          sound.setAttribute('aria-pressed', String(enabled));
+          sound.querySelector('b').textContent = enabled ? 'Sound on' : 'Sound off';
+        } catch (error) {
+          console.warn(error);
+          sound.querySelector('b').textContent = 'Sound unavailable';
+          sound.disabled = true;
+        }
+      });
+
+      function resize() {
+        const width = mount.clientWidth;
+        const height = mount.clientHeight;
+        if (!width || !height) return;
+        const ratio = Math.min(devicePixelRatio, width < 700 ? 1.25 : 1.5);
+        camera.aspect = width / height;
+        camera.fov = width < 700 ? 50 : 41;
+        camera.updateProjectionMatrix();
+        renderer.setPixelRatio(ratio);
+        renderer.setSize(width, height, false);
+        composer.setPixelRatio(ratio);
+        composer.setSize(width, height);
+        road.getRenderTarget().setSize(width < 700 ? 384 : 768, width < 700 ? 384 : 768);
+      }
+      new ResizeObserver(resize).observe(mount);
+      resize();
+      setCamera(mode, false);
+      updatePause();
+      let last = performance.now();
+      let rippleTime = 0;
+      renderer.setAnimationLoop(now => {
+        const dt = Math.min((now - last) / 1000, .05);
+        last = now;
+        if (playing) {
+          elapsed = (elapsed + dt) % duration;
+          rippleTime += dt;
+        }
+        road.material.uniforms.rippleTime.value = rippleTime;
+        if (cameraTime < 1.65) {
+          cameraTime += dt;
+          const f = smooth(cameraTime / 1.65);
+          camera.position.lerpVectors(from, to, f);
+          camera.position.y += Math.sin(f * Math.PI) * 2.2;
+          controls.target.lerpVectors(aimFrom, aimTo, f);
+          camera.lookAt(controls.target);
+        } else if (mode === 'orbit') {
+          controls.update();
+        }
+        updateTrain();
+        composer.render();
+      });
+    }
+  </script>
+</body>
+</html>
