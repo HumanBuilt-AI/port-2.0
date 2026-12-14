@@ -1,0 +1,101 @@
+[
+  {
+    "slug": "brand-unfold",
+    "hidden": true,
+    "title": "Brand unfold",
+    "tags": [
+      "CSS",
+      "JS"
+    ],
+    "description": "Each identity starts as just its logo. Click it and the rest of the system unfolds out from behind the mark."
+  },
+  {
+    "slug": "monster-jam",
+    "title": "Little Monster Jams",
+    "tags": [
+      "SVG",
+      "CSS",
+      "JS"
+    ],
+    "description": "The monster from my old homepage: one inline SVG where every ear, paw, blink and floating note loops on its own CSS animation. Ported from a GSAP timeline. A little JS adds pause and tempo controls."
+  },
+  {
+    "slug": "humanbuiltai-letters",
+    "title": "HumanBuiltAI letters",
+    "tags": [
+      "GSAP",
+      "SVG",
+      "JS"
+    ],
+    "description": "Each letter is built from a few flat SVG shapes, and GSAP gives every piece its own short timeline, so it drops, spins or springs into place with bounce and back easing. Hover or tap a letter to replay it, or hit replay for a new color palette."
+  },
+  {
+    "slug": "webgl-flowers",
+    "title": "WebGL flowers",
+    "tags": [
+      "WebGL",
+      "GLSL",
+      "JS"
+    ],
+    "description": "Click anywhere and a flower grows up from the bottom of the canvas. A three.js fragment shader paints each frame on top of the last one, so stems, petals and color build up as they bloom. Freeze to stop the drawing."
+  },
+  {
+    "slug": "wicker-park",
+    "title": "Wicker Park after the rain",
+    "tags": [
+      "Three.js",
+      "WebGL",
+      "JS"
+    ],
+    "description": "A blue-hour miniature of Chicago’s Damen Blue Line stop, built in three.js. A train pulls into the station on a loop over wet, reflective streets. Switch between the overview and a street-level view, and turn on the train sound. The Flat Iron Arts Building and the Robey are stylized, not surveyed."
+  },
+  {
+    "slug": "east-village",
+    "title": "East Village miniature",
+    "tags": [
+      "Three.js",
+      "WebGL",
+      "JS"
+    ],
+    "description": "A floating miniature of the East Village around Avenue A and Tompkins Square Park, built in three.js. Drag to orbit, then turn on night, rain and wind and set how strong each one is. Cabs, cyclists and dog walkers keep moving until you pause them. Interpretive geography, not a surveyed map."
+  },
+  {
+    "slug": "compare-slider",
+    "title": "Before / after slider",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JS"
+    ],
+    "description": "Drag to compare two versions of the same design. Built on a native range input, so it works with a keyboard and a screen reader.",
+    "hidden": true
+  },
+  {
+    "slug": "dot-field",
+    "hidden": false,
+    "title": "Ripple dot field",
+    "tags": [
+      "WebGL",
+      "JS"
+    ],
+    "description": "Thousands of dots on a spring grid. Move your cursor through them and the wave spreads out and settles."
+  },
+  {
+    "slug": "riso-print",
+    "hidden": true,
+    "title": "Risograph print",
+    "tags": [
+      "SVG",
+      "CSS"
+    ],
+    "description": "Two-color riso printing faked with SVG filters: halftone dots, rough ink edges and a misregistered plate that won’t sit still."
+  },
+  {
+    "slug": "tilted-cards",
+    "title": "Scroll-driven tilted cards",
+    "tags": [
+      "CSS"
+    ],
+    "description": "Scroll and a stack of instant photos fans out, each card at a slightly random angle. Pure CSS. Original photography by Scott Galetto."
+  }
+]

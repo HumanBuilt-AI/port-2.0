@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Specs case study cover</title>
+  <desc id="desc">Black art director glasses frame brand assets in the left lens and specifications for AI in the right.</desc>
+  <rect width="1200" height="800" fill="#eae5e1"/>
+  <defs>
+    <path id="lens" d="M245 203H483
+      C524 203 544 221 544 260
+      V344
+      C544 425 505 466 430 466
+      H304
+      C237 466 207 434 200 371
+      L190 278
+      C184 222 200 203 245 203Z"/>
+  </defs>
+  <g stroke="#292725" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M156 257h53m782 0h53M539 274C572 248 628 248 661 274" fill="none" stroke-width="22"/>
+    <g fill="#f3eeea" stroke-width="20">
+      <use href="#lens"/>
+      <use href="#lens" transform="translate(1200 0) scale(-1 1)"/>
+    </g>
+  </g>
+  <g fill="#b55345">
+    <circle cx="224" cy="251" r="5"/>
+    <circle cx="976" cy="251" r="5"/>
+  </g>
+  <g font-family="Menlo, monospace" fill="#302d2b">
+    <g font-size="18" letter-spacing="2">
+      <text x="260" y="276">BRAND ASSETS</text>
+      <text x="720" y="276">SPECS FOR AI</text>
+    </g>
+    <g font-size="19">
+      <text x="305" y="326">Logo</text>
+      <text x="305" y="369">PDFs</text>
+      <text x="305" y="412">Photos</text>
+      <text x="748" y="326">Colors &amp; type</text>
+      <text x="748" y="369">Voice</text>
+      <text x="748" y="412">Guardrails</text>
+    </g>
+  </g>
+  <g stroke="#8b8079" stroke-width="2" fill="none" stroke-linejoin="round">
+    <path d="m261 319 9-9 9 9-9 9z"/>
+    <path d="M262 351h10l6 6v15h-16zm10 0v6h6"/>
+    <path d="M260 395h20v19h-20zm0 15 7-6 4 4 4-4 5 4"/>
+  </g>
+  <path d="M720 320h10m-10 43h10m-10 43h10" stroke="#b55345" stroke-width="3"/>
+  <g fill="#302d2b" font-family="Helvetica Neue, Arial, sans-serif">
+    <text x="600" y="567" text-anchor="middle" font-size="44" letter-spacing="-1.3">A brand kit for AI.</text>
+    <text x="1136" y="736" text-anchor="end" font-size="81" font-weight="700" letter-spacing="-4.8">Specs<tspan fill="#b55345">.</tspan></text>
+  </g>
+</svg>

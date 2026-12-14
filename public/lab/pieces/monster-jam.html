@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Monster Jams</title>
+<style>
+  /* Try changing these colors */
+  :root {
+    --bg: #F5F3EF;
+    --ink: #151413;
+    --ink-3: #8A857C;
+    --accent: #FD4E02;
+    --tempo: 1;             /* 1 = normal speed; the slider changes this */
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 20px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+  }
+  .stage { width: min(86vw, 560px); }
+  .mj-svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+  /* The page's light-theme look: soft shadow, outlined desk, colored notes */
+  .mj-svg{overflow:visible}
+  .mj-shadow{fill:var(--ink);opacity:.08}
+  .mj-desk path{fill:none}
+  .mj-desk{stroke:var(--ink-3)}
+  .mj-notes text:nth-child(5n+1){fill:#E0218A}
+  .mj-notes text:nth-child(5n+2){fill:#2E9E5A}
+  .mj-notes text:nth-child(5n+3){fill:#1C8FB0}
+  .mj-notes text:nth-child(5n+4){fill:#C98516}
+  .mj-notes text:nth-child(5n){fill:#6B5BD6}
+
+  /* Motion: every part loops on its own CSS animation */
+/* Little Monster Jams: motion study, animated with CSS (ported from a GSAP timeline) */
+.mj-svg .mj-head,.mj-svg .mj-ear-left,.mj-svg .mj-ear-right,.mj-svg .mj-eyes{transform-box:view-box}
+.mj-svg .mj-head{transform-origin:505px 407px;animation:mj-head calc(.6s * var(--tempo)) ease-in-out infinite}
+.mj-svg .mj-ear-left{transform-origin:458px 240px;animation:mj-earl calc(.6s * var(--tempo)) ease-in-out infinite}
+.mj-svg .mj-ear-right{transform-origin:560px 240px;animation:mj-earr calc(.6s * var(--tempo)) ease-in-out infinite}
+.mj-svg .mj-paw-left{animation:mj-pawl calc(.3s * var(--tempo)) steps(1,end) infinite}
+.mj-svg .mj-paw-right{animation:mj-pawr calc(.3s * var(--tempo)) steps(1,end) infinite}
+.mj-svg .mj-eyes{transform-origin:503px 332px;animation:mj-blink calc(3.78s * var(--tempo)) linear infinite}
+.mj-svg .mj-line{stroke-dasharray:1;stroke-dashoffset:1;animation:mj-type calc(1.6s * var(--tempo)) linear infinite}
+.mj-svg .mj-cursor{animation:mj-cursor calc(.6s * var(--tempo)) steps(1,end) infinite}
+.mj-svg .mj-notes text{opacity:0;transform-box:fill-box;transform-origin:center;animation:mj-note calc(3.7s * var(--tempo)) linear infinite}
+@keyframes mj-head{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(4px) rotate(2deg)}}
+@keyframes mj-earl{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
+@keyframes mj-earr{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+@keyframes mj-pawl{0%{transform:translate(0,0)}50%{transform:translate(3px,12px)}}
+@keyframes mj-pawr{0%{transform:translateY(12px)}50%{transform:translateY(-3px)}}
+@keyframes mj-blink{0%,95.2%,100%{transform:scaleY(1)}97.6%{transform:scaleY(.08)}}
+@keyframes mj-type{0%{stroke-dashoffset:1}15.6%,100%{stroke-dashoffset:0}}
+@keyframes mj-cursor{0%{opacity:1}50%{opacity:0}}
+@keyframes mj-note{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(-15deg)}11.4%{opacity:1}53%{opacity:.8}75.7%,100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.mj-svg *{animation:none !important}.mj-svg .mj-line{stroke-dashoffset:0}}
+
+  /* Paused state, toggled by the button */
+  .paused .mj-svg * { animation-play-state: paused !important; }
+
+  .controls {
+    display: flex; align-items: center; gap: 16px;
+    font: 500 11px/1 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .controls button {
+    font: inherit; letter-spacing: inherit; text-transform: inherit;
+    padding: 10px 14px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .controls button:hover { background: var(--ink); color: var(--bg); }
+  .controls input { accent-color: var(--accent); width: 140px; }
+</style>
+</head>
+<body>
+  <!-- The whole monster is one inline SVG. Each moving part has its own class. -->
+  <div class="stage">
+    <svg class="mj-svg" viewBox="0 0 900 590" role="img" aria-labelledby="mj-title">
+      <title id="mj-title">A fuzzy long-eared monster wearing headphones, jamming and typing on a neon laptop</title>
+      <defs>
+        <pattern id="mj-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+          <path d="M36 0H0V36" fill="none" stroke="#a0b6d2" stroke-opacity=".06"/>
+        </pattern>
+      </defs>
+      <ellipse class="mj-shadow" cx="455" cy="508" rx="310" ry="30"/>
+      <g class="art" fill="#1a1e2d" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+        <g class="mj-notes" fill="none" stroke="#ff70cd" aria-hidden="true">
+          <text x="360" y="275" font-size="23" fill="#ff70cd" stroke="none" style="--dx:-40px;--dy:-140px;--r:-25deg;animation-delay:0.00s">♫</text>
+          <text x="650" y="290" font-size="28" fill="#a5ea9b" stroke="none" style="--dx:43px;--dy:-158px;--r:20deg;animation-delay:0.23s">♪</text>
+          <text x="360" y="275" font-size="33" fill="#7ed1e2" stroke="none" style="--dx:-46px;--dy:-176px;--r:-25deg;animation-delay:0.46s">♪</text>
+          <text x="650" y="290" font-size="23" fill="#ffcc81" stroke="none" style="--dx:49px;--dy:-194px;--r:20deg;animation-delay:0.69s">♫</text>
+          <text x="360" y="275" font-size="28" fill="#a3a4ec" stroke="none" style="--dx:-52px;--dy:-140px;--r:-25deg;animation-delay:0.92s">♪</text>
+          <text x="650" y="290" font-size="33" fill="#ff70cd" stroke="none" style="--dx:55px;--dy:-158px;--r:20deg;animation-delay:1.15s">♪</text>
+          <text x="360" y="275" font-size="23" fill="#a5ea9b" stroke="none" style="--dx:-58px;--dy:-176px;--r:-25deg;animation-delay:1.38s">♫</text>
+          <text x="650" y="290" font-size="28" fill="#7ed1e2" stroke="none" style="--dx:61px;--dy:-194px;--r:20deg;animation-delay:1.61s">♪</text>
+          <text x="360" y="275" font-size="33" fill="#ffcc81" stroke="none" style="--dx:-64px;--dy:-140px;--r:-25deg;animation-delay:1.84s">♪</text>
+          <text x="650" y="290" font-size="23" fill="#a3a4ec" stroke="none" style="--dx:67px;--dy:-158px;--r:20deg;animation-delay:2.07s">♫</text>
+          <text x="360" y="275" font-size="28" fill="#ff70cd" stroke="none" style="--dx:-70px;--dy:-176px;--r:-25deg;animation-delay:2.30s">♪</text>
+          <text x="650" y="290" font-size="33" fill="#a5ea9b" stroke="none" style="--dx:73px;--dy:-194px;--r:20deg;animation-delay:2.53s">♪</text>
+          <text x="360" y="275" font-size="23" fill="#7ed1e2" stroke="none" style="--dx:-76px;--dy:-140px;--r:-25deg;animation-delay:2.76s">♫</text>
+          <text x="650" y="290" font-size="28" fill="#ffcc81" stroke="none" style="--dx:79px;--dy:-158px;--r:20deg;animation-delay:2.99s">♪</text>
+          <text x="360" y="275" font-size="33" fill="#a3a4ec" stroke="none" style="--dx:-82px;--dy:-176px;--r:-25deg;animation-delay:3.22s">♪</text>
+          <text x="650" y="290" font-size="23" fill="#ff70cd" stroke="none" style="--dx:85px;--dy:-194px;--r:20deg;animation-delay:3.45s">♫</text>
+        </g>
+        <g class="mj-monster">
+          <g class="mj-head">
+            <g stroke="#ffcc81">
+              <path class="mj-ear-left" d="M432 248C411 210 384 120 395 83L405 88L413 75C441 91 471 175 476 225Z"/>
+              <path class="mj-ear-right" d="M535 227C540 173 563 88 589 66L594 80L607 73C627 113 608 198 586 248Z"/>
+              <path d="M424 197C413 162 404 121 405 106C427 124 451 190 454 207" fill="#553f53" stroke="#f69aaf" stroke-width="2"/>
+              <path d="M558 208C563 166 580 116 594 98C599 131 586 188 579 214" fill="#553f53" stroke="#f69aaf" stroke-width="2"/>
+              <path d="M369 389L355 368L367 366L353 344L366 343L358 319L371 320L367 295L381 298L384 273L397 279L404 253L416 262L431 237L443 246L462 226L473 237L492 223L503 234L526 224L532 237L555 229L562 243L585 241L590 258L612 257L614 276L635 281L630 297L651 309L641 326L659 342L648 355L661 375L646 383L652 402L628 427L391 420Z"/>
+              <path d="M400 312C408 280 445 269 471 284C489 294 499 295 518 284C548 268 585 284 603 314C624 349 604 391 575 407C539 428 461 416 423 394C397 378 389 340 400 312Z" fill="#2c2937" stroke-width="2.5"/>
+            </g>
+            <g class="mj-eyes" stroke="#ffcc81">
+              <ellipse cx="450" cy="332" rx="15" ry="22" fill="#ffcc81" stroke="none"/>
+              <ellipse cx="556" cy="332" rx="15" ry="22" fill="#ffcc81" stroke="none"/>
+              <circle cx="455" cy="325" r="5" fill="#1a1e2d" stroke="none"/>
+              <circle cx="561" cy="325" r="5" fill="#1a1e2d" stroke="none"/>
+            </g>
+            <ellipse cx="415" cy="359" rx="13" ry="6" fill="#ff70cd" opacity=".24"/>
+            <ellipse cx="591" cy="359" rx="13" ry="6" fill="#ff70cd" opacity=".24"/>
+            <path d="M493 347Q503 340 513 347L504 355Z" fill="#ffcc81"/>
+            <path d="M450 367Q503 394 558 365Q544 405 505 407Q469 405 450 367Z" fill="#131622" stroke="#ffcc81" stroke-width="3"/>
+            <path d="M460 373L470 388L479 380L490 396L500 383L511 396L521 382L531 392L540 377L548 378" fill="#ffcc81" stroke="#ffcc81" stroke-width="2"/>
+            <g stroke="#a5ea9b" fill="none">
+              <path d="M372 319C364 223 624 195 644 327" stroke-width="8"/>
+            </g>
+            <g class="mj-headphones" stroke="#7ed1e2">
+              <rect x="355" y="304" width="35" height="69" rx="16" transform="rotate(-12 372 338)"/>
+              <rect x="366" y="310" width="24" height="58" rx="10" stroke="#569cfa"/>
+              <rect x="625" y="304" width="35" height="69" rx="16" transform="rotate(12 642 338)"/>
+              <rect x="625" y="310" width="24" height="58" rx="10" stroke="#569cfa"/>
+              <path d="M640 375L646 386" stroke="#a5ea9b"/>
+            </g>
+          </g>
+        </g>
+        <g class="mj-desk" stroke="#a5ea9b">
+          <path d="M133 475L696 529L791 481"/>
+          <path d="M696 529V548" stroke-opacity=".4"/>
+        </g>
+        <g class="mj-keyboard">
+          <path d="M370 408L608 432L688 491L427 466Z" stroke="#ff70cd"/>
+          <path d="M397 417L600 438L649 476L434 455Z" stroke="#569cfa" stroke-width="2"/>
+          <g stroke="#569cfa" stroke-width="2">
+            <path d="M411 428L611 449M422 440L628 462M431 419L467 457M461 423L497 460M491 427L527 463M521 430L557 466M551 433L587 470M581 436L617 473"/>
+          </g>
+        </g>
+        <g class="mj-paw-left" stroke="#ffcc81">
+          <path d="M396 384Q367 376 359 398Q356 413 390 439Q405 449 419 434Q434 416 412 406"/>
+          <path d="M381 421L387 415M391 430L398 423" stroke="#ff70cd" stroke-width="3"/>
+        </g>
+        <g class="mj-paw-right" stroke="#ffcc81">
+          <path d="M601 388Q628 380 645 404Q663 430 631 458Q615 471 599 452Q586 436 609 422"/>
+          <path d="M616 447L623 453M626 437L634 443" stroke="#ff70cd" stroke-width="3"/>
+        </g>
+        <g class="mj-laptop">
+          <path d="M181 300Q177 293 189 294L388 314Q397 315 399 325L430 466L219 444Z" stroke="#ff70cd"/>
+          <path d="M194 310L382 329L408 445L226 426Z" stroke="#569cfa" stroke-width="2"/>
+          <path d="M219 444L430 466L452 479Q454 484 440 484L233 461Z" stroke="#ff70cd"/>
+          <path d="M278 465L332 470" stroke="#7ed1e2" stroke-width="2"/>
+          <g class="mj-code" stroke="#7ed1e2" stroke-width="4">
+            <path pathLength="1" class="mj-line" style="animation-delay:0.00s" d="M215 332L245 335"/>
+            <path pathLength="1" class="mj-line" style="animation-delay:0.14s" d="M226 347L276 352" stroke="#ff70cd"/>
+            <path pathLength="1" class="mj-line" style="animation-delay:0.28s" d="M239 362L260 364M270 365L330 371"/>
+            <path pathLength="1" class="mj-line" style="animation-delay:0.42s" d="M242 377L293 383" stroke="#a5ea9b"/>
+            <path pathLength="1" class="mj-line" style="animation-delay:0.56s" d="M252 393L277 396M289 397L353 404" stroke="#ffcc81"/>
+            <path pathLength="1" class="mj-line" style="animation-delay:0.70s" d="M240 408L300 414"/>
+            <path class="mj-cursor" d="M311 410L313 420" stroke="#ff70cd"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="controls">
+    <button type="button" id="toggle">Pause</button>
+    <label>Tempo <input id="tempo" type="range" min="0.5" max="2" step="0.1" value="1"></label>
+    <output id="tempo-out">1.0x</output>
+  </div>
+
+  <script>
+    // The animation itself is pure CSS. This just adds a pause button and a tempo slider.
+    const root = document.documentElement;
+    const toggle = document.getElementById('toggle');
+    const tempo = document.getElementById('tempo');
+    const out = document.getElementById('tempo-out');
+
+    toggle.addEventListener('click', () => {
+      const paused = document.body.classList.toggle('paused');
+      toggle.textContent = paused ? 'Play' : 'Pause';
+    });
+
+    tempo.addEventListener('input', () => {
+      const speed = Number(tempo.value);
+      // Faster tempo = shorter loops, so divide
+      root.style.setProperty('--tempo', (1 / speed).toFixed(3));
+      out.textContent = speed.toFixed(1) + 'x';
+    });
+  </script>
+</body>
+</html>

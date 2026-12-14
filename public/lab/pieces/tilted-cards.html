@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll-driven tilted cards</title>
+<style>
+  /*
+    Uses brand-new CSS: scroll-driven animations, sibling-index() and random().
+    No JavaScript at all. Scroll the preview to fan the cards out.
+  */
+  @import url("https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap");
+
+  @layer base, presentation, demo, support;
+
+  @layer demo {
+    .deck-card {
+      position: absolute;
+
+      /* Mathematical fan base via sibling-index() (centered around middle card) */
+      --elevation: sibling-index();
+      --base-rot: calc((sibling-index() - (sibling-count() + 1) / 2) * 12deg);
+      --base-x: calc((sibling-index() - (sibling-count() + 1) / 2) * 60px);
+
+      /* Fallback: evenly spread mathematical fan */
+      --jitter-rot: 0deg;
+      --jitter-y: 0px;
+      --jitter-x: 0px;
+
+      /* Progressive enhancement: organic physical jitter via CSS random() */
+      @supports (opacity: random(0, 1)) {
+        --jitter-rot: random(-3.5deg, 3.5deg);
+        --jitter-y: random(-12px, 12px);
+        --jitter-x: random(-8px, 8px);
+      }
+
+      transform-origin: center 130%;
+
+      /* Pure CSS Scroll-Driven Fan & Dynamic Shadow Evolution */
+      animation: splay-fan linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0% 80%;
+
+      transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+      &:hover {
+        scale: 1.05;
+        z-index: calc(sibling-count() + 1);
+      }
+    }
+
+    @keyframes splay-fan {
+      from {
+        rotate: 0deg;
+        translate: 0 0;
+        /* Stacked: subtle inter-card contact shadow + tight base shadow */
+        box-shadow:
+          0 1px 3px oklch(20% 0.02 260 / 0.1),
+          0 2px 8px oklch(20% 0.02 260 / 0.07);
+      }
+      to {
+        rotate: calc(var(--base-rot) + var(--jitter-rot, 0deg));
+        translate: calc(var(--base-x) + var(--jitter-x, 0px)) var(--jitter-y, 0px);
+        /* Splayed:
+           1. Sharp inter-card contact edge shadow
+           2. Elevated atmospheric shadow scaled realistically by sibling-index() */
+        box-shadow:
+          0 calc(1px + var(--elevation) * 0.6px) 4px oklch(20% 0.02 260 / 0.1),
+          calc(var(--base-x) * 0.15) calc(10px + var(--elevation) * 5px)
+            calc(18px + var(--elevation) * 7px) oklch(20% 0.02 260 / 0.13);
+      }
+    }
+  }
+
+  @layer base {
+    * {
+      box-sizing: border-box;
+      margin: 0;
+
+      &::before,
+      &::after {
+        box-sizing: inherit;
+      }
+    }
+
+    body {
+      min-block-size: 220vh;
+      background: oklch(91.5% 0.018 155);
+      color: oklch(24% 0.02 160);
+      font-family: system-ui, sans-serif;
+    }
+  }
+
+  @layer presentation {
+    .scroll-prompt {
+      position: fixed;
+      inset-block-end: 2.5rem;
+      inset-inline: 0;
+      margin-inline: auto;
+      inline-size: fit-content;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: "Space Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: oklch(48% 0.02 160);
+      pointer-events: none;
+      z-index: 100;
+      animation: prompt-fade linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0% 15%;
+
+      .prompt-arrow {
+        animation: bounce 1.8s ease-in-out infinite;
+      }
+    }
+
+    @keyframes prompt-fade {
+      to {
+        opacity: 0;
+        translate: 0 10px;
+      }
+    }
+
+    @keyframes bounce {
+      0%,
+      100% {
+        translate: 0 0;
+      }
+      50% {
+        translate: 0 6px;
+      }
+    }
+
+    main {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
+    .stage {
+      position: relative;
+      inline-size: 100%;
+      max-inline-size: 48rem;
+      display: grid;
+      place-items: center;
+      pointer-events: auto;
+    }
+
+    .deck {
+      position: relative;
+      inline-size: 200px;
+      block-size: 236px;
+      display: grid;
+      place-items: center;
+
+      /* Instax-style instant film card: classic equal border with wide bottom chin */
+      .deck-card {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        background: #ffffff;
+        border-radius: 4px;
+        padding: 10px 10px 38px 10px;
+        border: 1px solid oklch(86% 0.01 160);
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+
+        .card-media {
+          inline-size: 100%;
+          aspect-ratio: 1 / 1;
+          border-radius: 2px;
+          overflow: hidden;
+          background: oklch(88% 0.01 160);
+          flex-shrink: 0;
+
+          img {
+            inline-size: 100%;
+            block-size: 100%;
+            display: block;
+            object-fit: cover;
+            filter: contrast(1.08) saturate(1.12) sepia(0.06) brightness(1.02);
+          }
+        }
+      }
+    }
+  }
+
+  @layer support {
+    @supports not (opacity: random(0, 1)) {
+      body::before {
+        content: "Your browser does not yet support CSS random() (CSS Values Level 5) — viewing the evenly spaced mathematical fallback.";
+        position: fixed;
+        inset-block-end: max(1.25rem, env(safe-area-inset-bottom, 1.25rem));
+        inset-inline: 1rem;
+        margin-inline: auto;
+        inline-size: fit-content;
+        max-inline-size: min(92vw, 42rem);
+        z-index: 1000;
+        padding: 0.65rem 1.25rem;
+        border-radius: 999px;
+        background: oklch(98% 0.01 90 / 0.92);
+        color: oklch(32% 0.03 55);
+        border: 1px solid oklch(38% 0.025 55 / 0.2);
+        box-shadow: 0 4px 20px -2px oklch(0% 0 0 / 0.12);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        font-family: system-ui, sans-serif;
+        font-size: 0.85rem;
+        font-weight: 500;
+        line-height: 1.4;
+        text-align: center;
+        pointer-events: none;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none;
+      transition: none;
+    }
+  }
+
+</style>
+</head>
+<body>
+    <header class="scroll-prompt" aria-hidden="true">
+      <span class="prompt-text">Scroll to splay</span>
+      <span class="prompt-arrow">↓</span>
+    </header>
+    <main>
+      <section class="stage">
+        <div class="deck">
+          <article class="deck-card">
+            <figure class="card-media">
+              <img
+                src="/studio/lab/tilted-cards/photo-01.webp"
+                alt="Empty train car with blue seats and an emergency exit window"
+                loading="lazy"
+              />
+            </figure>
+          </article>
+          <article class="deck-card">
+            <figure class="card-media">
+              <img
+                src="/studio/lab/tilted-cards/photo-02.webp"
+                alt="White domed temple above a long reflecting pool"
+                loading="lazy"
+              />
+            </figure>
+          </article>
+          <article class="deck-card">
+            <figure class="card-media">
+              <img
+                src="/studio/lab/tilted-cards/photo-03.webp"
+                alt="Clock-topped station facade with a giant dog portrait billboard"
+                loading="lazy"
+              />
+            </figure>
+          </article>
+          <article class="deck-card">
+            <figure class="card-media">
+              <img
+                src="/studio/lab/tilted-cards/photo-04.webp"
+                alt="Looking straight up between downtown towers"
+                loading="lazy"
+              />
+            </figure>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="deck-card">
+            <figure class="card-media">
+              <img
+                src="/studio/lab/tilted-cards/photo-05.webp"
+                alt="Selfie lying in the grass in a baseball cap"
+                loading="lazy"
+              />
+            </figure>
+          </article>
+        </div>
+      </section>
+    </main>
+
+  <script>
+    // This piece is pure CSS. Nothing needed here.
+  </script>
+</body>
+</html>

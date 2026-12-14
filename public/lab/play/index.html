@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab playground · Scott Galetto</title>
+<meta name="description" content="Edit one of Scott Galetto’s lab experiments live: HTML, CSS and JavaScript with an instant preview.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lab/lab.css">
+<link rel="stylesheet" href="/lab/vendor/codemirror.css">
+<link rel="stylesheet" href="/lab/play/play.css">
+</head>
+<body class="pg-body">
+<header class="pg-bar">
+  <div class="pg-left">
+    <a class="hb-logo" href="/" aria-label="humanbuiltAI, home"><img src="/brand/humanbuiltai-ink-48.png" srcset="/brand/humanbuiltai-ink-48.png 1x, /brand/humanbuiltai-ink-96.png 2x" alt="" height="24"></a>
+    <a class="mono pg-back" href="/studio#lab">← Back to the Studio</a>
+  </div>
+  <div class="pg-title">
+    <h1 id="pg-title">Loading…</h1>
+    <span class="mono pg-tags" id="pg-tags"></span>
+    <span class="mono pg-edited" id="pg-edited" hidden>Edited</span>
+  </div>
+  <div class="pg-actions">
+    <button type="button" class="pg-btn mono" id="pg-reset" title="Go back to the original code">Reset</button>
+    <button type="button" class="pg-btn mono" id="pg-copy" title="Copy the code in the open tab">Copy</button>
+    <button type="button" class="pg-btn mono" id="pg-download" title="Save the whole piece as one HTML file">Download</button>
+  </div>
+</header>
+
+<main class="pg-main" id="pg-main">
+  <section class="pg-code" aria-label="Code editor">
+    <div class="pg-tabs" role="tablist">
+      <button type="button" role="tab" class="pg-tab mono" data-pane="html" aria-selected="true">HTML</button>
+      <button type="button" role="tab" class="pg-tab mono" data-pane="css" aria-selected="false">CSS</button>
+      <button type="button" role="tab" class="pg-tab mono" data-pane="js" aria-selected="false">JS</button>
+      <span class="pg-hint mono">Preview updates as you type</span>
+    </div>
+    <div class="pg-editors">
+      <div class="pg-editor" data-pane="html"></div>
+      <div class="pg-editor" data-pane="css" hidden></div>
+      <div class="pg-editor" data-pane="js" hidden></div>
+    </div>
+  </section>
+  <div class="pg-split" id="pg-split" role="separator" aria-orientation="vertical" aria-label="Resize editor and preview" tabindex="0"></div>
+  <section class="pg-view" aria-label="Live preview">
+    <div class="pg-viewbar">
+      <span class="mono">Preview</span>
+      <span class="pg-viewbtns">
+        <button type="button" class="pg-icon" id="pg-rerun" aria-label="Run again" title="Run again"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></button>
+        <button type="button" class="pg-icon" id="pg-full" aria-label="Full screen preview" title="Full screen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </span>
+    </div>
+    <div class="pg-frame" id="pg-frame"><iframe id="pg-preview" title="Live preview" sandbox="allow-scripts allow-pointer-lock"></iframe></div>
+    <div class="pg-console mono" id="pg-console" aria-live="polite"></div>
+  </section>
+</main>
+
+<script src="/lab/vendor/codemirror.js"></script>
+<script src="/lab/play/play.js"></script>
+</body>
+</html>

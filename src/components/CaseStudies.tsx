@@ -82,7 +82,13 @@ export function CaseStudies() {
         </ul>
       </div>
       <div className="in">
-        <p className="cap">Selected work · five case studies and a collection</p>
+        <p className="cap cases-cap">
+          <span>Selected work · five case studies and a collection</span>
+          <Link className="cases-studio" href="/studio">
+            <span>Side projects, brand identities and code experiments live in the Studio</span>
+            <ArrowCircle />
+          </Link>
+        </p>
       </div>
     </section>
   );
