@@ -40,6 +40,16 @@
     "description": "Click anywhere and a flower grows up from the bottom of the canvas. A three.js fragment shader paints each frame on top of the last one, so stems, petals and color build up as they bloom. Freeze to stop the drawing."
   },
   {
+    "slug": "lincoln-park",
+    "title": "Lincoln Park miniature",
+    "tags": [
+      "Three.js",
+      "WebGL",
+      "JS"
+    ],
+    "description": "Follow a family of geese around South Pond in Chicago. Orbit the park, step down to the boardwalk or switch on the lights along Lincoln Park West."
+  },
+  {
     "slug": "pictured-rocks",
     "title": "Pictured Rocks miniature",
     "tags": [
