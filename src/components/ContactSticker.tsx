@@ -4,7 +4,7 @@ import StickerPeel from "@/components/reactbits/StickerPeel";
 
 /**
  * A small easter egg: the gold robot as a die-cut sticker (React Bits StickerPeel, WebGL2) stuck near the
- * the copy on the Contact card. Hover peels a corner, drag moves it around the card.
+ * the lower-right corner of the Contact card, above the footer. Hover peels a corner, drag moves it around the card.
  * Placed once the card is measured; without WebGL2 the component draws nothing.
  */
 const W = 92; // sticker width in px (image is 307 x 480)
@@ -21,15 +21,10 @@ export function ContactSticker() {
         if (!e.isIntersecting) return;
         io.disconnect();
         const r = el.getBoundingClientRect();
-        const copy = el.parentElement?.querySelector(".contact-lede")?.getBoundingClientRect();
-        const art = el.parentElement?.querySelector(".contact-art")?.getBoundingClientRect();
-        const clock = el.parentElement?.querySelector(".contact-clock")?.getBoundingClientRect();
-        if (!copy || !clock) return;
-        // desktop: in the open space between the copy and the art, level with the icons and clock;
-        // phones (art stacked below): at the right edge of the clock row
-        const side = art && art.left > copy.right + 120;
-        const cx = side ? (copy.right + art.left) / 2 - 20 : r.right - 70;
-        const cy = clock.top - 10;
+        const foot = el.parentElement?.querySelector(".foot")?.getBoundingClientRect();
+        // lower-right corner of the card, just above the footer line (Scott, Dec 14)
+        const cx = r.right - (r.width < 700 ? 64 : 140);
+        const cy = (foot ? foot.top : r.bottom - 80) - (r.width < 700 ? 80 : 100);
         setPos({ x: cx - (r.left + r.width / 2), y: cy - (r.top + r.height / 2) });
       },
       { rootMargin: "300px 0px" },
