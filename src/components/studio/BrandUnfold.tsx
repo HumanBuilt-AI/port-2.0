@@ -2,18 +2,15 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { Brand } from "@/content/studio";
-import PixelTransition from "@/components/reactbits/PixelTransition";
 
 /**
  * Branding: each identity starts as its logo on a white stage. Click (or Enter) and the rest of the
  * system unfolds out from behind the mark, the card grows to the full row, and Escape folds it back.
  * Ported from the old Studio's brand unfold (piece geometry in globals.css, .bu-<slug>-<n>).
  * Uses a view transition for the grow when the browser has one; reduced motion skips the flight.
- * While closed, hovering (or keyboard focus) pixels the logo into one shot from the identity (React Bits PixelTransition).
  */
 export function BrandUnfold({ brands }: { brands: Brand[] }) {
   const [open, setOpen] = useState<string | null>(null);
-  const [peek, setPeek] = useState<string | null>(null);
   const refs = useRef<Record<string, HTMLElement | null>>({});
 
   const toggle = (slug: string) => {
@@ -57,38 +54,9 @@ export function BrandUnfold({ brands }: { brands: Brand[] }) {
             className={`bu-brand${isOpen ? " is-open" : ""}`}
             style={{ viewTransitionName: `bu-${b.slug}` } as React.CSSProperties}
           >
-            <button
-              type="button"
-              className="bu-stage"
-              aria-expanded={isOpen}
-              aria-label={`${b.name}: ${isOpen ? "fold the identity away" : "show the full identity"}`}
-              onClick={() => {
-                setPeek(null);
-                toggle(b.slug);
-              }}
-              onPointerEnter={(e) => e.pointerType !== "touch" && setPeek(b.slug)}
-              onPointerLeave={() => setPeek((p) => (p === b.slug ? null : p))}
-              onFocus={(e) => e.currentTarget.matches(":focus-visible") && setPeek(b.slug)}
-              onBlur={() => setPeek((p) => (p === b.slug ? null : p))}
-            >
-              <PixelTransition
-                className="bu-pix"
-                focusable={false}
-                active={peek === b.slug && !isOpen}
-                gridSize={14}
-                pixelColor="#FFFFFF"
-                animationStepDuration={0.45}
-                pattern="random"
-                aspectRatio="1470 / 1070"
-                firstContent={
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img className="bu-logo" src={`/studio/brand/logo-${b.slug}.png`} alt={b.logoAlt} style={{ width: `${b.logoW}%` }} decoding="async" />
-                }
-                secondContent={
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img className="bu-teaser" src={`/studio/brand/${b.teaser}`} alt="" loading="lazy" decoding="async" />
-                }
-              />
+            <button type="button" className="bu-stage" aria-expanded={isOpen} aria-label={`${b.name}: ${isOpen ? "fold the identity away" : "show the full identity"}`} onClick={() => toggle(b.slug)}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="bu-logo" src={`/studio/brand/logo-${b.slug}.png`} alt={b.logoAlt} style={{ width: `${b.logoW}%` }} decoding="async" />
               <span className="bu-plus" aria-hidden="true" />
               {b.pieces.map((p) => (
                 <figure key={p.cls} className={`bu-piece bu-${p.cls}`}>

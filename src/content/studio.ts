@@ -61,8 +61,6 @@ export type Brand = {
   logoAlt: string;
   /** logo width as % of the stage */
   logoW: number;
-  /** the shot the logo pixels into on hover (React Bits PixelTransition), from the pieces */
-  teaser: string;
   /** the identity pieces that unfold from behind the logo; geometry per piece lives in globals.css (.bu-<slug>-<n>) */
   pieces: { cls: string; src: string; alt: string }[];
 };
@@ -76,7 +74,6 @@ export const brands: Brand[] = [
     desc: "A cocktail lounge identity built on a fanned peacock-feather mark.",
     logoAlt: "The Peacock Room logo",
     logoW: 44,
-    teaser: "peacock-room-1.webp",
     pieces: [
       { cls: "peacock-room-1", src: "peacock-room-1.webp", alt: "Alley entrance with a peacock awning and patterned wall" },
       { cls: "peacock-room-2", src: "peacock-room-2.webp", alt: "Logo on black" },
@@ -97,7 +94,6 @@ export const brands: Brand[] = [
     desc: "A small bar with a big welcome, and a rainbow underline that carries from sign to app icon.",
     logoAlt: "Minibar logo",
     logoW: 46,
-    teaser: "minibar-v2-7.webp",
     pieces: [
       { cls: "minibar-1", src: "minibar-v2-1.webp", alt: "Wordmark sketched over a construction grid on a tablet" },
       { cls: "minibar-2", src: "minibar-v2-2.webp", alt: "Warmly lit bar interior" },
@@ -117,7 +113,6 @@ export const brands: Brand[] = [
     desc: "Chicago homes, exceptional people. A fine-line skyline set inside an arched window.",
     logoAlt: "Jim Cachey Realty logo",
     logoW: 31,
-    teaser: "jimcachey-v2-8.webp",
     pieces: [
       { cls: "jimcachey-1", src: "jimcachey-v2-1.webp", alt: "Pencil sketch of the logo in a notebook" },
       { cls: "jimcachey-2", src: "jimcachey-v2-2.webp", alt: "Tagline: Chicago homes. Exceptional people." },
@@ -138,7 +133,6 @@ export const brands: Brand[] = [
     desc: "People, places, stories. A quiet serif wordmark that lets the photographs lead.",
     logoAlt: "Brockway Photography logo",
     logoW: 46,
-    teaser: "brockway-v2-8.webp",
     pieces: [
       { cls: "brockway-1", src: "brockway-v2-1.webp", alt: "Photo studio with lights and seamless backdrops" },
       { cls: "brockway-2", src: "brockway-v2-2.webp", alt: "Tagline: People. Places. Stories." },
