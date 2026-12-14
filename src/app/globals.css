@@ -582,7 +582,7 @@ h3 { font-weight: 600; font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -0.0
 .cases-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: clamp(56px, 7vw, 104px); margin-bottom: clamp(32px, 4vw, 56px); }
 .cases-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 4vw, 64px) clamp(16px, 2vw, 28px); }
 .case { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; }
-.case-art { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--white); margin-bottom: 8px; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.case-art { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--white); margin-bottom: 4px; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .case-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .case-name { position: absolute; top: clamp(14px, 4.5%, 22px); left: clamp(16px, 5%, 26px); max-width: 62%; font: 600 clamp(16px, 1.4vw, 20px)/1.15 var(--text); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
 /* client logo, bottom-right corner, inset to mirror the study name's top-left inset (Figma 7:771) */
@@ -615,10 +615,16 @@ h3 { font-weight: 600; font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -0.0
 .fine { font: 500 13px/1.4 var(--text); letter-spacing: 0; color: var(--faint); margin: 0; }
 .arc { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1px solid currentColor; border-radius: 50%; }
 .arc svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s ease; }
-/* Selected work head: title left, big count right */
-.cases-head { align-items: end; }
-.cases-head .h2 { font-size: clamp(48px, 6.4vw, 96px); line-height: .95; letter-spacing: -0.04em; }
-.cases-lede { font: 400 clamp(15px, 1.3vw, 18px)/1.45 var(--text); color: var(--steel); max-width: 52ch; margin: 18px 0 0; }
+/* Selected work follows the hero columns, with the intro aligned to the deck. */
+.cases-head { margin-bottom: clamp(24px, 3vw, 40px); }
+.cases-head .h2 { font-size: clamp(40px, 5vw, 72px); line-height: 1; letter-spacing: -0.04em; }
+.cases-lede { font: 400 clamp(16px, 1.3vw, 18px)/1.45 var(--text); color: var(--steel); max-width: 52ch; margin-top: 14px; }
+@media (min-width: 861px) {
+  .cases-head { padding-top: clamp(48px, 5vw, 72px); }
+  .cases-title { display: grid; width: 100%; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(32px, 4vw, 72px); }
+  .cases-title .sbadge { justify-self: start; }
+  .cases-lede { grid-column: 2; grid-row: 1 / 3; align-self: end; margin-top: 0; }
+}
 .cases-side { display: grid; justify-items: end; gap: 14px; text-align: right; }
 .case-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
 .case .arc { color: var(--steel); }
@@ -1201,7 +1207,7 @@ a.a2-to:hover { color: var(--white); }
 .hi-copy { display: grid; gap: clamp(14px, 1.4vw, 20px); }
 .hi-kicker { margin: 0; font: 400 clamp(18px, 1.7vw, 24px)/1.4 var(--display); letter-spacing: -0.02em; }
 .hi h1 { margin: 0; font: 500 clamp(52px, 6vw, 84px)/.98 var(--display); letter-spacing: -0.05em; max-width: 9.6em; color: var(--hi-fg); }
-.hi-lede { margin: 6px 0 0; max-width: 44ch; font: 400 clamp(15px, 1.45vw, 20px)/1.45 var(--text); color: #C7C7C7; }
+.hi-lede { margin: 6px 0 0; max-width: 44ch; font: 400 clamp(16px, 1.45vw, 20px)/1.45 var(--text); color: #C7C7C7; }
 
 /* typed word (React Bits TextType): each word in its own colour from the Approach palette */
 .hi-type { font-weight: 600; white-space: nowrap; }
@@ -1444,6 +1450,7 @@ html { scroll-padding-top: 88px; }
 .index .idx ul { left: 50%; top: calc(100% + 14px); translate: -50% 0; min-width: 180px; padding: 6px; border-radius: 16px; color: var(--ink);
   background: color-mix(in srgb, var(--page) 74%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
   border: 1px solid rgba(22,22,22,.1); box-shadow: 0 18px 40px -24px rgba(0,0,0,.35); }
+.index .idx:last-child ul { left: auto; right: 0; translate: none; }
 .index .idx ul a { color: #3A3A38; }
 .index .idx ul a:hover, .index .idx ul a:focus-visible { background: rgba(22,22,22,.07); color: var(--ink); }
 .index.drop-night .idx ul { background: color-mix(in srgb, var(--night) 62%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
@@ -1462,8 +1469,8 @@ html { scroll-padding-top: 88px; }
 @media (max-width: 760px) {
   .index .in, .index.cs-top .in { height: 56px; padding: 0 4px 0 18px; gap: 6px; }
   .index .wordmark.hb-logo { font-size: 32px; margin: 0 auto 0 0; }
-  .index .idx-row { gap: 0; }
-  .index .idx { width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .index .idx-row { flex-shrink: 1; min-width: 0; gap: 0; }
+  .index .idx { width: 44px; height: 44px; padding: 0; gap: 0; justify-content: center; }
   .index .idx .ico { width: 20px; height: 20px; }
   .index .idx b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
