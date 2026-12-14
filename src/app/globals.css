@@ -514,7 +514,7 @@ footer { display: flex; justify-content: space-between; align-items: end; gap: 1
   --white: #FBFBF9;
   --ink: #161616;
   --steel: #7E7D79;
-  --copy-color: #6C6B67;       /* supporting paragraphs on light surfaces */
+  --copy-color: #5C5B57;       /* supporting paragraphs on light surfaces */
   --copy-weight: 300;
   --faint: #9A9994;
   --tone2: #6E6D68;           /* second phrase of a two-tone heading */
