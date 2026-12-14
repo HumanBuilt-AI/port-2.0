@@ -40,6 +40,16 @@
     "description": "Click anywhere and a flower grows up from the bottom of the canvas. A three.js fragment shader paints each frame on top of the last one, so stems, petals and color build up as they bloom. Freeze to stop the drawing."
   },
   {
+    "slug": "pictured-rocks",
+    "title": "Pictured Rocks miniature",
+    "tags": [
+      "Three.js",
+      "WebGL",
+      "JS"
+    ],
+    "description": "Two kayaks round the sandstone arch at Lovers Leap on Lake Superior. Orbit this miniature of Michigan’s Upper Peninsula, come down to the waterline, or switch to night to catch the northern lights."
+  },
+  {
     "slug": "wicker-park",
     "title": "Wicker Park after the rain",
     "tags": [
