@@ -142,7 +142,7 @@ export default function StudioPage() {
                         <Spark key={l.href}>
                           <a href={l.href} target="_blank" rel="noopener">
                             <span>{l.label}</span>
-                            <ArrowCircle />
+                            <ArrowCircle small />
                           </a>
                         </Spark>
                       ))}

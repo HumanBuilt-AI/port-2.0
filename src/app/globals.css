@@ -1531,7 +1531,9 @@ html { scroll-padding-top: 88px; }
 .st-beta { height: 22px; padding: 0 9px; border: 1px solid var(--pill-line); border-radius: 11px; display: inline-flex; align-items: center; color: var(--pill-text); }
 .st-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 18px; }
 .st-links a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 500 15px/1 var(--text); }
-.st-links .arc { width: 34px; height: 34px; } /* Scott: 15% smaller than the 40px default */
+.st-links .arc { width: 24px; height: 24px; } /* Scott: 24px on the Apps links */
+.arc.sm svg { width: 12px; height: 12px; }
+.st-links a { gap: 8px; }
 .st-links a:hover .arc { background: var(--ink); color: var(--white); border-color: var(--ink); }
 
 /* branding: the logo unfolds into the whole identity */
