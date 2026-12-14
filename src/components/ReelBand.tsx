@@ -119,7 +119,12 @@ export function ReelBand() {
   };
 
   return (
-    <section className={`reel${sound ? " sound" : ""}${held ? " held" : ""}`} id="reel" ref={band} aria-label="Reel">
+    <section className={`reel${sound ? " sound" : ""}${held ? " held" : ""}`} id="reel" ref={band} aria-labelledby="reel-h">
+      <div className="in reel-in">
+      <div className="reel-copy">
+        <h2 id="reel-h" className="reel-h">The short version.</h2>
+        <p className="reel-lede">34 seconds of the work. It’s better with the sound on.</p>
+      </div>
       <div className="reel-frame">
         <video
           ref={vid}
@@ -163,6 +168,7 @@ export function ReelBand() {
             </svg>
           </button>
         </div>
+      </div>
       </div>
     </section>
   );
