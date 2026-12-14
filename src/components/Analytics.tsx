@@ -22,7 +22,7 @@ import { setDebug, track } from "@/lib/track";
  *   reel_done      ... plays to the end               { reel }
  */
 
-const HOME_SECTIONS = ["hero", "work", "flow", "brand", "toolkit", "about", "contact"];
+const HOME_SECTIONS = ["hero", "reel", "work", "flow", "brand", "toolkit", "about", "contact"];
 const SECTION_NAME: Record<string, string> = { flow: "approach", brand: "brief" };
 
 function fromOf(el: Element): string {
