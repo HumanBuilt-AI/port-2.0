@@ -2,8 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * The reel band between the hero and Work. Plays muted on a loop while it's on screen and pauses off screen.
- * "Play with sound" restarts it from the top with sound, once through, then it drops back to the muted loop.
+ * The reel band between the hero and Work. Plays once, muted, when it's on screen (pauses off screen), then rests
+ * on the end card with "Replay with sound" (Scott, Dec 14: play once, then stop; a looping glitch cut nags).
+ * "Play with sound" restarts it from the top with sound. Either way it stops at the end; nothing loops.
  * Files load only when the band comes near (poster first, then video), so the hero's load stays as it was.
  * Reduced motion: no autoplay, the poster waits and the button reads "Play reel".
  * Analytics: data-reel is set only when someone asks for sound, so reel_play counts real watches, not autoplay.
@@ -16,6 +17,8 @@ export function ReelBand() {
   const [go, setGo] = useState(false); // video sources
   const [sound, setSound] = useState(false);
   const [held, setHeld] = useState(false); // reduced motion and not started yet
+  const [done, setDone] = useState(false); // played through, resting on the end card
+  const over = useRef(false);
   const seen = useRef(false);
   const wantSound = useRef(false);
   const reduce = useRef(false);
@@ -46,7 +49,7 @@ export function ReelBand() {
           const v = vid.current;
           if (!v || !v.currentSrc) continue;
           // reduced motion: only resumes once someone has pressed play (sound on)
-          if (seen.current) { if (!reduce.current || !v.muted) v.play().catch(() => {}); }
+          if (seen.current) { if (!over.current && (!reduce.current || !v.muted)) v.play().catch(() => {}); }
           else v.pause();
         }
       },
@@ -65,7 +68,6 @@ export function ReelBand() {
     if (wantSound.current) {
       wantSound.current = false;
       v.dataset.reel = "highlight";
-      v.loop = false;
       v.muted = false;
       v.play().catch(() => {});
       setSound(true);
@@ -77,9 +79,10 @@ export function ReelBand() {
     if (!v) return;
     if (!go) { wantSound.current = true; setGo(true); setHeld(false); return; } // tapped before the video was fetched
     v.dataset.reel = "highlight";
-    v.loop = false;
     v.muted = false;
     v.currentTime = 0;
+    over.current = false;
+    setDone(false);
     if (!v.paused) v.pause(); // so "play" fires and counts
     v.play().catch(() => {});
     setSound(true);
@@ -90,8 +93,6 @@ export function ReelBand() {
     const v = vid.current;
     if (!v) return;
     v.muted = true;
-    v.loop = true;
-    if (v.paused && !reduce.current) v.play().catch(() => {});
     setSound(false);
   };
 
@@ -105,27 +106,25 @@ export function ReelBand() {
     else v.webkitEnterFullscreen?.();
   };
 
-  // after the sound play-through, back to the quiet loop
+  // one play-through, then rest on the end card until someone asks for more
   const ended = () => {
     const v = vid.current;
     if (!v) return;
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     v.muted = true;
-    v.loop = true;
-    v.currentTime = 0;
+    over.current = true;
     setSound(false);
-    if (reduce.current) setHeld(true);
-    else if (seen.current) v.play().catch(() => {});
+    setHeld(false);
+    setDone(true);
   };
 
   return (
-    <section className={`reel${sound ? " sound" : ""}${held ? " held" : ""}`} id="reel" ref={band} aria-label="Reel">
+    <section className={`reel${sound ? " sound" : ""}${held ? " held" : ""}${done ? " done" : ""}`} id="reel" ref={band} aria-label="Reel">
       <div className="reel-frame">
         <video
           ref={vid}
           className="reel-v"
           muted
-          loop
           playsInline
           preload="none"
           poster={near ? "/reel/poster-1600.webp" : undefined}
@@ -146,7 +145,9 @@ export function ReelBand() {
         <div className="reel-ctrl">
           <button type="button" className="reel-btn" onClick={toggle} aria-pressed={sound}>
             <svg viewBox="0 0 16 16" aria-hidden="true">
-              {held ? (
+              {done ? (
+                <path d="M3 8.5 A5 5 0 1 0 4.6 4.8 M3.5 2.5 V5.5 H6.5" />
+              ) : held ? (
                 <path className="fill" d="M4.5 2.5 L13 8 L4.5 13.5 Z" />
               ) : (
                 <>
@@ -155,7 +156,7 @@ export function ReelBand() {
                 </>
               )}
             </svg>
-            <span className="reel-lbl">{sound ? "Mute" : held ? "Play reel" : "Play with sound"}</span>
+            <span className="reel-lbl">{sound ? "Mute" : done ? "Replay with sound" : held ? "Play reel" : "Play with sound"}</span>
           </button>
           <button type="button" className="reel-btn reel-full" onClick={full} aria-label="Watch full screen">
             <svg viewBox="0 0 16 16" aria-hidden="true">
