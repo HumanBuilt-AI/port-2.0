@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
  * Files load only when the band comes near (poster first, then video), so the hero's load stays as it was.
  * Reduced motion: no autoplay, the poster waits with the centre play button showing.
  * Analytics: data-reel is set only when someone asks for sound, so reel_play counts real watches, not autoplay.
- * Encodes in public/reel/ (made from Scott-Galetto-Glitcher.mp4, 30fps): VP9/Opus webm + H.264/AAC mp4, 1080 and 720.
+ * Use the 1080p60 master at every width so resizing or entering fullscreen keeps the same detail.
  */
 export function ReelBand() {
   const band = useRef<HTMLElement>(null);
@@ -158,10 +158,8 @@ export function ReelBand() {
         >
           {go && (
             <>
-              <source src="/reel/reel-1080.webm" type="video/webm" media="(min-width: 900px)" />
-              <source src="/reel/reel-1080.mp4" type="video/mp4" media="(min-width: 900px)" />
-              <source src="/reel/reel-720.webm" type="video/webm" />
-              <source src="/reel/reel-720.mp4" type="video/mp4" />
+              <source src="/reel/reel-1080.mp4" type="video/mp4" />
+              <source src="/reel/reel-1080.webm" type="video/webm" />
             </>
           )}
         </video>
