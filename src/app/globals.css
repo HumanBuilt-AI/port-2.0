@@ -1456,7 +1456,7 @@ a.a2-to:hover { color: var(--white); }
    Clear on the page at the very top; once the page moves it frosts into a pill with a hairline and a soft drop.
    Replaces the full-width sticky bar (StickyBar.tsx, removed). NavScroll.tsx sets .scrolled / .on-night,
    story-motion.js sets .on-coral. */
-html { scroll-padding-top: 88px; }
+html { --nav-offset: 88px; scroll-padding-top: var(--nav-offset); }
 .index, .index.cs-top { position: sticky; top: 0; z-index: 40; margin: 0; padding: calc(var(--gut) + env(safe-area-inset-top, 0px)) var(--gut) 0;
   background: none; border-radius: 0; overflow: visible; pointer-events: none; color: var(--ink); }
 .index .in, .index.cs-top .in { pointer-events: auto; max-width: 1280px; height: 60px; margin: 0 auto; padding: 0 8px 0 22px; padding-block: 0;
@@ -1688,12 +1688,17 @@ html { scroll-padding-top: 88px; }
 /* Contact: peelable robot sticker (ContactSticker.tsx). The layer covers the card so the sticker can be dragged anywhere on it. */
 .contact-sticker { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 
-/* Reel band (ReelBand.tsx): a dark card between the hero and Work, video edge to edge.
-   The card never gets taller than the screen: on wide, short windows it narrows and centres instead of cropping. */
-.reel { --reel-g: var(--gut); width: min(calc(100% - 2 * var(--reel-g)), calc((100svh - 2 * var(--reel-g)) * 16 / 9)); margin: var(--stack) auto 0; border-radius: var(--card-r); overflow: clip; background: var(--night); color: #EFEEEA; }
-.reel-frame { position: relative; aspect-ratio: 16 / 9; }
+/* Match the page gutters. Reserve room for the sticky nav and the lower controls
+   on short windows. Keep the entire picture visible in the player and fullscreen. */
+.reel { margin: var(--stack) var(--gut) 0; scroll-margin-top: env(safe-area-inset-top, 0px); border-radius: var(--card-r); overflow: clip; background: var(--night); color: #EFEEEA; }
+.reel-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100svh - var(--nav-offset) - var(--gut) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+}
 .reel-frame::after { content: ""; position: absolute; inset: 0; border-radius: var(--card-r); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .07); pointer-events: none; } /* edge for the light frames on the light page */
-.reel-v { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--night); cursor: pointer; }
+.reel-v { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; background: var(--night); cursor: pointer; }
 .reel-ctrl { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
 .reel-btn { pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 10px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 10px; background: rgba(26, 26, 26, .72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #EFEEEA; font: 400 14px/1 var(--text); cursor: pointer; transition: background .25s, border-color .25s; }
 .reel-btn:hover { background: rgba(26, 26, 26, .9); border-color: rgba(255, 255, 255, .45); }
