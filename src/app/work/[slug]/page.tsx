@@ -238,7 +238,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               {next.name}
               <span className="soft"> {next.title}</span>
             </span>
-            <ArrowCircle />
+            <ArrowCircle large />
           </Link>
         </div>
       </main>
