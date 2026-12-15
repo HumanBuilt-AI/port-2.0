@@ -25,8 +25,8 @@ export type Block = {
   points?: { k: string; v: string }[];
   stats?: { n: string; l: string }[];
   media?: Media[];
-  /** wide = one full-width tile, pair = two, row = three or more, phones = tall screens, boards = fixed three-up columns so a lone board matches a set, tablet = one iPad screen at a set size. */
-  layout?: "wide" | "pair" | "row" | "phones" | "boards" | "tablet";
+  /** wide = one full-width tile, pair = two, row = three or more, phones = tall screens, boards = fixed three-up columns so a lone board matches a set, tablet = one iPad screen at a set size, devices = a framed phone and a framed iPad side by side at the same height. */
+  layout?: "wide" | "pair" | "row" | "phones" | "boards" | "tablet" | "devices";
   embed?: { src: string; title: string; note?: string; tall?: boolean; /** lay the page out at this desktop size, then scale it to the tile */ fit?: { w: number; h: number } };
   note?: string;
   dark?: boolean;
@@ -544,6 +544,17 @@ export const casePages: CasePage[] = [
           { src: "wf-09.webp", alt: "Wireframe: result screens on phone and iPad", cap: "Result" },
         ],
         layout: "boards",
+      },
+      {
+        kicker: "Screens",
+        title: "Ready on the phone,",
+        soft: "caught on the iPad.",
+        body: ["The wireframes, finished. The phone holds the lasso under three aim arrows. Flick it, and the same loop drops around the bottle on the iPad."],
+        media: [
+          { src: "ready-iphone.webp", alt: "Phone screen: a coiled lasso against blue sky, with three arrows above showing where to aim", cap: "1 · Ready" },
+          { src: "catch-ipad.webp", alt: "iPad screen: the lasso caught around a Sauza Sparkling Margarita bottle on a desert rock", cap: "2 · Catch" },
+        ],
+        layout: "devices",
       },
       {
         kicker: "Reflection",

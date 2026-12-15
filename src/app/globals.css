@@ -707,6 +707,9 @@ h3 { font-weight: 600; font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -0.0
 .cs-media.tablet { justify-content: center; grid-template-columns: minmax(0, 760px); background: var(--panel); border-radius: var(--card-r); padding: clamp(20px, 3vw, 40px); }
 .cs-media.tablet .cs-tile { background: transparent; }
 .cs-media.phones .cs-tile { background: transparent; }
+/* A framed phone beside a framed iPad, both the same height: columns follow each image's width at that height (phone 720x1464, iPad 2048x1476). */
+.cs-media.devices { grid-template-columns: minmax(0, 492fr) minmax(0, 1388fr); column-gap: clamp(24px, 4vw, 56px); align-items: end; background: var(--panel); border-radius: var(--card-r); padding: clamp(20px, 3vw, 40px) clamp(24px, 5vw, 72px); }
+.cs-media.devices .cs-tile { background: transparent; border-radius: 0; }
 .cs-embed { aspect-ratio: 16 / 10; background: var(--night); }
 /* One phone size for every mockup on the page, with even gaps. */
 .even-phones { --phone-w: 220px; }
@@ -768,6 +771,8 @@ h3 { font-weight: 600; font-size: clamp(18px, 1.5vw, 21px); letter-spacing: -0.0
   .cs-media.boards { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
   .cs-media.boards .cs-fig:only-child { grid-column: 1; }
   .cs-media.tablet { padding: 16px; }
+  .cs-media.devices { grid-template-columns: minmax(0, 1fr); row-gap: 28px; padding: 24px 16px; }
+  .cs-media.devices .cs-fig:first-child { width: 52%; justify-self: center; }
   .cs-points { grid-template-columns: minmax(0, 1fr); }
 }
 
