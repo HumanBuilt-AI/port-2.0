@@ -1448,6 +1448,9 @@ a.a2-to:hover { color: var(--white); }
 .cs-next-t { color: var(--white); font-size: clamp(34px, 4.6vw, 64px); }
 .cs-next-t .soft { display: block; font: 400 clamp(17px, 1.5vw, 20px)/1.4 var(--text); letter-spacing: 0; color: #B9B9B5; margin-top: 14px; }
 .cs-next .arc { color: var(--white); transition: background .7s, color .7s; }
+/* Next card keeps the original larger circle (Scott, Dec 15): 52px, 1:1 16px arrow, sits on whole pixels (17px inset) */
+.arc.arc-lg { width: 52px; height: 52px; }
+.arc.arc-lg svg { width: 16px; height: 16px; }
 .cs-next:hover .arc { background: var(--white); color: var(--night); }
 @media (max-width: 640px) { .vc.even-phones { --phone-w: min(150px, calc(50% - 10px)); } }
 

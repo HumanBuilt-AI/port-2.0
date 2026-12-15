@@ -7,7 +7,7 @@ import StickerPeel from "@/components/reactbits/StickerPeel";
  * the lower-right corner of the Contact card, above the footer. Hover peels a corner, drag moves it around the card.
  * Placed once the card is measured; without WebGL2 the component draws nothing.
  */
-const W = 92; // sticker width in px (image is 307 x 480)
+const W = 92; // sticker width in px (image is 307 x 480, mirrored Dec 15 so he faces into the card; tilt mirrored too)
 
 export function ContactSticker() {
   const ref = useRef<HTMLDivElement>(null);
@@ -39,7 +39,7 @@ export function ContactSticker() {
         <StickerPeel
           imageSrc="/brand/robot-sticker.png"
           width={W}
-          rotate={-12}
+          rotate={12}
           peelDirection={315}
           peelBackHoverPct={22}
           peelBackActivePct={40}

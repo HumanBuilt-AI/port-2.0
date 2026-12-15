@@ -175,7 +175,7 @@ export default function StudioPage() {
           <Link className="cs-next" href="/#contact">
             <span className="fine">Seen something you like?</span>
             <span className="cs-next-t">Let’s talk.</span>
-            <ArrowCircle />
+            <ArrowCircle large />
           </Link>
         </div>
       </main>

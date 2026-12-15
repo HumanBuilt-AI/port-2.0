@@ -153,7 +153,7 @@ export default function VibesCampaignsPage() {
               Chipotle / RAINCHECK
               <span className="soft"> A closed door, turned into a free burrito.</span>
             </span>
-            <ArrowCircle />
+            <ArrowCircle large />
           </Link>
         </div>
       </main>
