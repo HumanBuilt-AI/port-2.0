@@ -50,6 +50,19 @@ export const apps: StudioApp[] = [
     desc: "Pick any two actors and it traces the films that connect them, live from TMDB’s movie credits. The search starts from both actors at once and meets in the middle, so it finds a path in seconds without mapping all of Hollywood. Dressed as a 1996 homepage, guestbook included.",
     links: [{ label: "Play it", href: "https://sixdegreesof.netlify.app/" }],
   },
+  {
+    id: "pasty-patrol",
+    name: "Pasty Patrol",
+    spot: "#FFD9A0",
+    img: "/studio/app-pasty-patrol.webp",
+    alt: "Pasty Patrol: a cartoon pasty mascot with a magnifying glass beside the title, a search bar, a low-poly Bishop Baraga Shrine, and cards for pasty shops open now across the Upper Peninsula",
+    tags: "Vanilla JS · three.js · Netlify Functions · NOAA data",
+    desc: "Which pasty shops across the U.P. are open right now? Pasty Patrol checks 46 shops against their own local hours and time zones, sorts them by distance, and gets you a call, map or order link in one tap. Scout, the pasty with the magnifying glass, answers questions in plain Yooper. The sky behind it follows live weather stations and the NOAA aurora forecast, and there’s a house pasty recipe tested against ten others.",
+    links: [
+      { label: "Find a pasty", href: "https://pastypatrol.com/" },
+      { label: "View on GitHub", href: "https://github.com/HumanBuilt-AI/pasty-patrol" },
+    ],
+  },
 ];
 
 export type Brand = {
