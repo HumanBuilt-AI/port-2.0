@@ -5,6 +5,7 @@ import { ReelBand } from "@/components/ReelBand";
 import { FlowSection } from "@/components/flow/FlowSection";
 import { BrandSection } from "@/components/BrandSection";
 import { CaseStudies } from "@/components/CaseStudies";
+import { LiveApps } from "@/components/LiveApps";
 import { ToolkitSection } from "@/components/ToolkitSection";
 import { AboutSection } from "@/components/AboutSection";
 import { ContactSection } from "@/components/ContactSection";
@@ -20,6 +21,7 @@ export default function Home() {
         <HeroIntro />
         <ReelBand />
         <CaseStudies />
+        <LiveApps />
         <FlowSection />
         <BrandSection />
         <ToolkitSection />

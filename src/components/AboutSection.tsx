@@ -124,7 +124,7 @@ export function AboutSection() {
     <section className="about" id="about" aria-labelledby="about-h">
       <div className="in">
         <header className="about-head">
-          <SectionBadge num="05" label="About" />
+          <SectionBadge num="06" label="About" />
           <h2 id="about-h" className="h2">Off the clock. <span className="soft">Still paying attention.</span></h2>
         </header>
 

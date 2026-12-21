@@ -192,7 +192,7 @@ export function ToolkitSection() {
     <section className="toolkit" id="toolkit" aria-labelledby="toolkit-h" ref={root}>
       <div className="in">
         <header className="about-head tk-head">
-          <SectionBadge num="04" label="Toolkit" />
+          <SectionBadge num="05" label="Toolkit" />
           <h2 id="toolkit-h" className="h2">The toolkit, <span className="soft">in daily use.</span></h2>
           <p className="lede tk-lede">Six stacks around one person. The closer a tool sits to the middle, the more often I reach for it. Click one to zoom in.</p>
         </header>

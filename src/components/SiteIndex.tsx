@@ -16,6 +16,7 @@ const LI = "https://www.linkedin.com/in/scottgaletto";
 const workSubs: [string, string][] = [
   ...studies.map((s) => [s.name.split(" / ")[0].toLowerCase(), `/work/${s.slug}`] as [string, string]),
   ["vibes campaigns", "/work/vibes-campaigns"],
+  ["live apps", "#apps"],
 ];
 const sections: { icon: string; label: string; href: string; subs: [string, string][] }[] = [
   { icon: "work", label: "work", href: "#work", subs: workSubs },
