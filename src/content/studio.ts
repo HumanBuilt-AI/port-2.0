@@ -41,6 +41,20 @@ export const apps: StudioApp[] = [
     ],
   },
   {
+    id: "slopless",
+    name: "Slopless",
+    beta: true,
+    spot: "#F6C9A8",
+    img: "/studio/app-slopless.webp",
+    alt: "Slopless home screen: a stack of interface screenshots turns into the notes Use black and white, Use wide photos and Keep one vivid accent, over the line Show AI what you like",
+    tags: "Next.js · MCP server · Supabase · OpenAI vision",
+    desc: "Coding agents make the same generic page every time. Slopless is a reference library for fixing that: save the screenshots you like, note what to borrow and what to avoid, and it writes a design brief Claude Code or Codex can pull in over MCP. A quick Gut Check quiz learns your taste by having you rate designs, and the agent reports back which references shaped what it built.",
+    links: [
+      { label: "Try it", href: "https://slopless-lake.vercel.app/" },
+      { label: "View on GitHub", href: "https://github.com/HumanBuilt-AI/Slopless" },
+    ],
+  },
+  {
     id: "six-degrees",
     spot: "#FFE99D",
     name: "Six Degrees of Kevin Bacon",
