@@ -16,6 +16,8 @@ export type LiveApp = {
   repo: string;
   tags: string;
   built: string[];
+  /** The app's own logo for the card header: a full lockup image, or a mark beside the name set in the app's font. */
+  logo: { src: string; w: number; h: number; lockup: boolean };
   /** Accent for the click spark and the open button; taken from the app's own palette. */
   accent: string;
 };
@@ -38,6 +40,7 @@ export const liveApps: LiveApp[] = [
       "A small server function reads the Keweenaw County snow report, so the U.P. gauge stays current.",
       "Phone motion, pinch and rotate, keyboard controls and reduced motion all work. Your location is never stored.",
     ],
+    logo: { src: "/up/logos/driftline.svg", w: 642, h: 128, lockup: true },
     accent: "#163986",
   },
   {
@@ -57,6 +60,7 @@ export const liveApps: LiveApp[] = [
       "Ask Scout answers from the shop listings only. If it can’t check something, like prices, it tells you to call the shop.",
       "Hours, distances and searches are worked out on your phone. Nothing about you is saved.",
     ],
+    logo: { src: "/up/logos/pasty-patrol-mascot.svg", w: 220, h: 213, lockup: false },
     accent: "#124337",
   },
 ];

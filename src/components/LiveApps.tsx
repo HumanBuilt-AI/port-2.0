@@ -27,7 +27,16 @@ export function LiveApps() {
               <LoopVideo src={`/up/${a.slug}-540.mp4`} poster={`/up/${a.slug}-poster.webp`} label={`${a.name} promo video`} />
               <div className="la-copy">
                 <span className="la-meta">
-                  <span>{a.name}</span>
+                  {a.logo.lockup ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className={`la-logo la-logo-${a.slug}`} src={a.logo.src} width={a.logo.w} height={a.logo.h} alt={a.name} />
+                  ) : (
+                    <span className={`la-logo la-logo-${a.slug}`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={a.logo.src} width={a.logo.w} height={a.logo.h} alt="" />
+                      <span>{a.name}</span>
+                    </span>
+                  )}
                   <span>{a.kind}</span>
                 </span>
                 <h3>{a.title}</h3>
