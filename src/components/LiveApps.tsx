@@ -16,7 +16,7 @@ export function LiveApps() {
       <div className="in">
         <header className="live-head">
           <SectionBadge num="02" label="Live apps" />
-          <h2 id="live-h" className="h2">Go ahead, use them.</h2>
+          <h2 id="live-h" className="h2">Snow and pasties.</h2>
           <p className="live-lede">
             Two apps I designed, built and shipped on my own. Both are live, on your phone or your laptop.
           </p>
