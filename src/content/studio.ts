@@ -27,6 +27,19 @@ export type StudioApp = {
 
 export const apps: StudioApp[] = [
   {
+    id: "driftline",
+    name: "Driftline",
+    spot: "#BFD8FF",
+    img: "/studio/app-driftline.webp",
+    alt: "Driftline: a 3D terrain map of the Keweenaw around Houghton, Michigan, shaded by snowfall, with town readouts, an hourly snowfall chart and current conditions",
+    tags: "Vite · three.js · Open-Meteo · Vercel Functions",
+    desc: "How much snow fell on my street, not at the airport. Driftline drapes live snowfall over a 3D terrain map of wherever you are, then lets you replay the last 24 hours hour by hour. Shake your phone and a snow globe of your neighborhood stirs up. Up here in the Keweenaw it also tracks the county snow gauge against the 1978–79 record.",
+    links: [
+      { label: "Check the snow", href: "https://driftline-lilac.vercel.app/" },
+      { label: "View on GitHub", href: "https://github.com/HumanBuilt-AI/Driftline" },
+    ],
+  },
+  {
     id: "specs",
     name: "Specs",
     beta: true,
