@@ -17,7 +17,7 @@ export function CaseStudies() {
       <div className="in">
         <header className="cases-head">
           <div className="cases-title">
-            <SectionBadge num="01" label="Work" />
+            <SectionBadge num="02" label="Work" />
             <h2 id="cases-h" className="h2">
               Selected <span className="soft">work</span>
             </h2>

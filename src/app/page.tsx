@@ -20,8 +20,8 @@ export default function Home() {
       <main id="top">
         <HeroIntro />
         <ReelBand />
-        <CaseStudies />
         <LiveApps />
+        <CaseStudies />
         <FlowSection />
         <BrandSection />
         <ToolkitSection />
