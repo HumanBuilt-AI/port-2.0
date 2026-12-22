@@ -1,7 +1,9 @@
 /**
- * Live apps (Dec 21): Scott's two shipped, public apps. Not case studies (no client, no story page)
+ * Live apps (Dec 21; Slopless added Dec 22): Scott's three shipped, public apps. Not case studies (no client, no story page)
  * and not Studio pieces (those are experiments). Each card loops Scott's own promo reel
  * (public/up/<slug>-540.mp4, 9:16, no sound) and opens the real app in a new tab.
+ * Slopless has no reel of Scott's yet: its loop is a drawn mockup in the same format, made from the Slopless repo's
+ * brand mark, fonts and starter examples. Swap in his own reel at the same path when he has one.
  * Build notes come from each app's public repo; keep claims to what the code shows.
  * Don't add build-time or usage numbers until Scott confirms them.
  */
@@ -62,5 +64,25 @@ export const liveApps: LiveApp[] = [
     ],
     logo: { src: "/up/logos/pasty-patrol-mascot.svg", w: 220, h: 213, lockup: false },
     accent: "#124337",
+  },
+  {
+    slug: "slopless",
+    name: "Slopless",
+    kind: "Reference library",
+    title: "Does your AI have taste?",
+    blurb:
+      "Save designs you like and say what each one should lend. Slopless turns them into a brief your coding agent reads before it builds, then checks the result against it.",
+    url: "https://slopless.humanbuiltai.work",
+    host: "slopless.humanbuiltai.work",
+    repo: "https://github.com/HumanBuilt-AI/Slopless",
+    tags: "Next.js · MCP · Supabase",
+    built: [
+      "Next.js and TypeScript. Hosted libraries live in Supabase, and the local version runs on Node’s built-in SQLite with no account.",
+      "An MCP server with five tools, so Claude Code or Codex can list your library, ask for a brief and review a design against it.",
+      "Directions hold your preferences, avoidances and up to 12 references, so the same taste carries from one project to the next.",
+      "Gut Check learns what you like from quick ratings of original designs, and Discover searches Mobbin, Cosmos and the Art Institute of Chicago.",
+    ],
+    logo: { src: "/up/logos/slopless.png", w: 511, h: 111, lockup: true },
+    accent: "#101532",
   },
 ];

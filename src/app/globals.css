@@ -1746,6 +1746,8 @@ html { --nav-offset: 88px; scroll-padding-top: var(--nav-offset); }
 @font-face { font-family: "PP Fraunces"; src: url(/up/fraunces.woff2) format("woff2"); font-weight: 900; font-display: swap; }
 .la-logo { --lt: calc(13px * 1.2); display: inline-flex; align-items: center; }
 img.la-logo-driftline { height: calc(var(--lt) * 1.25); width: auto; }
+/* Slopless (Dec 22): its S mark and DM Sans Bold wordmark in its navy, one lockup image drawn from the Slopless repo's brand files. */
+img.la-logo-slopless { height: calc(var(--lt) * 1.4); width: auto; }
 .la-logo-pasty-patrol { gap: 6px; font: 900 var(--lt)/1 "PP Fraunces", Georgia, serif; letter-spacing: -.03em; color: #103a32; }
 .la-logo-pasty-patrol img { height: calc(var(--lt) * 1.7); width: auto; }
 .la h3 { margin: 0; text-wrap: balance; }
