@@ -5,7 +5,7 @@ import { Spark } from "@/components/Spark";
 import { LoopVideo } from "@/components/LoopVideo";
 
 /**
- * 02 Live apps (Dec 21): Scott's two shipped apps, Driftline and Pasty Patrol, right after Work.
+ * 01 Live apps (Dec 21): Scott's shipped apps, Driftline, Pasty Patrol and Slopless (Dec 22). First section since Dec 22, ahead of Work (Scott's call).
  * One card per app: Scott's promo reel looping on the left (9:16), copy on the right,
  * "Open <app>" (new tab, click spark) and a "How it's built" panel (native details, no JS).
  * Copy and build notes live in src/content/live-apps.ts.
@@ -15,10 +15,10 @@ export function LiveApps() {
     <section className="live" id="apps" aria-labelledby="live-h">
       <div className="in">
         <header className="live-head">
-          <SectionBadge num="02" label="Live apps" />
+          <SectionBadge num="01" label="Live apps" />
           <h2 id="live-h" className="h2">Try these on your phone.</h2>
           <p className="live-lede">
-            Two apps I designed, built and shipped on my own. Both are live, and both work best in your hand.
+            Three apps I designed, built and shipped on my own. All three are live.
           </p>
         </header>
         <ul className="live-grid">
