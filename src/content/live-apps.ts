@@ -71,7 +71,7 @@ export const liveApps: LiveApp[] = [
     kind: "Reference library",
     title: "Does your AI have taste?",
     blurb:
-      "Save designs you like and say what each one should lend. Slopless turns them into a brief your coding agent reads before it builds, then checks the result against it.",
+      "Save designs you like and say what each one should lend. Slopless turns them into a brief your coding agent reads before it builds, then checks the result against it. It’s in beta, so guests need a code from me to get in.",
     url: "https://slopless.humanbuiltai.work",
     host: "slopless.humanbuiltai.work",
     repo: "https://github.com/HumanBuilt-AI/Slopless",
