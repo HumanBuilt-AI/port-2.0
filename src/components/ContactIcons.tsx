@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { EMAIL, LINKEDIN_URL, RESUME_PDF, THREADS_URL } from "@/content/contact";
+import { EMAIL, LINKEDIN_URL, PORTFOLIO_PDF, RESUME_PDF, THREADS_URL } from "@/content/contact";
 
-// LinkedIn and Threads marks: Simple Icons (CC0). Email and résumé: drawn to match.
+// LinkedIn and Threads marks: Simple Icons (CC0). Email, résumé and portfolio: drawn to match.
 const LinkedIn = (
   <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
 );
@@ -20,12 +20,20 @@ const Resume = (
     <path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5" />
   </g>
 );
+// a slide with another behind it, and a download arrow
+const Portfolio = (
+  <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+    <path d="M6 3h12" />
+    <rect x="2" y="7" width="20" height="14" rx="2.5" />
+    <path d="M12 10.5V17M9 14.5l3 3 3-3" />
+  </g>
+);
 
 const Glyph = ({ children }: { children: ReactNode }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">{children}</svg>
 );
 
-/** The contact row: email, LinkedIn, Threads, résumé as dark gray icon links. */
+/** The contact row: email, LinkedIn, Threads, résumé and portfolio download as dark gray icon links. */
 export function ContactIcons() {
   const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
   return (
@@ -35,6 +43,9 @@ export function ContactIcons() {
       <li><a href={THREADS_URL} {...ext} aria-label="Scott on Threads (opens in a new tab)" title="Threads"><Glyph>{Threads}</Glyph></a></li>
       {RESUME_PDF && (
         <li><a href={RESUME_PDF} {...ext} aria-label="Scott's résumé, PDF (opens in a new tab)" title="Résumé"><Glyph>{Resume}</Glyph></a></li>
+      )}
+      {PORTFOLIO_PDF && (
+        <li><a href={PORTFOLIO_PDF} download aria-label="Download Scott's portfolio, PDF" title="Download portfolio"><Glyph>{Portfolio}</Glyph></a></li>
       )}
     </ul>
   );

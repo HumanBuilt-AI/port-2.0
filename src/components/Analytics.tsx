@@ -12,6 +12,7 @@ import { setDebug, track } from "@/lib/track";
  *
  *   case_open      a link to /work/<slug>            { slug, from }  from = section the click came from
  *   resume_open    the résumé PDF                    { from }
+ *   portfolio_download  the portfolio PDF            { from }
  *   email_click    any mailto: link                  { from }
  *   outbound       LinkedIn, Threads, other sites    { to, from }
  *   section_view   a home section reaches mid-screen { section }     once per page view
@@ -53,6 +54,7 @@ function onClick(e: MouseEvent) {
     return;
   }
   if (url.pathname.toLowerCase().endsWith(".pdf") && url.pathname.includes("resume")) return track("resume_open", { from });
+  if (url.pathname.toLowerCase().endsWith(".pdf") && url.pathname.includes("portfolio")) return track("portfolio_download", { from });
   if (url.origin === location.origin) {
     const m = url.pathname.match(/^\/work\/([^/]+)\/?$/);
     if (m && url.pathname !== location.pathname) track("case_open", { slug: m[1], from });
