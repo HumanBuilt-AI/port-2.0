@@ -34,6 +34,21 @@ Pinned sections are a tall `<section className="pin">` with a sticky `.stage` in
 
 With reduced motion turned on, nothing pins, every section shows its finished state, and the robot stays still.
 
+## Client preview page
+
+`/preview` is a private page that shows one app's screens in desktop and iPhone mockups, on React Bits' Liquid Drag. Nothing links to it, search engines are told to skip it, and both the page and its images need a password.
+
+This repo is public, so the screens and their captions are stored encrypted in `src/preview-pack/`. Two Netlify environment variables run it:
+
+- `PREVIEW_PASSWORD`: what the client types. Change it any time, then redeploy. Everyone is asked again.
+- `PREVIEW_KEY`: decrypts the screens (64 hex characters).
+
+To swap what it features:
+
+1. `PREVIEW_KEY=... npm run preview:unpack` writes the current screens and `preview.json` to `preview-src/` (git-ignored).
+2. Replace the `.webp` files and edit `preview.json`: title, intro, and a list of screens in page order, each `desktop` or `phone` with a stage colour (`background`). Leave browser bars out of the images, since the frames draw their own.
+3. `PREVIEW_KEY=... npm run preview:pack` draws the mockups (`scripts/preview-frames.html`, needs Playwright) and encrypts everything. Then commit `src/preview-pack/`.
+
 ## Working agreement
 
 - One small PR per section or idea. Each PR gets a Netlify deploy preview to review.

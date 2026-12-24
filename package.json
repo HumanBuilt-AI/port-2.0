@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "preview:pack": "node scripts/preview.mjs pack",
+    "preview:unpack": "node scripts/preview.mjs unpack"
   },
   "dependencies": {
     "gsap": "^3.13.0",

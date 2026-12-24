@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# client preview originals: this repo is public, so only the encrypted copies in src/preview-pack are committed
+/preview-src/
