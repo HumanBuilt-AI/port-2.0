@@ -1,0 +1,35 @@
+/* Client preview page. A plain stylesheet: this project's Tailwind loader returns no class names for CSS modules.
+   The device frames themselves are drawn in scripts/preview-frames.html. */
+.pv-main { max-width: 1304px; min-height: 80svh; margin: 0 auto; padding: 24px var(--gut) 72px; display: grid; gap: 16px; align-content: start; }
+
+/* the menu bar scrolls away here, so it never covers the stage on a phone */
+.index.cs-top.pv-nav { position: relative; }
+
+/* locked */
+.pv-lock { place-self: center; width: 100%; max-width: 440px; padding: 12svh 12px 0; }
+.pv-lock h1 { font-size: clamp(36px, 4.6vw, 52px); line-height: 1.02; }
+.pv-lock > p { margin-top: 14px; color: var(--steel); }
+.pv-form { margin-top: 32px; }
+.pv-form label { display: block; font: 500 15px/1 var(--text); margin-bottom: 10px; }
+.pv-row { display: flex; gap: 8px; }
+.pv-row input { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border: 1px solid #8A8A85; border-radius: 12px; background: #fff; color: var(--ink); font: 400 17px/1 var(--text); }
+.pv-row button { height: 48px; padding: 0 22px; border: 0; border-radius: 12px; background: var(--night); color: #fff; font: 500 16px/1 var(--text); cursor: pointer; }
+.pv-row button:hover { background: #3A3A38; }
+.pv-row button:disabled { opacity: .6; cursor: default; }
+.pv-row input:focus-visible, .pv-row button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 12px; }
+.pv-msg { min-height: 24px; margin-top: 10px; font-size: 15px; color: #A32A12; }
+
+/* open */
+.pv-head { padding: clamp(12px, 2vw, 24px) 12px 8px; }
+.pv-head h1 { font-size: clamp(34px, 4vw, 56px); line-height: 1; }
+.pv-head p { margin-top: 10px; max-width: 46ch; color: var(--steel); }
+.pv-stage { height: clamp(520px, calc(100svh - 300px), 820px); border-radius: var(--card-r); overflow: clip; color: var(--ink); }
+.pv-under { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 32px; padding: 4px 12px 0; }
+.pv-under p { max-width: 80ch; }
+.pv-under a { flex: none; padding: 10px 0; margin: -10px 0; text-underline-offset: 3px; }
+.pv-count { color: var(--steel); font-variant-numeric: tabular-nums; margin-right: 14px; }
+
+@media (max-width: 700px) {
+  .pv-stage { height: clamp(480px, calc(100svh - 230px), 680px); }
+  .pv-under { flex-direction: column; }
+}
