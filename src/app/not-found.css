@@ -1,0 +1,37 @@
+/* The 404 page: one dark card the height of the screen. The digits and the robot stand on its bottom edge. */
+.nf { --gutter: max(clamp(22px, 4vw, 64px), calc((100vw - 1280px) / 2 + 10px)); /* lines up with the logo */ min-height: 100svh; display: flex; flex-direction: column; }
+.nf-card { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(40px, 7svh, 88px); margin: var(--gut); border-radius: var(--card-r); overflow: clip; background: var(--night); color: #EFEEEA; }
+.nf-copy { padding: clamp(36px, 6svh, 72px) var(--gutter) 0; }
+.nf-copy h1 { font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.035em; }
+.nf-copy p { margin-top: 16px; max-width: 40ch; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.45; color: #C7C7C7; }
+.nf-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.nf-links .btn { color: #EFEEEA; border-color: #6B6A66; }
+.nf-links .btn:hover, .nf-links .btn.nf-home { background: #EFEEEA; border-color: #EFEEEA; color: var(--night); }
+.nf-links .btn.nf-home:hover { background: none; color: #EFEEEA; }
+.nf-links .btn:focus-visible { outline: 2px solid #EFEEEA; outline-offset: 3px; }
+
+/* widths follow the two drawings' own proportions (1380 and 1040 units), so both halves share one scale;
+   on short, wide screens the height decides instead */
+.nf-scene { display: flex; align-items: flex-end; width: min(100% - var(--gutter) - clamp(22px, 4vw, 64px), (100svh - 390px) * 2.944); min-width: min(100% - 2 * var(--gutter), 720px); margin-inline: var(--gutter); }
+.nf-scene svg { display: block; width: 100%; height: auto; overflow: visible; }
+.nf-40 { flex: 1380 1 0; min-width: 0; transform: translateX(-.58%); } /* the 4's own side bearing, so it starts on the text's left edge */
+.nf-4 { flex: 1040 1 0; min-width: 0; position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nf-4 canvas { position: absolute; bottom: 0; aspect-ratio: 1; pointer-events: none; }
+
+/* phones: 40 over 4, with the robot standing where the next digit would be, so the numbers stay huge */
+@media (max-width: 700px) and (orientation: portrait) {
+  .nf-scene { flex-direction: column; align-items: flex-start; gap: 5vw; width: min(100% - 2 * var(--gutter), (100svh - 410px) * .82); min-width: 240px; }
+  .nf-copy { padding-top: 36px; }
+  .nf-card { gap: 36px; }
+  .nf-40, .nf-4 { flex: none; }
+  .nf-40 { width: 100%; }
+  .nf-4 { width: 75.362%; } /* 1040 / 1380 */
+}
+
+/* phones on their side: words left, scene right */
+@media (max-height: 500px) and (orientation: landscape) {
+  .nf-card { flex-direction: row; align-items: flex-end; gap: 0; }
+  .nf-copy { flex: 1; align-self: center; padding-block: 24px; padding-right: 0; }
+  .nf-copy h1 { font-size: 34px; }
+  .nf-scene { flex: none; width: 54%; min-width: 0; margin-left: 16px; }
+}

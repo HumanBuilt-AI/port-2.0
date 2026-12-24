@@ -1,8 +1,7 @@
 /* Gold robot logo: a native WebGL minifigure (no libraries). Every 30 seconds it spins,
    on hover or keyboard focus its arms and legs swing, and it sleeps while off screen.
-   Call initRobots() after mount; it upgrades every <a class="robot"> or .robot-live link holding a <canvas>. */
-export function initRobots() {
-'use strict';
+   Call initRobots() after mount; it upgrades every <a class="robot"> or .robot-live link holding a <canvas>.
+   createFigure(canvas) is the same robot without the logo's behaviour, for scenes that pose it (the 404 page). */
 const PI=Math.PI;
 const I=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 const mul=(a,b)=>Array.from({length:16},(_,i)=>{let v=0;for(let k=0;k<4;k++)v+=a[k*4+i%4]*b[Math.floor(i/4)*4+k];return v});
@@ -21,7 +20,7 @@ function block(w,h,d,bevel=.035,topW=w){const m=mesh();const ring=(width,depth,y
  for(let i=0;i<8;i++){let k=(i+1)%8;m.tri([0,-h/2,0],rings[0][i],rings[0][k]);m.tri([0,h/2,0],rings[3][k],rings[3][i]);}return m.data;}
 function claw(){const m=mesh(),n=56,R=.19,r=.108,depth=.125;for(let i=0;i<n;i++){const a=(-35+i*250/n)*PI/180,b=(-35+(i+1)*250/n)*PI/180;const p=(radius,t,z)=>[radius*Math.cos(t),radius*Math.sin(t),z];const f=depth/2; m.quad(p(R,a,f),p(R,b,f),p(r,b,f),p(r,a,f));m.quad(p(r,a,-f),p(r,b,-f),p(R,b,-f),p(R,a,-f));const na=t=>[Math.cos(t),Math.sin(t),0];m.tri(p(R,a,-f),p(R,b,-f),p(R,b,f),[na(a),na(b),na(b)]);m.tri(p(R,a,-f),p(R,b,f),p(R,a,f),[na(a),na(b),na(a)]);m.quad(p(r,a,f),p(r,b,f),p(r,b,-f),p(r,a,-f));if(i===0)m.quad(p(r,a,-f),p(R,a,-f),p(R,a,f),p(r,a,f));if(i===n-1)m.quad(p(R,b,-f),p(r,b,-f),p(r,b,f),p(R,b,f));}return m.data;}
 const vertex=`attribute vec3 position; attribute vec3 normal; uniform mat4 model; uniform mat4 view; uniform mat4 projection; varying vec3 N; varying vec3 P; void main(){vec4 p=view*model*vec4(position,1.);P=p.xyz;N=mat3(view*model)*normal;gl_Position=projection*p;}`;
-const fragment=`precision highp float; varying vec3 N; varying vec3 P; uniform float dark;
+const fragment=`precision highp float; varying vec3 N; varying vec3 P; uniform float dark; uniform float turn;
 // High-contrast studio reflections: crisp softboxes and narrow light strips.
 vec3 studio(vec3 r){
  float up=smoothstep(-.45,.8,r.y);
@@ -36,7 +35,7 @@ vec3 studio(vec3 r){
 }
 void main(){
  vec3 n=normalize(N),v=normalize(-P);if(!gl_FrontFacing)n=-n;
- vec3 r=reflect(-v,n);vec3 gold=vec3(1.,.5,.03);
+ vec3 r=reflect(-v,n);r.xz=mat2(cos(turn),sin(turn),-sin(turn),cos(turn))*r.xz;vec3 gold=vec3(1.,.5,.03);
  float fres=pow(1.-max(dot(n,v),0.),5.);
  vec3 f=mix(gold,vec3(1.,.82,.5),fres);
  float diffuse=.06+.12*max(dot(n,normalize(vec3(-.5,1.,1.))),0.);
@@ -47,13 +46,16 @@ void main(){
  c=mix(c,vec3(1.,.95,.86),smoothstep(.8,1.,c.r)*smoothstep(.45,.75,c.g)*.85);
  gl_FragColor=vec4(c,1.);
 }`;
-document.querySelectorAll('.robot:not([data-ready]), .robot-live:not([data-ready])').forEach(root=>{
- root.dataset.ready='true';const canvas=root.querySelector('canvas');
+export const mat={compose,tr,rx,ry,rz};
+/* Returns null without WebGL. begin() sizes and clears the square canvas: `half` = world units from centre to edge.
+   `turn` swings the studio lights round him, in radians. wall(m) hides what is behind a flat edge; call it before figure().
+   figure(base, pose) draws the robot: arms/legs = [left, right] swing in radians, splay = how far the arms sit out. */
+export function createFigure(canvas){
  const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
- if(!gl){root.classList.add('no-gl');return;}
+ if(!gl)return null;
  function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
  const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(prog);gl.useProgram(prog);
- const locations={};['model','view','projection','dark'].forEach(k=>locations[k]=gl.getUniformLocation(prog,k));const pos=gl.getAttribLocation(prog,'position'),nor=gl.getAttribLocation(prog,'normal');gl.enableVertexAttribArray(pos);gl.enableVertexAttribArray(nor);gl.enable(gl.DEPTH_TEST);
+ const locations={};['model','view','projection','dark','turn'].forEach(k=>locations[k]=gl.getUniformLocation(prog,k));const pos=gl.getAttribLocation(prog,'position'),nor=gl.getAttribLocation(prog,'normal');gl.enableVertexAttribArray(pos);gl.enableVertexAttribArray(nor);gl.enable(gl.DEPTH_TEST);
  const buffers={};function geometry(name,data){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);buffers[name]={b,n:data.length/6};}
  geometry('torso',block(1.20,1.03,.60,.055,.88));geometry('hip',block(1.13,.23,.56,.035));
  geometry('head',lathe([[0,-.37],[.34,-.37],[.405,-.33],[.425,-.26],[.425,.25],[.405,.31],[.34,.35],[0,.35]]));
@@ -65,27 +67,43 @@ document.querySelectorAll('.robot:not([data-ready]), .robot-live:not([data-ready
  geometry('wrist',lathe([[0,-.10],[.085,-.10],[.085,.10],[0,.10]],40));geometry('claw',claw());
  geometry('leg',block(.49,.78,.49,.035));geometry('foot',block(.49,.24,.69,.025));
  geometry('shoulder',lathe([[0,-.10],[.14,-.10],[.18,-.04],[.18,.04],[.14,.10],[0,.10]],48));
+ function draw(name,m,dark=0){const o=buffers[name];gl.bindBuffer(gl.ARRAY_BUFFER,o.b);gl.vertexAttribPointer(pos,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(nor,3,gl.FLOAT,false,24,12);gl.uniformMatrix4fv(locations.model,false,new Float32Array(m));gl.uniform1f(locations.dark,dark);gl.drawArrays(gl.TRIANGLES,0,o.n);}
+ function begin(view,half=1.85,turn=0){gl.uniform1f(locations.turn,turn);
+ const size=Math.max(1,Math.round(canvas.getBoundingClientRect().width*Math.min(devicePixelRatio||1,2)));if(canvas.width!==size||canvas.height!==size){canvas.width=canvas.height=size;}gl.viewport(0,0,size,size);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const projection=[1/half,0,0,0,0,1/half,0,0,0,0,-2/30,0,0,0,-1,1];
+ gl.uniformMatrix4fv(locations.projection,false,new Float32Array(projection));gl.uniformMatrix4fv(locations.view,false,new Float32Array(view));
+ }
+ function figure(base,{arms=[0,0],legs=[0,0],splay=.22}={}){
+ draw('torso',compose(base,tr(0,.13,0)));draw('hip',compose(base,tr(0,-.49,0)));
+ draw('neck',compose(base,tr(0,.73,0)));draw('head',compose(base,tr(0,1.16,0)));draw('stud',compose(base,tr(0,1.60,0)));draw('studHole',compose(base,tr(0,1.562,0)),1);
+ [-1,1].forEach((side,i)=>{
+  const shoulder=compose(base,tr(side*.51,.52,0));draw('shoulder',compose(shoulder,rz(PI/2)));
+  const arm=compose(shoulder,rx(arms[i]),rz(side*splay),tr(side*.105,0,0));
+  draw('upper',arm);const elbow=compose(arm,tr(0,-.36,0),rx(-.20));draw('lower',elbow);draw('wrist',compose(elbow,tr(0,-.34,0)));draw('claw',compose(elbow,tr(0,-.51,.015)));
+  const hip=compose(base,tr(side*.29,-.59,0),rx(legs[i]));draw('leg',compose(hip,tr(0,-.37,0)));draw('foot',compose(hip,tr(0,-.82,.10)));
+ });
+ }
+ // an invisible wall: whatever is behind the plane z = 0, left of x = 0 (in m's space), is not drawn
+ geometry('wall',[[-9,-9],[0,-9],[0,9],[-9,-9],[0,9],[-9,9]].flatMap(([x,y])=>[x,y,0,0,0,1]));
+ function wall(m){gl.colorMask(false,false,false,false);draw('wall',m);gl.colorMask(true,true,true,true);}
+ return {begin,figure,wall};
+}
+export function initRobots() {
+document.querySelectorAll('.robot:not([data-ready]), .robot-live:not([data-ready])').forEach(root=>{
+ root.dataset.ready='true';const canvas=root.querySelector('canvas');
+ const robot=createFigure(canvas);
+ if(!robot){root.classList.add('no-gl');return;}
  // Spins on its own every 30 seconds; arms and legs swing on hover or keyboard focus. Clicking it goes home.
  const EVERY=30000,TURN=3400;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');let hover=false,focus=false,seen=false,turnStart=-Infinity,nextTurn=performance.now()+EVERY,raf=0,last=0,phase=0,blend=0,yaw=-.32,timer=0;
  const allowed=()=>!reduced.matches&&!document.hidden&&seen;
  const smooth=t=>t*t*(3-2*t);
- function draw(name,m,dark=0){const o=buffers[name];gl.bindBuffer(gl.ARRAY_BUFFER,o.b);gl.vertexAttribPointer(pos,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(nor,3,gl.FLOAT,false,24,12);gl.uniformMatrix4fv(locations.model,false,new Float32Array(m));gl.uniform1f(locations.dark,dark);gl.drawArrays(gl.TRIANGLES,0,o.n);}
  function render(now){raf=0;const dt=Math.min((now-(last||now))/1000,.05);last=now;const animate=allowed();const active=animate&&(hover||focus);blend+=(Number(active)-blend)*Math.min(1,dt*9);if(animate)phase+=dt*6;
  if(animate&&now>=nextTurn){turnStart=now;nextTurn=now+EVERY;}
  let spin=0;if(animate&&now-turnStart<TURN)spin=2*PI*smooth(Math.max(0,(now-turnStart)/TURN));
- const size=Math.max(1,Math.round(canvas.getBoundingClientRect().width*Math.min(devicePixelRatio||1,2)));if(canvas.width!==size||canvas.height!==size){canvas.width=canvas.height=size;}gl.viewport(0,0,size,size);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- const projection=[1/1.85,0,0,0,0,1/1.85,0,0,0,0,-2/30,0,0,0,-1,1];
- gl.uniformMatrix4fv(locations.projection,false,new Float32Array(projection));gl.uniformMatrix4fv(locations.view,false,new Float32Array(compose(tr(0,-.12,-7),rx(.12))));
- const base=compose(tr(0,Math.sin(phase*2)*.018*blend,0),ry(yaw+spin));
- draw('torso',compose(base,tr(0,.13,0)));draw('hip',compose(base,tr(0,-.49,0)));
- draw('neck',compose(base,tr(0,.73,0)));draw('head',compose(base,tr(0,1.16,0)));draw('stud',compose(base,tr(0,1.60,0)));draw('studHole',compose(base,tr(0,1.562,0)),1);
- for(const side of [-1,1]){
-  const shoulder=compose(base,tr(side*.51,.52,0));draw('shoulder',compose(shoulder,rz(PI/2)));
-  const arm=compose(shoulder,rx(Math.sin(phase)*.53*blend*side),rz(side*.22),tr(side*.105,0,0));
-  draw('upper',arm);const elbow=compose(arm,tr(0,-.36,0),rx(-.20));draw('lower',elbow);draw('wrist',compose(elbow,tr(0,-.34,0)));draw('claw',compose(elbow,tr(0,-.51,.015)));
-  const hip=compose(base,tr(side*.29,-.59,0),rx(-Math.sin(phase)*.30*blend*side));draw('leg',compose(hip,tr(0,-.37,0)));draw('foot',compose(hip,tr(0,-.82,.10)));
- }
+ robot.begin(compose(tr(0,-.12,-7),rx(.12)));
+ const swing=Math.sin(phase)*blend;
+ robot.figure(compose(tr(0,Math.sin(phase*2)*.018*blend,0),ry(yaw+spin)),{arms:[-swing*.53,swing*.53],legs:[swing*.30,-swing*.30]});
  // draw only while something moves; otherwise sleep until the next 30-second turn
  clearTimeout(timer);
  if(animate&&(blend>.002||active||now-turnStart<TURN))raf=requestAnimationFrame(render);
