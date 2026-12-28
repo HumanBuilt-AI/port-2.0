@@ -35,7 +35,7 @@ export function ReelLink() {
         <video ref={ref} src="/reel/teaser.mp4" muted playsInline preload="none" aria-hidden="true" tabIndex={-1} />
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3 L13 8 L5 13 Z" /></svg>
       </span>
-      <span className="reel-link-txt"><b>Watch the reel</b><span>34 seconds, with sound</span></span>
+      <span className="reel-link-txt"><b>Watch the reel</b><span>42 seconds, with sound</span></span>
     </button>
   );
 }

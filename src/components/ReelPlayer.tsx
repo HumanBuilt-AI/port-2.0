@@ -73,7 +73,7 @@ export function ReelPlayer() {
             onPause={() => setPlaying(false)}
             onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
             onEnded={ended}
-            aria-label="34-second reel of Scott’s work: Chipotle, Verizon IndyCar, Aon, CreditNinja, Sauza and more"
+            aria-label="42-second reel of Scott’s work including Driftline, Aon, Verizon IndyCar, Chipotle, CreditNinja, Slopless and Sauza"
           >
             <source src="/reel/reel-1080.mp4" type="video/mp4" />
             <source src="/reel/reel-1080.webm" type="video/webm" />
