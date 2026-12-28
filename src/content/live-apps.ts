@@ -1,9 +1,10 @@
 /**
- * Live apps (Dec 21; Slopless added Dec 22): Scott's three shipped, public apps. Not case studies (no client, no story page)
+ * Live apps (Dec 21; Slopless added Dec 22, Specs Dec 28): Scott's four shipped, public apps. Not case studies (no client, no story page)
  * and not Studio pieces (those are experiments). Each card loops Scott's own promo reel
  * (public/up/<slug>-540.mp4, 9:16, no sound) and opens the real app in a new tab.
- * Slopless has no reel of Scott's yet: its loop is a drawn mockup in the same format, made from the Slopless repo's
- * brand mark, fonts and starter examples. Swap in his own reel at the same path when he has one.
+ * Order is Scott's (Dec 28): Slopless, Specs, Driftline, Pasty Patrol.
+ * Slopless and Specs have no reel of Scott's yet: their loops are made from the apps' own screens, art and demo
+ * posts in the same format. Swap in his own reel at the same path when he has one.
  * Build notes come from each app's public repo; keep claims to what the code shows.
  * Don't add build-time or usage numbers until Scott confirms them.
  */
@@ -25,6 +26,46 @@ export type LiveApp = {
 };
 
 export const liveApps: LiveApp[] = [
+  {
+    slug: "slopless",
+    name: "Slopless",
+    kind: "Reference library",
+    title: "Does your AI have taste?",
+    blurb:
+      "Save designs you like and say what each one should lend. Slopless turns them into a brief your coding agent reads before it builds, then checks the result against it. It’s in beta, so guests need a code from me to get in.",
+    url: "https://slopless.humanbuiltai.work",
+    host: "slopless.humanbuiltai.work",
+    repo: "https://github.com/HumanBuilt-AI/Slopless",
+    tags: "Next.js · MCP · Supabase",
+    built: [
+      "Next.js and TypeScript. Hosted libraries live in Supabase, and the local version runs on Node’s built-in SQLite with no account.",
+      "An MCP server, so Claude Code or Codex can list your library, ask for a brief and review a design against it.",
+      "Directions hold your preferences, avoidances and up to 12 references, so the same taste carries from one project to the next.",
+      "Gut Check learns what you like from quick ratings of original designs, and Discover searches Mobbin, Cosmos and the Art Institute of Chicago.",
+    ],
+    logo: { src: "/up/logos/slopless.svg", w: 517, h: 120, lockup: true },
+    accent: "#15110E",
+  },
+  {
+    slug: "specs",
+    name: "Specs",
+    kind: "Brand kit builder",
+    title: "Your brand, written down for machines.",
+    blurb:
+      "Give it a logo, a rough PDF and a few phone photos. Specs turns them into a brand kit an AI can read, then uses it to art-direct Instagram posts and explain every decision. Three demo brands are ready to look through, no upload needed.",
+    url: "https://specs.humanbuiltai.work",
+    host: "specs.humanbuiltai.work",
+    repo: "https://github.com/HumanBuilt-AI/specs",
+    tags: "Next.js · Claude API · Netlify",
+    built: [
+      "Next.js and TypeScript. Claude Sonnet reads the uploads and writes the posts. Claude Haiku critiques them and asks about what’s missing.",
+      "The kit is a folder of small Markdown and YAML files. Each one says which upload it came from and how sure it is, and you can download the lot.",
+      "Posts are laid out in HTML and CSS, so fonts, colors and logos stay exact. A browser check catches clipped text, overlaps and low contrast.",
+      "It’s free to try, so the server caps uploads and posts per session and stops generating once the day’s budget is spent.",
+    ],
+    logo: { src: "/up/logos/specs.svg", w: 140, h: 46, lockup: true },
+    accent: "#161616",
+  },
   {
     slug: "driftline",
     name: "Driftline",
@@ -64,25 +105,5 @@ export const liveApps: LiveApp[] = [
     ],
     logo: { src: "/up/logos/pasty-patrol-mascot.svg", w: 220, h: 213, lockup: false },
     accent: "#124337",
-  },
-  {
-    slug: "slopless",
-    name: "Slopless",
-    kind: "Reference library",
-    title: "Does your AI have taste?",
-    blurb:
-      "Save designs you like and say what each one should lend. Slopless turns them into a brief your coding agent reads before it builds, then checks the result against it. It’s in beta, so guests need a code from me to get in.",
-    url: "https://slopless.humanbuiltai.work",
-    host: "slopless.humanbuiltai.work",
-    repo: "https://github.com/HumanBuilt-AI/Slopless",
-    tags: "Next.js · MCP · Supabase",
-    built: [
-      "Next.js and TypeScript. Hosted libraries live in Supabase, and the local version runs on Node’s built-in SQLite with no account.",
-      "An MCP server with five tools, so Claude Code or Codex can list your library, ask for a brief and review a design against it.",
-      "Directions hold your preferences, avoidances and up to 12 references, so the same taste carries from one project to the next.",
-      "Gut Check learns what you like from quick ratings of original designs, and Discover searches Mobbin, Cosmos and the Art Institute of Chicago.",
-    ],
-    logo: { src: "/up/logos/slopless.png", w: 511, h: 111, lockup: true },
-    accent: "#101532",
   },
 ];
