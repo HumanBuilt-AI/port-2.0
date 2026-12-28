@@ -1767,3 +1767,72 @@ img.la-logo-slopless { height: calc(var(--lt) * 1.4); width: auto; }
 .la-repo { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--steel); text-underline-offset: 3px; }
 @media (max-width: 1080px) { .live-grid { grid-template-columns: minmax(0, 1fr); } .la { grid-template-columns: minmax(170px, 32%) minmax(0, 1fr); } }
 @media (max-width: 560px) { .la { grid-template-columns: minmax(0, 1fr); } .la-media { width: min(100%, 200px); justify-self: center; } }
+
+/* Reel player: the home band's player, full window */
+.reel-player { pointer-events: auto; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0E0E0E; color: #EFEEEA; }
+.reel-player::backdrop { background: #0E0E0E; }
+.reel-player[open] { animation: reel-open .35s cubic-bezier(.2, .7, .2, 1); }
+@keyframes reel-open { from { opacity: 0; transform: scale(.985); } }
+.reel-player .reel { height: 100%; margin: 0; border-radius: 0; background: none; }
+.reel-player .reel-frame { height: 100%; max-height: none; aspect-ratio: auto; }
+.reel-player .reel-frame::after { content: none; }
+.reel-player .reel-v { background: none; }
+.reel-player .reel-ctrl { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+.reel-player .reel-x { position: absolute; z-index: 2; top: calc(16px + env(safe-area-inset-top, 0px)); right: 16px; }
+html:has(.reel-player[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .reel-player[open] { animation: none; } }
+
+/* PREVIEW ONLY: four ways into the reel (ReelEntry.tsx). html[data-reelopt] shows one at a time. */
+html:not([data-reelopt="a"]) .re-a, html:not([data-reelopt="b"]) .re-b, html:not([data-reelopt="c"]) .re-c, html:not([data-reelopt="d"]) .re-d { display: none; }
+.re { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: 400 16px/1.2 var(--text); text-align: left; cursor: pointer; }
+.re b { font-weight: 500; }
+.re:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+.re-pic { position: relative; display: block; flex: none; aspect-ratio: 16 / 9; overflow: hidden; background: #111; }
+.re-v { display: block; width: 100%; height: 100%; object-fit: cover; }
+.re-play { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.re-txt { display: grid; gap: 5px; }
+.re-txt span { font-size: 14px; opacity: .72; }
+/* a: nav */
+.re-a { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 8px; border-radius: 22px; transition: background .2s; }
+.re-a b { font: 400 16px/1 var(--text); letter-spacing: -.005em; }
+.re-a .re-pic { width: 50px; height: 28px; border-radius: 6px; }
+.re-a:hover { background: rgba(26, 26, 26, .06); }
+.index.on-night .re-a:hover { background: rgba(255, 255, 255, .1); }
+/* b: hero */
+.re-b { display: flex; align-items: center; gap: 16px; justify-self: start; margin-top: 14px; color: #F4F3EF; }
+.re-b .re-pic { width: 144px; border-radius: 10px; }
+.re-b .re-play { position: absolute; left: 8px; bottom: 8px; box-sizing: border-box; width: 24px; height: 24px; padding: 6px; border-radius: 50%; background: rgba(26, 26, 26, .8); }
+.re-b:hover b, .re-d .re:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+/* c: corner */
+.re-c { position: fixed; z-index: 30; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); width: 256px; border-radius: 14px; overflow: hidden; background: var(--night); color: #F4F3EF; box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .55); animation: re-in .5s cubic-bezier(.2, .7, .2, 1); }
+@keyframes re-in { from { opacity: 0; transform: translateY(24px); } }
+.re-c .re { display: block; width: 100%; }
+.re-c .re:focus-visible { outline-offset: -3px; }
+.re-bar { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 12px; font-size: 15px; }
+.re-bar span { margin-left: auto; opacity: .72; font-size: 14px; }
+.re-x { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: rgba(26, 26, 26, .8); color: inherit; cursor: pointer; }
+.re-x svg { width: 16px; height: 16px; stroke: currentColor; fill: none; }
+/* d: strip */
+.re-d { margin: var(--stack) var(--gut) 0; border-radius: var(--card-r); overflow: clip; background: var(--panel); color: var(--ink); }
+.re-d .re { display: flex; align-items: center; gap: 18px; width: 100%; height: 120px; padding-left: max(var(--gl, 0px), 28px); }
+.re-d .re:focus-visible { outline-offset: -4px; }
+.re-d .re-txt b { font-size: 20px; }
+.re-go { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff; }
+.re-film { display: flex; flex: 1; min-width: 0; height: 100%; margin-left: auto; justify-content: flex-end; gap: 2px; overflow: hidden; }
+.re-film img { flex: 0 0 auto; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+/* switcher */
+.re-switch { position: fixed; z-index: 50; left: 50%; bottom: 16px; translate: -50% 0; display: flex; gap: 2px; padding: 4px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(26, 26, 26, .12), 0 12px 30px -14px rgba(0, 0, 0, .4); }
+.re-switch button { height: 36px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: #1A1A1A; font: 400 14px/1 var(--text); white-space: nowrap; cursor: pointer; }
+.re-switch button[aria-pressed="true"] { background: #1A1A1A; color: #fff; }
+@media (max-width: 760px) {
+  .re-a { padding: 0 4px; height: 44px; }
+  .re-a b { display: none; }
+  .re-a .re-pic { width: 42px; height: 24px; }
+  .re-b .re-pic { width: 120px; }
+  .re-c { width: 176px; right: 12px; bottom: 76px; }
+  .re-bar { padding: 0 10px; font-size: 14px; } .re-bar span { display: none; }
+  .re-d .re { height: 96px; gap: 14px; padding-left: 16px; }
+  .re-d .re-txt { flex: none; } .re-d .re-txt b { font-size: 17px; } .re-d .re-txt span { display: none; }
+  .re-go { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .re-c { animation: none; } }
