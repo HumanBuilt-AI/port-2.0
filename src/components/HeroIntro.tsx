@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ReelHero } from "./ReelEntry";
+import { ReelLink } from "./ReelLink";
 import TextType from "./reactbits/TextType";
 import CardSwap, { type CardSwapHandle } from "./reactbits/CardSwap";
 
@@ -134,7 +134,7 @@ export function HeroIntro() {
           </p>
           <h1 id="hi-h">{H1}</h1>
           <p className="hi-lede">Designer by trade, technologist by instinct. I find the idea worth building and prototype it into something real, with AI in the loop.</p>
-          <ReelHero />
+          <ReelLink />
         </div>
 
         <div

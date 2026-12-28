@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { REEL_OPEN } from "@/lib/reel";
 
 /**
- * The reel, full window, in the same player the home band used: click = play / pause, centre button, sound and
+ * The reel, full window, in the player from the old home band: click = play / pause, centre button, sound and
  * full-screen buttons. Opens with sound because someone asked for it, plays once, rests on the end card.
  * Nothing downloads until it's opened. Esc or the close button shuts it and puts focus back on what opened it.
  */
@@ -59,7 +59,7 @@ export function ReelPlayer() {
   };
 
   return (
-    <dialog ref={dlg} className="reel-player" aria-label="Scott’s reel" onClose={() => vid.current?.pause()}>
+    <dialog ref={dlg} className="reel-player" data-track-from="hero" aria-label="Scott’s reel" onClose={() => vid.current?.pause()}>
       <div className={`reel${done ? " done" : ""}${playing ? " playing" : ""}`}>
         <div className="reel-frame">
           <video

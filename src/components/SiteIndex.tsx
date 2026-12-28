@@ -2,8 +2,6 @@ import { BrandMark } from "@/components/BrandMark";
 import { RESUME_PDF } from "@/content/contact";
 import { NavScroll } from "@/components/NavScroll";
 import { studies } from "@/content/cases";
-import { ReelNav } from "@/components/ReelEntry";
-import { ReelPlayer } from "@/components/ReelPlayer";
 /**
  * The menu: a floating bar, inset from the screen edges, that sticks to the top as you scroll
  * (clear at the very top, a frosted pill once the page moves; NavScroll sets the state).
@@ -35,7 +33,6 @@ export function SiteIndex() {
       <NavScroll />
       <div className="in">
         <BrandMark className="wordmark" href="#top" label="humanbuiltAI, Scott Galetto, back to the top" />
-        <ReelNav />
         <nav className="idx-row" aria-label="Sections">
           {sections.map((s) => (
             <div className="idx" key={s.label}>
@@ -52,7 +49,6 @@ export function SiteIndex() {
           ))}
         </nav>
       </div>
-      <ReelPlayer />
     </header>
   );
 }

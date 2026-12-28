@@ -1,7 +1,7 @@
 import { IconSprite } from "@/components/IconSprite";
 import { SiteIndex } from "@/components/SiteIndex";
 import { HeroIntro } from "@/components/HeroIntro";
-import { ReelCorner, ReelStrip, ReelSwitch } from "@/components/ReelEntry";
+import { ReelPlayer } from "@/components/ReelPlayer";
 import { FlowSection } from "@/components/flow/FlowSection";
 import { BrandSection } from "@/components/BrandSection";
 import { CaseStudies } from "@/components/CaseStudies";
@@ -19,7 +19,6 @@ export default function Home() {
       <SiteIndex />
       <main id="top">
         <HeroIntro />
-        <ReelStrip />
         <LiveApps />
         <CaseStudies />
         <FlowSection />
@@ -28,8 +27,7 @@ export default function Home() {
         <AboutSection />
         <ContactSection />
       </main>
-      <ReelCorner />
-      <ReelSwitch />
+      <ReelPlayer />
       <StoryMotion />
     </>
   );
