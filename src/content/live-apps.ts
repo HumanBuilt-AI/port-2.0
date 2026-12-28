@@ -73,8 +73,8 @@ export const liveApps: LiveApp[] = [
     title: "How much snow did you get?",
     blurb:
       "A 3D snow map. See what fell nearby over the last day, replay it hour by hour and check this winter against last. Shake your phone and your neighborhood turns into a snow globe.",
-    url: "https://driftline-lilac.vercel.app",
-    host: "driftline-lilac.vercel.app",
+    url: "https://driftline.humanbuiltai.work",
+    host: "driftline.humanbuiltai.work",
     repo: "https://github.com/HumanBuilt-AI/Driftline",
     tags: "three.js · Open-Meteo · Vercel",
     built: [
