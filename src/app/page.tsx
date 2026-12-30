@@ -19,8 +19,8 @@ export default function Home() {
       <SiteIndex />
       <main id="top">
         <HeroIntro />
-        <LiveApps />
         <CaseStudies />
+        <LiveApps />
         <FlowSection />
         <BrandSection />
         <ToolkitSection />
