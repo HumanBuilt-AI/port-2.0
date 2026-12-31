@@ -390,7 +390,7 @@ export const casePages: CasePage[] = [
     short: {
       problem: "A dated loan eligibility form took about 15 minutes to finish and was especially hard to complete on a phone.",
       approach: "Every question stayed. They just arrive one message at a time, like a text thread.",
-      result: "Completion time fell to under five minutes. Completion rose 40%, drop-offs fell 27%, and confused service calls fell by 112 a month.",
+      result: "Completion time fell to under five minutes. Approvals and conversions rose 20%, drop-offs fell 27%, and confused service calls fell by 112 a month.",
     },
     links: [{ label: "Try the prototype", href: "/work/creditninja/prototype/index.html" }],
     hero: { src: "before-phone.webp", alt: "The original CreditNinja loan application: a long single-page form", cap: "Before" },
@@ -463,7 +463,7 @@ export const casePages: CasePage[] = [
         soft: "finished in under five.",
         stats: [
           { n: "<5 min", l: "Redesigned completion time, down from about 15." },
-          { n: "+40%", l: "Higher completion rate." },
+          { n: "+20%", l: "Higher approvals and conversions." },
           { n: "−27%", l: "Fewer drop-offs." },
           { n: "−112", l: "Confused customer service calls a month." },
         ],

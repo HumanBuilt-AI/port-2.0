@@ -65,7 +65,7 @@ const allStudies: Study[] = [
     num: "04",
     tags: "UX · Conversational form",
     title: "A 15-minute form, now under five.",
-    blurb: "A loan eligibility flow redesigned as a conversation, with a 40% lift in completion.",
+    blurb: "A loan eligibility flow redesigned as a conversation, with a 20% lift in approvals and conversions.",
     logoW: 19,
     spot: "#FFE99D",
     role: "#FDD5DD",
